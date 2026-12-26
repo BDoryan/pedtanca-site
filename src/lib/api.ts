@@ -28,6 +28,7 @@ const erreurs: Record<string, string> = {
   PASSWORD_TOO_LONG: 'Le mot de passe ne doit pas dépasser 128 caractères.',
   INVALID_PASSWORD: 'Le mot de passe actuel n’est pas le bon.',
   AGE_REQUIS: 'Le compte est réservé aux personnes de 15 ans et plus.',
+  NOM_REQUIS: 'Indiquez votre prénom et votre nom.',
   NOM_INVALIDE: 'Le prénom ou le nom contient un caractère qui n’est pas accepté.',
   INVALID_TOKEN: 'Ce lien n’est plus valable. Demandez-en un nouveau.',
   TOKEN_EXPIRED: 'Ce lien n’est plus valable. Demandez-en un nouveau.',

@@ -4,54 +4,83 @@ import Formulaire from '../../components/Formulaire.astro'
 import MotDePasse from '../../components/MotDePasse.astro'
 import avatar from '../../assets/marque/avatar-defaut.svg?url'
 import { compte } from '../../data/navigation'
+
+const rubriques = [
+  { id: 'profil', nom: 'Profil', dessin: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0' },
+  { id: 'securite', nom: 'Sécurité', dessin: 'M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM8 11V7a4 4 0 0 1 8 0v4M12 15v2' },
+  { id: 'donnees', nom: 'Mes données', dessin: 'M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7ZM14 3v4h4M12 11v6M9.5 14.5 12 17l2.5-2.5' }
+]
 ---
 <Base titre="Mon compte | PedTanca" description="Gérez votre compte PedTanca : profil, adresse e-mail, mot de passe, appareils connectés et données personnelles." fil={[compte]} nonReferencee>
   <div class="page">
-    <header>
+    <header class="graphite">
       <img src={avatar} alt="" width="112" height="112" />
       <div><h1>Mon compte</h1><p class="chapo" id="qui" role="status">Chargement…</p></div>
       <button class="bouton contour" type="button" id="quitter" hidden>Me déconnecter</button>
     </header>
     <p id="panne" hidden><button class="bouton" type="button">Réessayer</button></p>
     <div id="reglages" hidden>
-      <section aria-labelledby="t-profil">
-        <div><h2 id="t-profil">Profil</h2><p>Facultatif. Vous pouvez laisser ces cases vides.</p></div>
-        <Formulaire id="profil" nom="Profil" chemin="/auth/update-user" bouton="Enregistrer" merci="C’est enregistré.">
-          <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="80" /></div>
-          <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" maxlength="80" /></div>
-        </Formulaire>
-      </section>
-      <section aria-labelledby="t-adresse">
-        <div><h2 id="t-adresse">Adresse e-mail</h2><p>Aujourd’hui&nbsp;: <strong id="adresse"></strong></p></div>
-        <Formulaire nom="Adresse e-mail" chemin="/auth/change-email" bouton="Changer d’adresse" merci="Regardez vos mails : un premier lien vous attend à votre adresse actuelle, puis un second à la nouvelle.">
-          <div class="champ"><label for="nouvelle">Nouvelle adresse e-mail</label><input id="nouvelle" name="newEmail" type="email" autocomplete="email" required data-vide="Indiquez la nouvelle adresse." aria-describedby="nouvelle-erreur" /><p class="erreur" id="nouvelle-erreur"></p></div>
-        </Formulaire>
-      </section>
-      <section aria-labelledby="t-mdp">
-        <div><h2 id="t-mdp">Mot de passe</h2><p>Vos autres appareils seront déconnectés.</p></div>
-        <Formulaire id="mdp" nom="Mot de passe" chemin="/auth/change-password" bouton="Changer le mot de passe" merci="Votre mot de passe est changé.">
-          <MotDePasse id="actuel" name="currentPassword" label="Mot de passe actuel" />
-          <MotDePasse id="nouveau" name="newPassword" label="Nouveau mot de passe" nouveau />
-          <input type="checkbox" class="cache" name="revokeOtherSessions" checked tabindex="-1" aria-hidden="true" />
-        </Formulaire>
-      </section>
-      <section aria-labelledby="t-appareils">
-        <div><h2 id="t-appareils">Appareils connectés</h2><p>Vous ne reconnaissez pas un appareil&nbsp;? Déconnectez-le, puis changez votre mot de passe.</p></div>
-        <div><ul id="appareils"></ul><p id="appareils-retour" role="status"></p></div>
-      </section>
-      <section aria-labelledby="t-donnees">
-        <div><h2 id="t-donnees">Mes données</h2><p>Un fichier avec tout ce que votre compte contient. <a href="/confidentialite/#compte">En savoir plus</a></p></div>
-        <div><button class="bouton contour" type="button" id="telecharger">Télécharger mes données</button><p id="telecharger-retour" role="status"></p></div>
-      </section>
-      <section aria-labelledby="t-supprimer">
-        <div><h2 id="t-supprimer">Supprimer mon compte</h2><p>Tout est effacé tout de suite, sans retour possible. Les concours enregistrés dans Concors ne sont pas touchés.</p></div>
-        <details>
-          <summary>Je veux supprimer mon compte</summary>
-          <Formulaire id="supprimer" nom="Suppression du compte" chemin="/auth/delete-user" bouton="Supprimer définitivement">
-            <MotDePasse id="confirmation" name="password" label="Mot de passe, pour confirmer" />
+      <nav class="rubriques" aria-label="Rubriques du compte">
+        <ul>{rubriques.map((r) => <li><a href={`#${r.id}`}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={r.dessin} /></svg>{r.nom}</a></li>)}</ul>
+      </nav>
+      <div>
+        <div class="rubrique" id="profil" role="region" aria-labelledby="r-profil" hidden>
+          <h2 id="r-profil" tabindex="-1">Profil</h2>
+          <p>Qui vous êtes, et où nous vous écrivons.</p>
+          <div class="cartes">
+          <section class="carte" aria-labelledby="t-profil">
+          <div><h3 id="t-profil">Identité</h3><p>Votre prénom et votre nom.</p></div>
+          <Formulaire id="f-profil" nom="Profil" chemin="/auth/update-user" bouton="Enregistrer" merci="C’est enregistré.">
+            <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="80" required data-vide="Indiquez votre prénom." aria-describedby="prenom-erreur" /><p class="erreur" id="prenom-erreur"></p></div>
+            <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" maxlength="80" required data-vide="Indiquez votre nom." aria-describedby="nom-erreur" /><p class="erreur" id="nom-erreur"></p></div>
           </Formulaire>
-        </details>
-      </section>
+          </section>
+          <section class="carte" aria-labelledby="t-adresse">
+          <div><h3 id="t-adresse">Adresse e-mail</h3><p>Aujourd’hui&nbsp;: <strong id="adresse"></strong></p></div>
+          <Formulaire nom="Adresse e-mail" chemin="/auth/change-email" bouton="Changer d’adresse" merci="Regardez vos mails : un premier lien vous attend à votre adresse actuelle, puis un second à la nouvelle.">
+            <div class="champ"><label for="nouvelle">Nouvelle adresse e-mail</label><input id="nouvelle" name="newEmail" type="email" autocomplete="email" required data-vide="Indiquez la nouvelle adresse." aria-describedby="nouvelle-erreur" /><p class="erreur" id="nouvelle-erreur"></p></div>
+          </Formulaire>
+          </section>
+          </div>
+        </div>
+        <div class="rubrique" id="securite" role="region" aria-labelledby="r-securite" hidden>
+          <h2 id="r-securite" tabindex="-1">Sécurité</h2>
+          <p>Votre mot de passe et les appareils qui l’utilisent.</p>
+          <div class="cartes">
+          <section class="carte" aria-labelledby="t-mdp">
+          <div><h3 id="t-mdp">Mot de passe</h3><p>Vos autres appareils seront déconnectés.</p></div>
+          <Formulaire id="f-mdp" nom="Mot de passe" chemin="/auth/change-password" bouton="Changer le mot de passe" merci="Votre mot de passe est changé.">
+            <MotDePasse id="actuel" name="currentPassword" label="Mot de passe actuel" />
+            <MotDePasse id="nouveau" name="newPassword" label="Nouveau mot de passe" nouveau />
+            <input type="checkbox" class="cache" name="revokeOtherSessions" checked tabindex="-1" aria-hidden="true" />
+          </Formulaire>
+          </section>
+          <section class="carte" aria-labelledby="t-appareils">
+          <div><h3 id="t-appareils">Appareils connectés</h3><p>Vous ne reconnaissez pas un appareil&nbsp;? Déconnectez-le, puis changez votre mot de passe.</p></div>
+          <div><ul id="appareils"></ul><p id="appareils-retour" role="status"></p></div>
+          </section>
+          </div>
+        </div>
+        <div class="rubrique" id="donnees" role="region" aria-labelledby="r-donnees" hidden>
+          <h2 id="r-donnees" tabindex="-1">Mes données</h2>
+          <p>Elles sont à vous&nbsp;: emportez-les ou effacez-les.</p>
+          <div class="cartes">
+          <section class="carte" aria-labelledby="t-donnees">
+          <div><h3 id="t-donnees">Emporter mes données</h3><p>Un fichier avec tout ce que votre compte contient. <a href="/confidentialite/#compte">En savoir plus</a></p></div>
+          <div><button class="bouton contour" type="button" id="telecharger">Télécharger mes données</button><p id="telecharger-retour" role="status"></p></div>
+          </section>
+          <section class="carte" aria-labelledby="t-supprimer">
+          <div><h3 id="t-supprimer">Supprimer mon compte</h3><p>Tout est effacé tout de suite, sans retour possible. Les concours enregistrés dans Concors ne sont pas touchés.</p></div>
+          <details>
+            <summary>Je veux supprimer mon compte</summary>
+            <Formulaire id="f-supprimer" nom="Suppression du compte" chemin="/auth/delete-user" bouton="Supprimer définitivement">
+              <MotDePasse id="confirmation" name="password" label="Mot de passe, pour confirmer" />
+            </Formulaire>
+          </details>
+          </section>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="parti" hidden><p>Merci d’avoir essayé PedTanca. Vous pouvez continuer à utiliser Concors sans compte.</p><p><a class="bouton" href="/">Revenir à l’accueil</a></p></div>
     <noscript><p>Cette page a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
@@ -63,6 +92,24 @@ import { compte } from '../../data/navigation'
   const champ = (s: string) => $<HTMLInputElement>(s)
   const jour = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
   let session = ''
+
+  /** Une seule rubrique à la fois. L'adresse la retient : retour, rechargement et lien direct fonctionnent. */
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.rubriques a')]
+  function montrer() {
+    const actif = liens.find((l) => l.hash === location.hash) ?? liens[0]
+    for (const l of liens) {
+      l.ariaCurrent = l === actif ? 'true' : null
+      $(l.hash).hidden = l !== actif
+    }
+    return $(actif.hash)
+  }
+  for (const l of liens) l.addEventListener('click', (e) => {
+    e.preventDefault()
+    if (l.hash !== location.hash) history.pushState(null, '', l.hash)
+    montrer().querySelector<HTMLElement>('h2')!.focus({ preventScroll: true })
+  })
+  addEventListener('popstate', montrer)
+  montrer()
 
   async function charger() {
     $('#panne').hidden = true
@@ -79,6 +126,7 @@ import { compte } from '../../data/navigation'
     $('#adresse').textContent = user.email
     champ('#prenom').value = user.prenom ?? ''
     champ('#nom').value = user.nom ?? ''
+    if (!user.prenom || !user.nom) $('#t-profil + p').textContent = 'Ils sont maintenant obligatoires. Complétez-les, puis enregistrez.'
     $('#reglages').hidden = $('#quitter').hidden = false
     await appareils()
   }
@@ -114,13 +162,13 @@ import { compte } from '../../data/navigation'
 
   $('#t-appareils').tabIndex = -1
   $('#panne button').addEventListener('click', charger)
-  $('#profil').dataset.garder = ''
-  $('#profil').addEventListener('reussi', (e) => {
+  $('#f-profil').dataset.garder = ''
+  $('#f-profil').addEventListener('reussi', (e) => {
     const { prenom } = (e as CustomEvent).detail.envoyees
     $('#qui').textContent = prenom.trim() ? `Bonjour ${prenom.trim()}` : $('#adresse').textContent
   })
   // Le changement de mot de passe ouvre une nouvelle session et ferme les autres.
-  $('#mdp').addEventListener('reussi', async () => { session = (await utilisateur())?.session.token ?? ''; await appareils() })
+  $('#f-mdp').addEventListener('reussi', async () => { session = (await utilisateur())?.session.token ?? ''; await appareils() })
   $('#quitter').addEventListener('click', async () => {
     const r = await appeler('/auth/sign-out', {})
     if (!r.ok) { $('#qui').textContent = messageErreur(r); return }
@@ -137,7 +185,7 @@ import { compte } from '../../data/navigation'
     lien.click()
     setTimeout(() => URL.revokeObjectURL(lien.href), 1000)
   })
-  $('#supprimer').addEventListener('reussi', () => {
+  $('#f-supprimer').addEventListener('reussi', () => {
     noterConnexion(false)
     $('#reglages').hidden = $('#quitter').hidden = true
     $('#parti').hidden = false
@@ -150,25 +198,41 @@ import { compte } from '../../data/navigation'
   await charger()
 </script>
 <style>
-  .page { padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-bottom: 40px; }
-  header img { width: 96px; border-radius: 50%; }
-  header div { flex: 1 1 260px; }
-  h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
-  h1:focus, h2:focus { outline: none; }
-  #qui { overflow-wrap: anywhere; }
-  section { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 560px); gap: 24px clamp(32px, 6vw, 96px); padding: 40px 0; border-top: 1px solid var(--filet); }
-  h2 { margin-bottom: 10px; font-size: 1.5rem; }
-  section > div > p { font-size: 17px; }
+  .page { padding: clamp(20px, 2.5vw, 36px) var(--marge) clamp(64px, 8vw, 112px); }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-bottom: clamp(24px, 3vw, 40px); padding: clamp(20px, 2.4vw, 32px); border-radius: clamp(22px, 2vw, 28px); }
+  header img { width: clamp(64px, 7vw, 88px); border-radius: 50%; }
+  header div { flex: 1 1 200px; }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  h1:focus, h2:focus, h3:focus { outline: none; box-shadow: none; }
+  #qui { margin-top: 6px; overflow-wrap: anywhere; }
+  #reglages:not([hidden]) { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .rubriques { position: sticky; top: calc(var(--entete) + 20px); }
+  .rubriques ul { display: grid; gap: 6px; }
+  .rubriques a { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 18px; border-radius: var(--rayon); font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color .18s; }
+  .rubriques a:hover { background: var(--perle-claire); }
+  .rubriques a[aria-current] { background: var(--perle); box-shadow: inset 4px 0 var(--menthe); }
+  .rubriques svg { flex: none; }
+  h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+  h2 + p { margin-top: 8px; }
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-top: 24px; align-items: stretch; }
+  .carte { display: grid; align-content: start; gap: 22px; padding: clamp(20px, 2.2vw, 30px); border: 1px solid var(--filet); border-radius: 20px; }
+  h3 + p { margin-top: 6px; font-size: 17px; }
   strong { color: var(--graphite); overflow-wrap: anywhere; }
   .cache { display: none; }
-  #appareils { display: grid; gap: 12px; }
-  #appareils :global(li) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; border-radius: var(--rayon); background: var(--perle); color: var(--texte); }
+  #appareils { display: grid; gap: 12px; max-height: 340px; overflow-y: auto; }
+  #appareils :global(li) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 18px; border-radius: var(--rayon); background: var(--perle); color: var(--texte); }
   #appareils :global(b) { display: block; color: var(--graphite); }
   #appareils :global(.bouton) { min-height: 44px; padding: 6px 20px; }
-  [role=status]:not(#qui, :empty) { margin-top: 14px; color: var(--graphite); font-weight: 700; }
+  .carte [role=status]:not(.retour, :empty) { margin-top: 14px; color: var(--graphite); font-weight: 700; }
   summary { min-height: 44px; font-weight: 700; cursor: pointer; }
   details[open] summary { margin-bottom: 18px; }
   #parti:not([hidden]) { display: grid; gap: 24px; justify-items: start; }
-  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); padding: 32px 0; } }
+  @media (max-width: 860px) {
+    #reglages:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .rubriques { position: static; }
+    .rubriques ul { grid-template-columns: repeat(3, auto); padding: 5px; border-radius: 18px; background: var(--perle); }
+    .rubriques a { flex-direction: column; justify-content: center; gap: 4px; min-height: 64px; padding: 8px 6px; font-size: 16px; text-align: center; }
+    .rubriques a:hover { background: transparent; }
+    .rubriques a[aria-current] { background: var(--blanc); box-shadow: inset 0 -4px var(--menthe); }
+  }
 </style>

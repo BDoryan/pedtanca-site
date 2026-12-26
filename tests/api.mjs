@@ -47,18 +47,22 @@ async function controler(nom) {
   }
   await page.setViewportSize({ width: 1366, height: 900 })
 }
+/** Ouvre une rubrique de « Mon compte ». */
+const rubrique = async (nom) => { await page.getByRole('navigation', { name: 'Rubriques du compte' }).getByRole('link', { name: nom }).click(); await page.getByRole('heading', { level: 2, name: nom, exact: true }).waitFor() }
 const etape = async (nom, action) => { await action(); console.log(`ok  ${nom}`) }
 
 try {
   await etape('inscription, avec les erreurs de saisie', async () => {
     await aller('/inscription/')
     await cliquer('Créer mon compte')
+    await dit('Indiquez votre prénom.')
+    await dit('Indiquez votre nom.')
     await dit('Le compte est réservé aux personnes de 15 ans et plus.')
     await remplir('Votre adresse e-mail', ancienne)
     await remplir('Un mot de passe', mdp[0])
     await remplir('Confirmez le mot de passe', mdp[1])
-    await page.getByText('Ajouter mon prénom').click()
     await remplir('Prénom', 'Marie')
+    await remplir('Nom', 'Dupont')
     await page.getByLabel('J’ai 15 ans ou plus.').check()
     await cliquer('Créer mon compte')
     await dit('Les deux mots de passe sont différents.')
@@ -91,11 +95,25 @@ try {
   })
   await etape('profil', async () => {
     await remplir('Prénom', 'Zoé')
-    await page.locator('#profil [type=submit]').click()
+    await page.locator('#f-profil [type=submit]').click()
     await dit('Bonjour Zoé')
     await page.reload()
     await dit('Bonjour Zoé')
     assert.equal(await page.locator('#prenom').inputValue(), 'Zoé')
+  })
+  await etape('rubriques : une seule à la fois, retour et lien direct', async () => {
+    const visibles = () => page.locator('.rubrique:visible h2').allInnerTexts()
+    await rubrique('Mes données')
+    assert.deepEqual(await visibles(), ['Mes données'])
+    await controler('compte-donnees')
+    await rubrique('Sécurité')
+    await controler('compte-securite')
+    await page.goBack()
+    assert.deepEqual(await visibles(), ['Mes données'])
+    await aller('/compte/#securite')
+    await page.reload()
+    await page.locator('#reglages').waitFor()
+    assert.deepEqual(await visibles(), ['Sécurité'])
   })
   await etape('appareils : déconnecter un autre appareil', async () => {
     const autre = await navigateur.newContext()
@@ -124,6 +142,7 @@ try {
     await dit('Votre mot de passe est changé.')
   })
   await etape('changement d’adresse en deux clics', async () => {
+    await rubrique('Profil')
     await remplir('Nouvelle adresse e-mail', nouvelle)
     await cliquer('Changer d’adresse')
     await dit('Regardez vos mails')
@@ -135,6 +154,7 @@ try {
     await page.locator('#adresse', { hasText: nouvelle }).waitFor()
   })
   await etape('téléchargement des données', async () => {
+    await rubrique('Mes données')
     const [fichier] = await Promise.all([page.waitForEvent('download'), cliquer('Télécharger mes données')])
     const donnees = JSON.parse(await readFile(await fichier.path(), 'utf8'))
     assert.equal(donnees.compte.email, nouvelle)
@@ -166,6 +186,7 @@ try {
     await remplir('Mot de passe', mdp[0])
     await cliquer('Me connecter')
     await page.waitForURL('**/compte/')
+    await rubrique('Mes données')
     await page.getByText('Je veux supprimer mon compte').click()
     await remplir('Mot de passe, pour confirmer', mdp[0])
     const tailles = await page.locator('main button:visible').evaluateAll((b) => b.map((e) => e.getBoundingClientRect()).filter((r) => r.height < 24 || r.width < 24).length)

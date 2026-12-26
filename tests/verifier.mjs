@@ -92,7 +92,6 @@ const erreurFormulaire = async (page, nom) => {
 }
 /** Comme un gestionnaire de mots de passe : ajoute un élément à côté de chaque champ. Rien ne doit bouger. */
 const extension = async (page, nom) => {
-  await page.locator('summary').click()
   const deplacements = await page.evaluate(() => {
     const champs = [...document.querySelectorAll('main input')]
     const places = () => champs.map((c) => { const r = c.getBoundingClientRect(); return [r.top, r.left, r.height].map(Math.round).join() })
