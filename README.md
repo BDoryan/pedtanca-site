@@ -80,3 +80,7 @@ La pipeline ajoute **Concors en ligne à l'adresse `/app/`**, construit depuis l
 `public/sw.js` et la redirection de l'accueil (`Base.astro`) servent aux appareils qui avaient installé Concors à la racine du site. Il faut les garder.
 
 Les comptes, les formulaires et la newsletter ont besoin de `https://api.pedtanca.fr` (dépôt `pedtanca-api`).
+
+## Licence
+
+[MIT](LICENSE). La police DM Sans garde sa propre licence libre, l'[OFL](src/assets/polices/OFL.txt). Concors est distribué à part, sous GPL 3 ou ultérieure.
