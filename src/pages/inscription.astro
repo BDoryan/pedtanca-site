@@ -13,12 +13,8 @@ import MotDePasse from '../components/MotDePasse.astro'
       <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required data-vide="Indiquez votre adresse e-mail." aria-describedby="email-erreur" /><p class="erreur" id="email-erreur"></p></div>
       <MotDePasse id="motdepasse" name="password" label="Un mot de passe" nouveau />
       <MotDePasse id="motdepasse2" label="Confirmez le mot de passe" egal="motdepasse" />
-      <div class="champ">
-        <div class="case"><input id="age" name="quinzeAns" type="checkbox" required data-vide="Le compte est réservé aux personnes de 15 ans et plus." aria-describedby="age-erreur" /><label for="age">J’ai 15 ans ou plus.</label></div>
-        <p class="erreur" id="age-erreur"></p>
-      </div>
       </Formulaire>
-    <p class="info">Sans utilisation pendant deux ans, le compte est effacé. Nous vous prévenons avant. <a href="/confidentialite/#compte">Vos données</a></p>
+    <p class="info">Le compte est réservé aux personnes de 15 ans et plus. Sans utilisation pendant deux ans, le compte est effacé. Nous vous prévenons avant. <a href="/confidentialite/#compte">Vos données</a></p>
   </div>
   <div id="envoye" hidden>
     <p class="chapo">Nous avons écrit à <strong id="adresse"></strong>. Cliquez sur le lien du mail pour terminer. Il est valable 24 heures.</p>

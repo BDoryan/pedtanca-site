@@ -63,7 +63,6 @@ try {
     await remplir('Confirmez le mot de passe', mdp[1])
     await remplir('Prénom', 'Marie')
     await remplir('Nom', 'Dupont')
-    await page.getByLabel('J’ai 15 ans ou plus.').check()
     await cliquer('Créer mon compte')
     await dit('Les deux mots de passe sont différents.')
     await remplir('Confirmez le mot de passe', mdp[0])
