@@ -15,7 +15,7 @@ async function lien(adresse, sujet) {
   for (let i = 0; i < 60; i++) {
     const { messages } = await (await fetch(`http://127.0.0.1:8025/api/v1/search?query=${encodeURIComponent(`to:${adresse}`)}`)).json()
     const mail = messages.find((m) => m.Subject.includes(sujet))
-    if (mail) return (await (await fetch(`http://127.0.0.1:8025/api/v1/message/${mail.ID}`)).json()).Text.match(/http\S+/)[0]
+    if (mail) return (await (await fetch(`http://127.0.0.1:8025/api/v1/message/${mail.ID}`)).json()).Text.match(/http\S+#\S+/)[0]
     await new Promise((ok) => setTimeout(ok, 100))
   }
   throw new Error(`pas de mail « ${sujet} » pour ${adresse}`)
