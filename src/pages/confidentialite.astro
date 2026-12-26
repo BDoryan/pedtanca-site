@@ -11,8 +11,9 @@ import Base from '../layouts/Base.astro'
     <p>À votre première visite, nous vous demandons si vous acceptez de partager des statistiques. <strong>Sans votre accord, rien n’est envoyé.</strong> Si vous acceptez, nous recevons l’adresse des pages consultées, le site d’où vous venez et votre système (Windows, Android…). L’écran n’est pas enregistré sur ce site, et ce que vous écrivez dans un formulaire n’est jamais transmis avec ces statistiques.</p>
     <p><button class="bouton contour" type="button" data-statistiques hidden>Modifier mon choix</button></p>
     <h2>Quand vous utilisez Concors</h2>
-    <p>Vos concours, les noms des joueurs et les scores sont enregistrés <strong>sur votre appareil</strong>. Ils ne nous sont pas envoyés.</p>
-    <p>Concors vous pose la même question sur les statistiques. En ligne, votre choix est commun avec ce site. <strong>Sans votre accord, rien n’est envoyé.</strong> Si vous acceptez&nbsp;:</p>
+    <p>Vos concours, les noms des joueurs et les scores sont enregistrés <strong>sur votre appareil</strong>. Sans compte, ils ne nous sont pas envoyés.</p>
+    <p>Si vous vous connectez à votre compte dans Concors, une copie est aussi enregistrée en ligne. <a href="#compte">Ce que contient votre compte</a></p>
+    <p>Concors vous pose sa propre question sur les statistiques. Votre choix sur ce site ne vaut pas pour Concors. <strong>Sans votre accord, rien n’est envoyé.</strong> Si vous acceptez&nbsp;:</p>
     <ul>
       <li>nous recevons les fonctions utilisées, la version de Concors, votre système, et parfois un nombre d’équipes, de tours ou de terrains&nbsp;;</li>
       <li>l’écran est enregistré pour comprendre où l’on hésite. Les noms des joueurs, des équipes, des clubs et des concours, et tout ce que vous tapez, y sont remplacés par des étoiles&nbsp;;</li>
@@ -20,31 +21,35 @@ import Base from '../layouts/Base.astro'
     </ul>
     <h2>Où vont les statistiques</h2>
     <p>Elles sont traitées par PostHog, sur des serveurs en Europe. Un identifiant tiré au hasard est enregistré sur votre appareil pour relier vos visites entre elles. Comme tout service en ligne, PostHog reçoit aussi votre adresse IP au moment de l’envoi.</p>
-    <p>Vous pouvez changer d’avis à tout moment, avec «&nbsp;Gérer les cookies&nbsp;» en bas de chaque page de ce site, ou dans les <strong>Paramètres</strong> de Concors. Les envois s’arrêtent et l’identifiant est supprimé.</p>
+    <p>Vous pouvez changer d’avis à tout moment&nbsp;: pour ce site, avec «&nbsp;Gérer les cookies&nbsp;» en bas de chaque page&nbsp;; pour Concors, dans ses <strong>Paramètres</strong>. Les envois s’arrêtent et l’identifiant est supprimé.</p>
     <h2 id="compte">Quand vous créez un compte</h2>
     <p>Le compte est facultatif et réservé aux personnes de 15 ans et plus. Nous enregistrons, pour le faire fonctionner&nbsp;:</p>
     <ul>
       <li>votre adresse e-mail, et votre mot de passe sous une forme illisible, même pour nous&nbsp;;</li>
       <li>votre prénom et votre nom, pour savoir à qui appartient le compte&nbsp;;</li>
-      <li>vos appareils connectés, sous une forme courte comme «&nbsp;Firefox, Windows&nbsp;», et la date de votre dernière visite.</li>
+      <li>vos appareils connectés, sous une forme courte comme «&nbsp;Firefox, Windows&nbsp;», et la date de votre dernière visite&nbsp;;</li>
+      <li>si vous vous connectez dans Concors, une copie de vos concours&nbsp;: leur nom, leurs réglages, les noms des joueurs et les scores.</li>
     </ul>
+    <p>Cette copie sert à retrouver vos concours sur vos autres appareils, ou après une panne. Elle n’est pas publiée. Si vous vous déconnectez de Concors, elle reste dans votre compte, mais les changements suivants ne nous sont plus envoyés.</p>
     <p>Votre adresse IP sert à bloquer les essais répétés de mots de passe. Elle n’est pas enregistrée avec votre compte. Ces données sont stockées chez OVHcloud, et personne d’autre ne les utilise.</p>
     <p>Dans <a href="/compte/">Mon compte</a>, vous pouvez tout corriger, tout télécharger et tout supprimer vous-même. Sinon, voici quand nous effaçons&nbsp;:</p>
     <ul>
       <li>un compte jamais confirmé, après 7 jours&nbsp;;</li>
       <li>une connexion inutilisée, après 30 jours&nbsp;;</li>
-      <li>un compte inutilisé, après 2 ans. Nous vous écrivons un mois avant.</li>
+      <li>un compte inutilisé, après 2 ans. Nous vous écrivons un mois avant&nbsp;;</li>
+      <li>un concours que vous supprimez dans Concors en étant connecté, dès que Concors a internet. Seul son numéro, sans aucun contenu, est gardé un an, pour le retirer aussi de vos autres appareils.</li>
     </ul>
+    <p>Quand un compte est supprimé, la copie en ligne de ses concours l’est aussi. Ceux enregistrés sur vos appareils ne changent pas.</p>
     <h2>Quand vous nous écrivez</h2>
     <p>Les formulaires de contact et de signalement enregistrent ce que vous saisissez, pour vous répondre et améliorer les logiciels. Ces messages restent privés et sont effacés après <strong>12 mois</strong>. Votre adresse IP limite les envois en rafale, mais elle n’est pas conservée avec le message.</p>
     <p>Ces messages, comme les adresses de la newsletter, sont stockés chez OVHcloud, un hébergeur français. Une copie de chaque message nous est envoyée par mail, dans une boîte Gmail gérée par Google. Nous l’effaçons dans le même délai.</p>
     <h2>Quand vous vous inscrivez à la newsletter</h2>
     <p>Nous gardons votre adresse e-mail et la date de votre accord, jusqu’à votre désinscription. Une inscription non confirmée est effacée après 7 jours. Nous ne suivons ni l’ouverture des mails ni les clics.</p>
     <h2>Les sauvegardes</h2>
-    <p>Pour ne rien perdre en cas de panne, nous sauvegardons les comptes, les messages et les inscriptions chaque nuit. Une donnée effacée disparaît des sauvegardes au bout de 14 jours.</p>
+    <p>Pour ne rien perdre en cas de panne, nous sauvegardons les comptes, les concours enregistrés en ligne, les messages et les inscriptions chaque nuit. Une donnée effacée disparaît des sauvegardes au bout de 14 jours.</p>
     <h2>Vos droits</h2>
     <p>Vous pouvez demander à voir vos données, à les corriger, à les recevoir ou à les faire supprimer. Écrivez-nous avec le <a href="/contact/">formulaire de contact</a>&nbsp;: nous répondons sous un mois. Si la réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
-    <p>Dernière mise à jour&nbsp;: 26 décembre 2026.</p>
+    <p>Dernière mise à jour&nbsp;: 27 décembre 2026.</p>
   </div>
 </Base>
 <style>
