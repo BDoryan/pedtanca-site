@@ -4,9 +4,9 @@ export const site = {
     'PedTanca développe des logiciels libres et gratuits pour les clubs de pétanque. Découvrez Concors, pour organiser vos concours, et le règlement expliqué simplement.',
   /** La version en ligne de Concors ne change pas d'adresse : les concours y sont enregistrés dans le navigateur. */
   appConcors: 'https://www.pedtanca.fr/app/',
-  codeConcors: 'https://github.com/BDoryan/pedtanca-poc',
+  codeConcors: 'https://github.com/BDoryan/pedtanca-concors',
   codeSite: 'https://github.com/BDoryan/pedtanca-site',
-  versions: 'https://github.com/BDoryan/pedtanca-poc/releases',
+  versions: 'https://github.com/BDoryan/pedtanca-concors/releases',
   auteur: { nom: 'Doryan Bessiere', url: 'https://www.doryanbessiere.fr' }
 }
 

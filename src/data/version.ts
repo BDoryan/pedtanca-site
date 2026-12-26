@@ -6,7 +6,11 @@ interface Version { tag_name: string; published_at: string; assets: Fichier[] }
 /** Dernière version publiée de Concors, lue sur GitHub à la construction du site. Sans réseau, les boutons mènent à la page des versions. */
 async function lire(): Promise<Version | null> {
   try {
-    const reponse = await fetch('https://api.github.com/repos/BDoryan/pedtanca-poc/releases/latest', { signal: AbortSignal.timeout(8000) })
+    const reponse = await fetch('https://api.github.com/repos/BDoryan/pedtanca-concors/releases/latest', {
+      signal: AbortSignal.timeout(8000),
+      // Dans la pipeline, GitHub limite vite les lectures anonymes.
+      headers: process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
+    })
     if (!reponse.ok) throw new Error(String(reponse.status))
     return await reponse.json()
   } catch (erreur) {

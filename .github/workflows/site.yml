@@ -1,0 +1,51 @@
+name: Site
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+  # Chaque nuit : reprend la dernière version de Concors, et son numéro sur la page de téléchargement.
+  schedule: [{ cron: '20 3 * * *' }]
+permissions: { contents: read }
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - name: Liens, accessibilité, clavier et statistiques
+        run: |
+          npm run preview > /dev/null 2>&1 &
+          curl -fsS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:4321/
+          npm test
+
+      # Concors en ligne reste à l'adresse /app/ : les concours des utilisateurs sont enregistrés dans leur navigateur pour cette adresse.
+      - uses: actions/checkout@v4
+        with: { repository: BDoryan/pedtanca-concors, ref: main, path: concors }
+      - name: Ajouter Concors dans /app/
+        working-directory: concors
+        env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
+        run: |
+          npm ci
+          npm run build:pwa
+          test -s out/web/app/index.html && test -s out/web/app/sw.js && test -s out/web/app/manifest.webmanifest
+          cp -r out/web/app ../dist/app
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+
+  publier:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    concurrency: { group: pages, cancel-in-progress: false }
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

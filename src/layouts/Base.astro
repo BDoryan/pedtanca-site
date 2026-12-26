@@ -67,6 +67,12 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe
     <link rel="preload" href={bold} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
+    {Astro.url.pathname === '/' && (
+      <script is:inline>
+        // Concors était installé à la racine : les anciennes icônes doivent encore ouvrir le logiciel, pas le site.
+        if (matchMedia('(display-mode: standalone)').matches || navigator.standalone || location.hash.startsWith('#/')) location.replace('/app/' + location.search + location.hash)
+      </script>
+    )}
     <script type="application/ld+json" is:inline set:html={json} />
   </head>
   <body>

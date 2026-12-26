@@ -71,7 +71,12 @@ Seules les pages vues sont transmises. Rien ne part depuis `localhost`. Pour tou
 
 GitHub Pages ne fait pas de redirections 301. Les anciennes adresses passent donc par de petites pages de redirection, déclarées dans `astro.config.mjs`.
 
-## Avant la mise en ligne
+## Publication
 
-- Construire **sans** fichier `.env`, puis tester un envoi de chaque formulaire.
-- `www.pedtanca.fr` est aujourd'hui publié par le dépôt de Concors, et un domaine ne peut appartenir qu'à un seul dépôt. En le déplaçant ici, il faut continuer à servir Concors à l'adresse `/app/` : les concours des utilisateurs en ligne sont enregistrés dans leur navigateur pour cette adresse.
+Chaque envoi sur `main` lance `.github/workflows/site.yml` : construction, contrôles, puis publication sur `www.pedtanca.fr`. Si un contrôle échoue, le site en ligne ne change pas.
+
+La pipeline ajoute **Concors en ligne à l'adresse `/app/`**, construit depuis la branche `main` de [pedtanca-concors](https://github.com/BDoryan/pedtanca-concors). Cette adresse ne doit pas changer : les concours des utilisateurs sont enregistrés dans leur navigateur pour elle. Une publication a aussi lieu chaque nuit, pour reprendre la dernière version de Concors. Pour ne pas attendre : onglet **Actions** > **Site** > **Run workflow**.
+
+`public/sw.js` et la redirection de l'accueil (`Base.astro`) servent aux appareils qui avaient installé Concors à la racine du site. Il faut les garder.
+
+Les comptes, les formulaires et la newsletter ont besoin de `https://api.pedtanca.fr` (dépôt `pedtanca-api`).

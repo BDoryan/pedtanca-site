@@ -36,4 +36,4 @@ Si vous avez organisé un concours avec l’une de ces versions, jetez un œil �
 
 En ligne, vous avez déjà la dernière version, ou vous l’aurez à la prochaine ouverture. Sur un ordinateur, ouvrez les Paramètres et cliquez sur « Vérifier les mises à jour ». [Voir le tutoriel](/tutoriels/concors/mettre-a-jour-concors/)
 
-La liste complète des changements est [sur GitHub](https://github.com/BDoryan/pedtanca-poc/releases).
+La liste complète des changements est [sur GitHub](https://github.com/BDoryan/pedtanca-concors/releases).
