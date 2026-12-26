@@ -1,0 +1,93 @@
+---
+/** Déroulé d'une formule en un schéma, sur fond sombre. La boule menthe est toujours la même équipe, ou le même joueur : on la suit du début à la fin. */
+const { formule } = Astro.props as { formule: string }
+
+type Point = [x: number, y: number]
+const R = 8
+const large = ['concours-en-4-parties', 'poules-et-phase-finale'].includes(formule)
+
+// Quatre tours de trois parties : la place de l'équipe suivie change, mais elle joue toujours.
+const tours = [[0, 1], [1, 0], [0, 0], [1, 2]].map(([cote, rang], t) => ({ x: 47 + t * 102, cote, rang }))
+// Quatre joueurs, trois tours, trois partenaires différents pour le premier.
+const carre: Point[] = [[-18, -18], [18, -18], [-18, 18], [18, 18]]
+const tournante = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]]
+const seuls: Point[] = [[22, 34], [58, 22], [46, 62], [84, 50], [20, 88], [72, 94]]
+---
+<svg viewBox={`0 0 ${large ? 400 : 240} 120`} aria-hidden="true" fill="none" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">
+  {formule === 'concours-en-4-parties' && tours.map(({ x, cote, rang }) => (
+    <>
+      <rect class="cadre" x={x - 41} y="6" width="82" height="108" rx="12" />
+      {[0, 1, 2].map((r) => (
+        <>
+          <path class="trait" d={`M${x - 8} ${28 + r * 32}H${x + 8}`} />
+          {[0, 1].map((c) => <circle class={c === cote && r === rang ? 'suivie' : 'boule'} cx={x - 20 + c * 40} cy={28 + r * 32} r={R} />)}
+        </>
+      ))}
+    </>
+  ))}
+
+  {formule === 'poules-et-phase-finale' && (
+    <>
+      {/* Deux poules de quatre : deux équipes sortent de chacune, ce qui donne les quatre demi-finalistes. */}
+      {[0, 1].map((l) => (
+        <>
+          <rect class="cadre" x="26" y={4 + l * 58} width="92" height="54" rx="12" />
+          {[0, 1, 2, 3].map((i) => <circle class={l + i === 0 ? 'suivie' : 'boule'} cx={56 + (i % 2) * 32} cy={20 + l * 58 + (i > 1 ? 22 : 0)} r="7" />)}
+        </>
+      ))}
+      <path class="trait" d="M140 60H162M155 53L162 60L155 67" />
+      <path class="trait" d="M196 44H222V30M196 76H222V104H196M222 90H284V60" />
+      <path class="chemin" d="M196 16H222V30H284V60H338" />
+      {[16, 44, 76, 104].map((y, i) => <circle class={i === 0 ? 'suivie' : 'boule'} cx="188" cy={y} r={R} />)}
+      <circle class="suivie" cx="253" cy="30" r={R} /><circle class="boule" cx="253" cy="90" r={R} />
+      <circle class="halo" cx="352" cy="60" r="24" /><circle class="suivie" cx="352" cy="60" r="13" />
+    </>
+  )}
+
+  {formule === 'concours-b' && (
+    <>
+      <rect class="cadre" x="6" y="31" width="58" height="58" rx="12" />
+      {[0, 1, 2, 3].map((i) => <circle class={i === 2 ? 'suivie' : 'boule'} cx={24 + (i % 2) * 22} cy={i > 1 ? 71 : 49} r="7" />)}
+      <path class="trait" d="M64 52H82Q92 52 92 42V38Q92 28 102 28H195" />
+      <path class="chemin" d="M64 68H82Q92 68 92 78V82Q92 92 102 92H195" />
+      <circle class="pion" cx="138" cy="28" r="14" /><text x="138" y="33.500">A</text>
+      <circle class="pion b" cx="138" cy="92" r="14" /><text class="b" x="138" y="97.500">B</text>
+      <circle class="boule" cx="206" cy="28" r="11" />
+      <circle class="halo" cx="206" cy="92" r="20" /><circle class="suivie" cx="206" cy="92" r="11" />
+    </>
+  )}
+
+  {formule === 'melee' && (
+    <>
+      {seuls.map(([x, y], i) => <circle class={i === 2 ? 'suivie' : 'boule'} cx={x} cy={y} r={R} />)}
+      <path class="trait" d="M112 60H134M127 53L134 60L127 67" />
+      {[0, 1, 2].map((l) => (
+        <>
+          <rect class="cadre" x="162" y={6 + l * 38} width="72" height="32" rx="16" />
+          <circle class={l === 1 ? 'suivie' : 'boule'} cx="182" cy={22 + l * 38} r={R} /><circle class="boule" cx="214" cy={22 + l * 38} r={R} />
+        </>
+      ))}
+    </>
+  )}
+
+  {formule === 'melee-tournante' && tournante.map((paires, t) => (
+    <g transform={`translate(${40 + t * 80} 60)`}>
+      <rect class="cadre" x="-34" y="-34" width="68" height="68" rx="12" />
+      {[...paires].reverse().map(([a, b]) => <path class={a === 0 ? 'chemin' : 'trait'} d={`M${carre[a]}L${carre[b]}`} />)}
+      {carre.map(([x, y], i) => <circle class={i === 0 ? 'suivie' : 'boule'} cx={x} cy={y} r={R} />)}
+    </g>
+  ))}
+</svg>
+<style>
+  svg { width: 100%; }
+  .cadre { fill: #ffffff0a; stroke: #4a4f57; stroke-width: 1.5; }
+  .trait { stroke: #7d858a; }
+  .chemin { stroke: var(--menthe); }
+  .boule { fill: #c9cfcf; }
+  .suivie { fill: var(--menthe); }
+  .halo { fill: var(--menthe); opacity: .18; }
+  .pion { fill: #282b30; stroke: #7d858a; }
+  .pion.b { stroke: var(--menthe); }
+  text { fill: #c9cfcf; font-size: 15px; font-weight: 700; text-anchor: middle; }
+  text.b { fill: var(--menthe); }
+</style>
