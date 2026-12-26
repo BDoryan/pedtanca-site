@@ -28,6 +28,8 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
       </div>
       <div class="champ"><label for="appareil">Votre appareil <small>(facultatif)</small></label><input id="appareil" name="appareil" aria-describedby="appareil-aide" /><small id="appareil-aide">Par exemple&nbsp;: ordinateur Windows, iPad.</small></div>
       <div class="champ"><label for="version">Version de Concors <small>(facultatif)</small></label><input id="version" name="version" aria-describedby="version-aide" /><small id="version-aide">Elle est écrite en bas du menu.</small></div>
+      <div class="champ"><label for="concours">Type de concours <small>(facultatif)</small></label><input id="concours" name="concours" maxlength="200" aria-describedby="concours-aide" /><small id="concours-aide">Par exemple&nbsp;: doublette, 12 équipes, tour 2.</small></div>
+      <p class="info" id="prerempli" hidden>Concors a rempli ces cases pour nous aider à comprendre. Vous pouvez les modifier ou les effacer.</p>
       <div class="champ"><label for="courriel">Votre adresse e-mail <small>(facultatif, pour vous répondre)</small></label><input id="courriel" name="email" type="email" autocomplete="email" aria-describedby="courriel-erreur" /><p class="erreur" id="courriel-erreur"></p></div>
       <p class="info">Votre message reste privé et il est effacé après 12 mois. <a href="/confidentialite/">En savoir plus</a></p>
     </Formulaire>
@@ -42,11 +44,13 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
   choix.forEach((c) => c.addEventListener('change', montrer))
   document.querySelector('form.formulaire')!.addEventListener('reset', () => setTimeout(montrer))
   addEventListener('pageshow', montrer)
-  // Concors peut ouvrir cette page avec ?version=…&appareil=…
+  // Concors peut ouvrir cette page avec ?version=…&appareil=…&concours=…
   const parametres = new URLSearchParams(location.search)
-  for (const nom of ['version', 'appareil']) {
+  for (const nom of ['version', 'appareil', 'concours']) {
     const valeur = parametres.get(nom)
-    if (valeur) document.querySelector<HTMLInputElement>(`#${nom}`)!.value = valeur.slice(0, 120)
+    if (!valeur) continue
+    document.querySelector<HTMLInputElement>(`#${nom}`)!.value = valeur.slice(0, 120)
+    document.querySelector<HTMLElement>('#prerempli')!.hidden = false
   }
 </script>
 <style>
