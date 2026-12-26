@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import Voir from '../components/Voir.astro'
+import concours from '../assets/illustrations/concours.webp'
+import papier from '../assets/illustrations/papier.webp'
+import { site } from '../data/site'
+import { apropos } from '../data/navigation'
+const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about: { '@id': 'https://www.pedtanca.fr/#organisation' } }]
+---
+<Base titre="Un logiciel de concours de pétanque né dans un club | PedTanca" description="Doryan Bessiere, membre d’un club de pétanque, raconte pourquoi il a créé PedTanca : des logiciels gratuits et libres pour aider les bénévoles des clubs." fil={[apropos]} {donnees}>
+  <header class="tete">
+    <h1>Un logiciel de concours de pétanque né dans un club</h1>
+    <div class="image"><Picture src={concours} formats={['avif', 'webp']} widths={[480, 766]} sizes="(max-width: 860px) 92vw, 620px" alt="Un concours de pétanque sur la place d’un village, devant les platanes et l’église" loading="eager" /></div>
+  </header>
+  <div class="recit">
+    <div class="texte">
+      <p class="chapo">Je m’appelle Doryan Bessiere, et je suis membre d’un club de pétanque.</p>
+      <p>Un jour de concours, il y a ceux qui jouent, et ceux qui font jouer les autres. À la table de marque, des bénévoles inscrivent les équipes, tirent les parties au sort, notent les scores et refont le classement. Tout repose sur eux, et ils n’ont pas toujours le temps de sortir leurs boules.</p>
+      <p>En regardant comment s’organisaient les concours, je me suis dit qu’un outil simple pouvait leur rendre une partie de leur journée.</p>
+      <h2>Un premier logiciel pour mon club</h2>
+      <p>Je l’ai appelé PetanqueManager. Il faisait le tirage, gardait les scores et donnait le classement. Il était fait pour mon club. Puis les années ont passé, et je ne le maintenais plus.</p>
+      <h2>Tout reprendre, pour tous les clubs</h2>
+      <p>J’ai fini par rouvrir ce projet étudiant, et j’ai tout réécrit. J’ai gardé ce que les habitués connaissaient&nbsp;: les équipes par numéro, les parties par tour, les scores saisis depuis le tableau. Le reste est neuf.</p>
+      <p>Ce logiciel s’appelle aujourd’hui <a href="/concors/">Concors</a>. Il gère les concours en 4 parties, les poules, la mêlée. Il fonctionne sans internet au bord des terrains, et il est gratuit pour tout le monde.</p>
+    </div>
+  </div>
+  <section class="bande perle duo">
+    <div class="image"><Picture src={papier} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 92vw, 580px" alt="Un organisateur compare son tableau de concours sur papier et son ordinateur" loading="lazy" /></div>
+    <div class="texte">
+      <h2>PedTanca, pour la suite</h2>
+      <p>Un club, ce n’est pas seulement un concours. PedTanca est le nom de la suite de logiciels que je construis autour de cette idée&nbsp;: des outils simples pour celles et ceux qui font vivre la pétanque. Concors en est le premier.</p>
+      <p>Son nom rappelle l’origine du mot pétanque&nbsp;: en provençal, <span lang="oc">pè tanca</span> désigne le pied planté au sol.</p>
+    </div>
+  </section>
+  <section class="bande principes" aria-labelledby="titre-principes">
+    <h2 id="titre-principes">Ce à quoi je tiens</h2>
+    <ul>
+      <li><h3>Des mots de tous les jours</h3><p>Si un bénévole doit demander ce que veut dire un bouton, c’est le bouton qu’il faut changer.</p></li>
+      <li><h3>Gratuit et libre</h3><p>Le code de Concors est public. Un club peut s’en servir sans rien payer, et sans dépendre de moi.</p></li>
+      <li><h3>Vos concours vous appartiennent</h3><p>Ils restent sur votre appareil. Concors fonctionne sans compte et sans connexion.</p></li>
+    </ul>
+    <div class="boutons"><a class="bouton" href="/contact/">M’écrire</a><a class="bouton contour" href={site.auteur.url} target="_blank" rel="noopener">Voir mon site<span class="invisible"> (nouvel onglet)</span></a></div>
+  </section>
+  <Voir liens={['/concors/', '/guides/organiser-un-concours-de-petanque/', '/blog/petanquemanager-pedtanca-concors/']} />
+</Base>
+<style>
+  .tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4vw, 52px) var(--marge) 0; }
+  h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+  .recit { display: grid; justify-items: center; padding: clamp(44px, 6vw, 88px) var(--marge); }
+  .recit .texte { max-width: 38em; font-size: 19px; }
+  .recit .chapo { color: var(--graphite); font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+  .principes { display: grid; gap: 40px; }
+  .principes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
+  .principes h3 { margin-bottom: 8px; }
+  @media (max-width: 860px) { .tete, .principes ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

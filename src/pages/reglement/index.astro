@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Dessin from '../../components/Dessin.astro'
+import Recherche from '../../components/Recherche.astro'
+import SourceReglement from '../../components/SourceReglement.astro'
+import { parOrdre } from '../../data/pages'
+import { nouveautes2027, lexique } from '../../data/navigation'
+import { fr } from '../../data/site'
+
+const pages = parOrdre(await getCollection('reglement')).filter((p) => p.data.dessin)
+const themes = await Promise.all(pages.map(async (p) => ({
+  href: `/reglement/${p.id}/`, nom: p.data.nom, dessin: p.data.dessin!,
+  questions: (await render(p)).headings.filter((h) => h.depth === 2)
+})))
+const total = themes.reduce((n, t) => n + t.questions.length, 0)
+---
+<Base titre="Règlement de la pétanque 2027 : questions et réponses | PedTanca" description="Distance du but, cochonnet sorti, boule nulle, cartons, temps de jeu : le règlement de la pétanque 2027 expliqué simplement, article par article." fil={[{ nom: 'Règlement', href: '/reglement/' }]}>
+  <header class="tete pile">
+    <h1>Le règlement de la pétanque, en questions simples</h1>
+    <p class="chapo">Une hésitation pendant une partie&nbsp;? Cherchez un mot, ou choisissez un thème.</p>
+    <Recherche label={`Chercher parmi les ${total} questions`} exemple="cochonnet, minute, carton…" groupes=".themes section" un="question" plusieurs="questions" />
+    <p class="liens"><a href={nouveautes2027.href}>Ce qui change en 2027</a> <a href={lexique.href}>Lexique de la pétanque</a></p>
+  </header>
+  <div class="themes">
+    {themes.map((t) => (
+      <section aria-labelledby={`t-${t.dessin}`}>
+        <Dessin nom={t.dessin} />
+        <div>
+          <h2 id={`t-${t.dessin}`}><a href={t.href}>{t.nom}</a></h2>
+          <ul>{t.questions.map((q) => <li><a href={`${t.href}#${q.slug}`}>{fr(q.text)}</a></li>)}</ul>
+        </div>
+      </section>
+    ))}
+  </div>
+  <div class="source"><SourceReglement /></div>
+</Base>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .liens { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .liens a { display: inline-flex; align-items: center; min-height: 44px; color: var(--graphite); font-weight: 700; }
+  .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(28px, 5vw, 80px); padding: clamp(36px, 4vw, 60px) var(--marge); }
+  section { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; align-content: start; }
+  section[hidden] { display: none; }
+  section > :global(svg) { width: 56px; height: 56px; }
+  h2 { padding-top: 10px; font-size: 1.6rem; }
+  h2 a { text-decoration: none; }
+  ul { margin-top: 8px; }
+  li a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; color: var(--texte); line-height: 1.35; text-decoration: none; }
+  li a:hover, h2 a:hover { color: var(--graphite); text-decoration: underline; text-decoration-color: var(--menthe); }
+  .source { max-width: 860px; margin-left: var(--marge); margin-right: var(--marge); padding-bottom: clamp(56px, 7vw, 100px); }
+  @media (max-width: 860px) { .themes { grid-template-columns: minmax(0, 1fr); } }
+</style>

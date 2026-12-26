@@ -1,0 +1,247 @@
+---
+import { Picture } from 'astro:assets'
+import logo from '../assets/marque/logo-horizontal-graphite.svg?url'
+import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
+import capture from '../assets/captures/poules.png'
+import cercle from '../assets/illustrations/boules.webp'
+import guide from '../assets/illustrations/concours.webp'
+import Dessin from './Dessin.astro'
+import { compte, connexion, rubriques, partager, equipes, decouvrir, nouveautes2027, lexique, apropos, contact, concors, guideConcours } from '../data/navigation'
+import { fr } from '../data/site'
+
+const ici = Astro.url.pathname
+const dans = (href: string) => ici.startsWith(href)
+const actives: Record<string, boolean> = {
+  logiciels: dans('/concors/'),
+  reglement: dans('/reglement/'),
+  ressources: dans('/guides/') || dans('/tutoriels/') || dans('/blog/')
+}
+const vignettes = {
+  reglement: { image: cercle, lien: nouveautes2027 },
+  ressources: { image: guide, lien: guideConcours }
+} as const
+---
+<header class="entete">
+  <div class="barre">
+    <a class="logo" href="/" aria-label="PedTanca, accueil"><img src={logo} alt="" width="222" height="40" /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="traits" aria-hidden="true"></span><span class="texte">Menu</span>
+    </button>
+    <nav id="menu" aria-label="Navigation principale">
+      <ul class="principal">
+        {rubriques.map((rubrique) => (
+          <li class="rubrique">
+            <button class:list={['onglet', { active: actives[rubrique.id] }]} type="button" aria-expanded="false" aria-controls={`panneau-${rubrique.id}`}>
+              {rubrique.nom}
+              <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.500 1.500L6 6L10.500 1.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class:list={['panneau', rubrique.id]} id={`panneau-${rubrique.id}`}>
+              <div class="grille">
+                {rubrique.id === 'logiciels' ? (
+                  <a class="carte" href={concors.href}>
+                    <img class="produit" src={logoConcors} alt="Concors, logiciel de concours de pétanque" width="240" height="42" />
+                    <Picture src={capture} formats={['avif', 'webp']} widths={[360, 720]} sizes="360px" alt="" loading="lazy" />
+                    <span class="mot">Organisez vos concours du tirage à la finale, gratuitement.</span>
+                    <span class="appel">Découvrir Concors</span>
+                  </a>
+                ) : (
+                  <a class="carte" href={vignettes[rubrique.id as 'reglement'].lien.href}>
+                    <Picture src={vignettes[rubrique.id as 'reglement'].image} formats={['avif', 'webp']} widths={[360, 720]} sizes="360px" alt="" loading="lazy" />
+                    <span class="appel">{fr(vignettes[rubrique.id as 'reglement'].lien.nom)}</span>
+                    <span class="mot">{vignettes[rubrique.id as 'reglement'].lien.texte}</span>
+                  </a>
+                )}
+                {rubrique.colonnes.map((colonne) => (
+                  <div class="colonne">
+                    <p class="titre" id={`${rubrique.id}-${colonne.liens[0].href.split('/').at(-2)}`}>{colonne.titre}</p>
+                    <ul aria-labelledby={`${rubrique.id}-${colonne.liens[0].href.split('/').at(-2)}`}>
+                      {colonne.liens.map((lien) => (
+                        <li>
+                          <a href={lien.href} aria-current={ici === lien.href ? 'page' : undefined}>
+                            {lien.dessin && <Dessin nom={lien.dessin} />}
+                            <span><b>{fr(lien.nom)}</b>{lien.texte && <small>{fr(lien.texte)}</small>}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {colonne === partager && (
+                      <>
+                        <p class="titre second" id="taille-equipes">Taille des équipes</p>
+                        <ul class="ligne" aria-labelledby="taille-equipes">{equipes.map((l) => <li><a href={l.href}><b>{l.nom}</b></a></li>)}</ul>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <ul class="bas">
+                {rubrique.id === 'logiciels' && decouvrir.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}
+                {rubrique.id === 'reglement' && [rubrique.entree, lexique].map((l) => <li><a href={l.href}>{l.nom}</a></li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+        {[apropos, contact].map((lien) => (
+          <li><a class="onglet" href={lien.href} aria-current={ici === lien.href ? 'page' : undefined}>{lien.nom}</a></li>
+        ))}
+        <li class="compte">
+          <a class="connexion" href={connexion.href} aria-current={ici === connexion.href ? 'page' : undefined}>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="6.200" r="3.700" fill="none" stroke="currentColor" stroke-width="2" /><path d="M3 17.500C3 13.800 6 12 10 12S17 13.800 17 17.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            <span>{connexion.nom}</span>
+          </a>
+          <script is:inline define:vars={{ compte, ici }}>
+            // Repère posé à la connexion (voir src/lib/api.ts) : évite d'interroger l'API à chaque page.
+            try {
+              if (localStorage.getItem('pedtanca:compte') === '1') {
+                const lien = document.querySelector('.connexion')
+                lien.href = compte.href
+                lien.querySelector('span').textContent = compte.nom
+                if (ici === compte.href) lien.setAttribute('aria-current', 'page')
+              }
+            } catch {}
+          </script>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const entete = document.querySelector<HTMLElement>('.entete')!
+  const burger = entete.querySelector<HTMLButtonElement>('.burger')!
+  const onglets = [...entete.querySelectorAll<HTMLButtonElement>('button.onglet')]
+  const mobile = matchMedia('(max-width: 1023px)')
+  const horsMenu = () => document.querySelectorAll<HTMLElement>('main, .pied, .evitement')
+
+  const ouvert = (b: HTMLButtonElement) => b.ariaExpanded === 'true'
+  const fermerPanneaux = (sauf?: HTMLButtonElement) =>
+    onglets.forEach((b) => { if (b !== sauf) b.ariaExpanded = 'false' })
+  const basculerMenu = (etat: boolean) => {
+    burger.ariaExpanded = String(etat)
+    burger.querySelector('.texte')!.textContent = etat ? 'Fermer' : 'Menu'
+    document.documentElement.classList.toggle('menu-ouvert', etat)
+    // Sur mobile, le menu couvre la page : le reste ne doit plus être atteignable.
+    horsMenu().forEach((el) => { el.inert = etat })
+    if (!etat) fermerPanneaux()
+  }
+
+  burger.addEventListener('click', () => basculerMenu(!ouvert(burger)))
+  for (const onglet of onglets) {
+    onglet.addEventListener('click', () => {
+      const etat = !ouvert(onglet)
+      fermerPanneaux(onglet)
+      onglet.ariaExpanded = String(etat)
+    })
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return
+    const actif = onglets.find(ouvert)
+    if (actif) {
+      actif.ariaExpanded = 'false'
+      actif.focus()
+    } else if (ouvert(burger)) {
+      basculerMenu(false)
+      burger.focus()
+    }
+  })
+  document.addEventListener('click', (e) => {
+    if (!mobile.matches && !entete.contains(e.target as Node)) fermerPanneaux()
+  })
+  entete.addEventListener('focusout', (e) => {
+    if (!mobile.matches && e.relatedTarget && !entete.contains(e.relatedTarget as Node)) fermerPanneaux()
+  })
+  mobile.addEventListener('change', () => basculerMenu(false))
+  // Retour arrière du navigateur : la page revient avec le menu fermé.
+  addEventListener('pageshow', () => basculerMenu(false))
+</script>
+
+<style>
+  .entete { position: sticky; top: 0; z-index: 20; background: var(--blanc); border-bottom: 1px solid var(--filet); }
+  .barre { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--entete); padding: 0 var(--marge); }
+  .logo { flex: none; display: flex; align-items: center; min-height: 48px; }
+  .logo img { width: 208px; }
+  .principal { display: flex; align-items: center; gap: 4px; }
+  .onglet { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+  .onglet:hover, .onglet[aria-expanded='true'] { background: var(--perle); }
+  .onglet svg { transition: transform .18s; }
+  .onglet[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .onglet.active, .onglet[aria-current] { text-decoration: underline; text-decoration-color: var(--menthe); text-decoration-thickness: 4px; text-underline-offset: 9px; }
+
+  .compte { margin-left: 10px; }
+  .connexion { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 2px solid var(--graphite); border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; transition: background-color .18s, color .18s; }
+  .connexion:hover, .connexion[aria-current] { background: var(--graphite); color: var(--blanc); }
+
+  .panneau { display: none; }
+  .onglet[aria-expanded='true'] + .panneau { display: block; }
+  :global(html:not(.js)) .rubrique:focus-within .panneau, :global(html:not(.js)) .rubrique:hover .panneau { display: block; }
+  .grille { display: grid; gap: 28px clamp(24px, 3vw, 48px); }
+  .carte { display: grid; align-content: start; gap: 12px; padding: 18px; border-radius: var(--rayon); background: var(--perle); text-decoration: none; }
+  .carte :global(img) { width: 100%; border-radius: 8px; }
+  .carte .produit { width: 200px; border-radius: 0; margin-bottom: 4px; }
+  .carte :global(picture img) { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  .carte .mot { color: var(--texte); font-size: 16px; line-height: 1.45; }
+  .carte .appel { font-weight: 700; font-size: 18px; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  .carte:hover .appel { text-decoration-color: var(--menthe); }
+  .titre { color: var(--texte); font-size: 16px; padding: 0 12px 8px; }
+  .colonne li a { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 7px 12px; border-radius: 10px; text-decoration: none; line-height: 1.3; }
+  .colonne li a:hover { background: var(--perle-claire); }
+  .colonne li a:hover b { text-decoration: underline; text-decoration-color: var(--menthe); }
+  .colonne b { display: block; font-size: 17px; }
+  .colonne small { display: block; margin-top: 2px; font-size: 15px; color: var(--texte); }
+  .colonne :global(svg) { flex: none; width: 40px; height: 40px; }
+  .second { margin-top: 18px; padding-bottom: 0; }
+  .ligne { display: flex; flex-wrap: wrap; }
+  .bas:empty { display: none; }
+  .bas { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--filet); }
+  .bas a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .bas a:hover { text-decoration: underline; text-decoration-color: var(--menthe); }
+  .burger { display: none; }
+
+  @media (min-width: 1024px) and (max-width: 1180px) {
+    .logo img { width: 176px; }
+    .barre { gap: 12px; }
+    .onglet { padding: 0 11px; gap: 7px; font-size: 16px; }
+    .connexion { padding: 0 15px; font-size: 16px; }
+    .principal { gap: 0; }
+  }
+  @media (min-width: 1024px) {
+    .panneau { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--entete)); overflow-y: auto; padding: 30px var(--marge) 18px; background: var(--blanc); border-block: 1px solid var(--filet); box-shadow: 0 30px 50px -30px rgb(27 29 33 / .4); }
+    .grille { grid-template-columns: 320px repeat(3, minmax(0, 1fr)); }
+    .reglement .grille { grid-template-columns: 340px minmax(0, 1fr); }
+    .reglement .colonne ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; }
+    .ressources .grille { grid-template-columns: 380px repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 1023px) {
+    .entete { --entete: 68px; }
+    .logo img { width: 176px; }
+    .burger { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 18px; border: 2px solid var(--graphite); border-radius: 999px; background: none; font-weight: 700; }
+    :global(html:not(.js)) .burger { display: none; }
+    .traits { position: relative; width: 20px; height: 14px; }
+    .traits::before, .traits::after { content: ''; position: absolute; left: 0; right: 0; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, top .2s; }
+    .traits::before { top: 2px; }
+    .traits::after { top: 10px; }
+    .burger[aria-expanded='true'] .traits::before { top: 6px; transform: rotate(45deg); }
+    .burger[aria-expanded='true'] .traits::after { top: 6px; transform: rotate(-45deg); }
+    :global(html:not(.js)) .barre { flex-wrap: wrap; }
+    :global(.js) nav { display: none; position: fixed; inset: 69px 0 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--marge) 48px; background: var(--blanc); }
+    :global(.js.menu-ouvert) nav { display: block; }
+    :global(html.menu-ouvert) { overflow: hidden; }
+    .principal { display: block; }
+    .principal > li { border-bottom: 1px solid var(--filet); }
+    .principal > .compte { margin: 28px 0 0; border: 0; }
+    .connexion { width: 100%; min-height: 56px; font-size: 18px; }
+    .onglet { width: 100%; min-height: 64px; padding: 0; border-radius: 6px; justify-content: space-between; font-size: 22px; letter-spacing: -.015em; }
+    .onglet:hover, .onglet[aria-expanded='true'] { background: none; }
+    .onglet svg { width: 18px; height: 12px; }
+    .panneau { padding: 4px 0 24px; }
+    .colonne li a { padding-inline: 0; min-height: 52px; }
+    .titre { padding-inline: 0; }
+    .ligne { gap: 0 28px; }
+    .carte :global(picture img) { aspect-ratio: 16 / 8; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reglement .colonne { grid-column: 1 / -1; }
+    .reglement .colonne ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  }
+</style>

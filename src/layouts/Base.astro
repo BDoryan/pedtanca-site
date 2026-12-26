@@ -1,0 +1,86 @@
+---
+import '../styles/global.css'
+import regular from '../assets/polices/DMSans_400Regular.woff2?url'
+import bold from '../assets/polices/DMSans_700Bold.woff2?url'
+import Entete from '../components/Entete.astro'
+import Fil from '../components/Fil.astro'
+import Pied from '../components/Pied.astro'
+import Statistiques from '../components/Statistiques.astro'
+import { site, fr } from '../data/site'
+
+interface Props {
+  titre: string
+  description: string
+  /** Fil d'Ariane, sans l'accueil */
+  fil?: { nom: string; href: string }[]
+  /** Données structurées propres à la page */
+  donnees?: Record<string, unknown>[]
+  nonReferencee?: boolean
+  /** Image de partage propre à la page, à la place de celle du site */
+  imagePartage?: string
+  article?: boolean
+}
+const { titre, description, fil = [], donnees = [], nonReferencee = false, imagePartage, article = false } = Astro.props
+const absolue = (chemin: string) => new URL(chemin, Astro.site).href
+const canonique = absolue(Astro.url.pathname)
+const partage = absolue(imagePartage ?? '/partage.png')
+
+const graphe = [
+  {
+    '@type': 'Organization', '@id': absolue('/#organisation'), name: site.nom, url: absolue('/'),
+    logo: absolue('/icone-512.png'), founder: { '@type': 'Person', name: site.auteur.nom, url: site.auteur.url }
+  },
+  { '@type': 'WebSite', '@id': absolue('/#site'), name: site.nom, url: absolue('/'), inLanguage: 'fr-FR', publisher: { '@id': absolue('/#organisation') } },
+  ...(fil.length
+    ? [{
+        '@type': 'BreadcrumbList',
+        itemListElement: [{ nom: 'Accueil', href: '/' }, ...fil].map(({ nom, href }, i) => ({
+          '@type': 'ListItem', position: i + 1, name: nom, item: absolue(href)
+        }))
+      }]
+    : []),
+  ...donnees
+]
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe }).replaceAll('<', '\\u003c')
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fr(titre)}</title>
+    <meta name="description" content={description} />
+    {nonReferencee ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonique} />}
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={partage} />
+    {!imagePartage && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="PedTanca, des logiciels libres pour la pétanque" /></>}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Le blog de PedTanca" href="/rss.xml" />
+    <link rel="preload" href={bold} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" is:inline set:html={json} />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Statistiques />
+    <Entete />
+    <main id="contenu" tabindex="-1">
+      {fil.length > 0 && <Fil {fil} />}
+      <slot />
+    </main>
+    <Pied />
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>

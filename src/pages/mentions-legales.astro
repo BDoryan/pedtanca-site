@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'
+import { site } from '../data/site'
+---
+<Base titre="Mentions légales | PedTanca" description="Qui édite le site PedTanca, qui l’héberge, et à quelles conditions ses textes, ses images et ses logiciels peuvent être réutilisés." fil={[{ nom: 'Mentions légales', href: '/mentions-legales/' }]} nonReferencee>
+  <div class="page texte">
+    <h1>Mentions légales</h1>
+    <h2>Éditeur du site</h2>
+    <p>Ce site est édité par {site.auteur.nom}, à titre personnel et non professionnel. Il est aussi le directeur de la publication. Pour le joindre, utilisez le <a href="/contact/">formulaire de contact</a>.</p>
+    <h2>Hébergement</h2>
+    <p><strong>Les pages du site</strong> sont hébergées par GitHub Pages&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://support.github.com">Contacter GitHub</a></p>
+    <p><strong>Les données envoyées par les formulaires</strong> sont hébergées par OVHcloud&nbsp;: OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone&nbsp;: 1007.</p>
+    <h2>Logiciels et contenus</h2>
+    <p>Concors est un logiciel libre, sous licence GNU GPL 3 ou ultérieure. Il est fourni sans garantie, comme le précise sa licence.</p>
+    <p>Les noms et logos PedTanca et Concors, les textes et les illustrations de ce site ne peuvent pas être réutilisés pour faire croire à un lien avec le projet.</p>
+    <h2>Règlement de la pétanque</h2>
+    <p>Les pages consacrées au règlement sont des explications rédigées par PedTanca. Seul le texte publié par la FIPJP et les fédérations fait foi. PedTanca n’est lié ni à la FIPJP ni à la FFPJP.</p>
+  </div>
+</Base>
+<style>
+  .page { max-width: none; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  .page > :global(*) { max-width: 44em; }
+  h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+</style>

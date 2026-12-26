@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro'
+import { strie } from '../data/strie'
+import { contact } from '../data/navigation'
+const r = 132
+---
+<Base titre="Page introuvable | PedTanca" description="Cette page n’existe pas ou a changé d’adresse." nonReferencee>
+  <section class="absente">
+    <svg viewBox="0 0 1040 380" aria-hidden="true">
+      <defs><clipPath id="zero"><circle r={r} /></clipPath></defs>
+      <path d="M0 322H1040" stroke="#c9d0d1" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 22" />
+      <g fill="#1b1d21" font-family="DM Sans" font-weight="700" font-size="370" text-anchor="middle">
+        <text x="150" y="318">4</text><text x="640" y="318">4</text>
+      </g>
+      <ellipse cx="412" cy="318" rx="128" ry="17" fill="#c9d0d1" />
+      <g transform="translate(395 186)" clip-path="url(#zero)">
+        <circle r={r} fill="#5d666b" />
+        <circle cx={-r * 0.2} cy={-r * 0.22} r={r * 1.02} fill="#8b9498" />
+        <g fill="none" stroke="#fff" stroke-width="5">
+          {[-24, 64].map((a) => <g transform={`rotate(${a})`}><path d={strie(r, -0.06)} /><path d={strie(r, 0.1)} /></g>)}
+        </g>
+      </g>
+      <!-- La ficelle qui limite le terrain, et le but passé de l'autre côté -->
+      <path d="M806 176 862 346" stroke="#1b1d21" stroke-width="3" />
+      <path d="M806 166V214M862 334V380" stroke="#1b1d21" stroke-width="11" stroke-linecap="round" />
+      <g class="but">
+        <ellipse cx="962" cy="322" rx="38" ry="8" fill="#c9d0d1" />
+        <circle cx="956" cy="284" r="38" fill="#1fb98d" />
+        <path d="M918 284A38 38 0 0 1 956 246C977 246 991 259 993 274C989 299 966 314 933 314A38 38 0 0 1 918 284Z" fill="#2bddaa" />
+        <ellipse cx="942" cy="269" rx="10" ry="6.5" fill="#d8f7ee" transform="rotate(-38 942 269)" />
+      </g>
+    </svg>
+    <div class="pile">
+      <h1>Cette page est sortie du terrain</h1>
+      <p class="chapo">Elle n’existe pas, ou elle a changé d’adresse. Reprenons la partie depuis un endroit connu.</p>
+      <div class="boutons">
+        <a class="bouton" href="/">Revenir à l’accueil</a>
+        <a class="bouton contour" href="/concors/">Voir Concors</a>
+        <a class="bouton contour" href="/reglement/">Lire le règlement</a>
+      </div>
+      <p>Un lien vous a mené ici&nbsp;? <a href={contact.href}>Dites-le-nous</a>, nous le réparerons.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .absente { display: grid; justify-items: center; gap: clamp(28px, 4vw, 52px); padding: clamp(40px, 5vw, 72px) var(--marge) clamp(64px, 7vw, 104px); background: var(--perle); text-align: center; overflow: clip; }
+  svg { width: min(100%, 820px); overflow: visible; }
+  .pile { justify-items: center; }
+  h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
+  .boutons { justify-content: center; }
+  .but { animation: sortir 1.5s cubic-bezier(.2, .75, .3, 1) both; }
+  @keyframes sortir { from { transform: translateX(-420px); opacity: 0; } 15% { opacity: 1; } }
+</style>

@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro'
+import Voir from '../../components/Voir.astro'
+const parties = [1, 2, 3, 4]
+---
+<Base titre="Feuille de concours de pétanque en 4 parties à imprimer (gratuit)" description="Un tableau de concours de pétanque en 4 parties, vierge et gratuit, à imprimer en A4 paysage. Avec la méthode pour noter les scores et classer les équipes." fil={[{ nom: 'Guides', href: '/guides/' }, { nom: 'Feuille à imprimer', href: '/guides/feuille-de-concours-4-parties/' }]}>
+  <header class="tete pile">
+    <h1>Feuille de concours en 4 parties, à imprimer</h1>
+    <p class="chapo">Un tableau vierge pour 16 équipes, en A4 paysage. Imprimez-en plusieurs si vous êtes plus nombreux.</p>
+    <button class="bouton imprimer" type="button" hidden>Imprimer la feuille</button>
+  </header>
+  <div class="cadre" tabindex="0" role="region" aria-label="Aperçu de la feuille">
+    <div class="feuille">
+      <p class="lignes"><span>Concours&nbsp;:</span><span>Date&nbsp;:</span><span>Feuille n°</span></p>
+      <table>
+        <caption class="invisible">Feuille de concours en 4 parties, pour 16 équipes</caption>
+        <thead>
+          <tr><th rowspan="2" scope="col">N°</th><th rowspan="2" scope="col" class="noms">Équipe</th>{parties.map((p) => <th colspan="3" scope="colgroup">Partie {p}</th>)}<th rowspan="2" scope="col">Vict.</th><th rowspan="2" scope="col">Diff.</th><th rowspan="2" scope="col">Place</th></tr>
+          <tr>{parties.map(() => <><th scope="col">Contre</th><th scope="col">Pour</th><th scope="col">Contre soi</th></>)}</tr>
+        </thead>
+        <tbody>{Array.from({ length: 16 }, (_, i) => <tr><td>{i + 1}</td><td></td>{parties.map(() => <><td></td><td></td><td></td></>)}<td></td><td></td><td></td></tr>)}</tbody>
+      </table>
+      <p class="origine">Feuille gratuite, www.pedtanca.fr</p>
+    </div>
+  </div>
+  <div class="mode texte">
+    <h2>Remplir la feuille</h2>
+    <ol>
+      <li><strong>Avant la première partie</strong>, donnez un numéro à chaque équipe et écrivez les noms.</li>
+      <li><strong>Au tirage</strong>, notez le numéro de l’adversaire dans la colonne «&nbsp;Contre&nbsp;».</li>
+      <li><strong>Au retour des joueurs</strong>, écrivez les points marqués dans «&nbsp;Pour&nbsp;», et les points encaissés dans «&nbsp;Contre soi&nbsp;». Faites-le pour les deux équipes.</li>
+    </ol>
+    <h2>Classer les équipes</h2>
+    <p>Comptez d’abord les victoires. À égalité, comparez la différence&nbsp;: le total des points marqués, moins le total des points encaissés.</p>
+    <p>Une équipe qui gagne 13 à 5, 13 à 7 et 13 à 10, puis perd 8 à 13, a 3 victoires. Elle a marqué 47 points et en a encaissé 35&nbsp;: sa différence est de +12.</p>
+    <h2>Quand le papier ne suffit plus</h2>
+    <p>Avec 16 équipes et 4 parties, il y a 32 scores à écrire deux fois, puis 16 différences à calculer. <a href="/concors/concours-en-4-parties/">Concors fait le tirage et le classement tout seul</a>, gratuitement. La feuille reste une bonne solution de secours.</p>
+  </div>
+  <Voir liens={['/guides/organiser-un-concours-de-petanque/', '/guides/excel-ou-logiciel/', '/concors/impression/']} />
+</Base>
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('.imprimer')!
+  bouton.hidden = false
+  bouton.addEventListener('click', () => print())
+</script>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .imprimer[hidden] { display: none; }
+  .cadre { margin: clamp(32px, 4vw, 52px) var(--marge); padding: clamp(14px, 2.5vw, 36px); border-radius: 22px; background: var(--perle); overflow-x: auto; }
+  .feuille { min-width: 860px; padding: 26px; background: var(--blanc); color: var(--graphite); box-shadow: 0 12px 34px -16px rgb(27 29 33 / .4); }
+  .lignes { display: flex; gap: 24px; margin-bottom: 16px; color: var(--graphite); font-size: 15px; font-weight: 700; }
+  .lignes span { flex: 1; padding-bottom: 4px; border-bottom: 1px solid var(--graphite); }
+  .lignes span:first-child { flex: 2.4; }
+  .lignes span:last-child { flex: .7; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; line-height: 1.2; text-align: center; }
+  th, td { height: 26px; padding: 3px 2px; border: 1px solid var(--graphite); }
+  th { background: var(--perle); }
+  th:first-child { width: 32px; }
+  .noms { width: 22%; }
+  .origine { margin-top: 10px; color: var(--texte); font-size: 12px; text-align: right; }
+  .mode { max-width: none; padding: 0 var(--marge) clamp(56px, 7vw, 100px); }
+  .mode > :global(*) { max-width: 44em; }
+</style>
+<style is:global>
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    body:has(.feuille) :is(.entete, .pied, .fil, .evitement, .tete, .mode, .voir) { display: none !important; }
+    body:has(.feuille) .cadre { margin: 0; padding: 0; background: none; overflow: visible; border-radius: 0; }
+    body:has(.feuille) .feuille { min-width: 0; padding: 0; box-shadow: none; }
+    body:has(.feuille) .feuille :is(th, td) { height: 8.6mm; print-color-adjust: exact; }
+  }
+</style>

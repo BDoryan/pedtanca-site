@@ -1,0 +1,228 @@
+/** Parcours complets avec la vraie API locale et sa fausse boîte mail (voir pedtanca-api). Option : un dossier pour les captures. */
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { AxeBuilder } from '@axe-core/playwright'
+import { chromium } from 'playwright-core'
+
+const site = 'http://127.0.0.1:4321'
+const captures = process.argv[2]
+const essai = Date.now().toString(36)
+const [ancienne, nouvelle] = [`essai-${essai}@exemple.fr`, `nouveau-${essai}@exemple.fr`]
+const mdp = ['une-boule-pres-du-but', 'un-carreau-sur-place']
+
+/** Attend le dernier mail reçu par cette adresse et rend son lien. */
+async function lien(adresse, sujet) {
+  for (let i = 0; i < 60; i++) {
+    const { messages } = await (await fetch(`http://127.0.0.1:8025/api/v1/search?query=${encodeURIComponent(`to:${adresse}`)}`)).json()
+    const mail = messages.find((m) => m.Subject.includes(sujet))
+    if (mail) return (await (await fetch(`http://127.0.0.1:8025/api/v1/message/${mail.ID}`)).json()).Text.match(/http\S+/)[0]
+    await new Promise((ok) => setTimeout(ok, 100))
+  }
+  throw new Error(`pas de mail « ${sujet} » pour ${adresse}`)
+}
+
+const navigateur = await chromium.launch({ channel: 'chrome' })
+const contexte = await navigateur.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce', acceptDownloads: true })
+await contexte.addInitScript(() => localStorage.setItem('pedtanca:analytics', 'refused'))
+const page = await contexte.newPage()
+page.setDefaultTimeout(8000)
+const erreurs = []
+page.on('pageerror', (e) => erreurs.push(e.message))
+const aller = (chemin) => page.goto(chemin.startsWith('http') ? chemin : site + chemin)
+const titre = (texte) => page.getByRole('heading', { level: 1, name: texte }).waitFor()
+const remplir = (label, valeur) => page.locator('main').getByRole('textbox', { name: label, exact: true }).fill(valeur)
+const cliquer = (nom) => page.locator('main').getByRole('button', { name: nom, exact: true }).click()
+const dit = (texte) => page.locator('main').getByText(texte).first().waitFor()
+async function controler(nom) {
+  const bandeau = page.locator('#accord').getByRole('button', { name: 'Refuser' })
+  if (await bandeau.isVisible()) await bandeau.click()
+  for (const [ecran, taille] of [['ordinateur', { width: 1366, height: 900 }], ['telephone', { width: 390, height: 844 }]]) {
+    await page.setViewportSize(taille)
+    // En haut de page : l'en-tête fixe ne doit pas recouvrir à moitié un bouton pendant la mesure.
+    await page.evaluate(() => scrollTo(0, 0))
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
+    assert.deepEqual(violations.map((v) => `${v.id} ${v.nodes[0].target}`), [], `accessibilité : ${nom} (${ecran})`)
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${nom} déborde (${ecran})`)
+    if (captures) await page.screenshot({ path: `${captures}/${nom}-${ecran}.png`, fullPage: true })
+  }
+  await page.setViewportSize({ width: 1366, height: 900 })
+}
+const etape = async (nom, action) => { await action(); console.log(`ok  ${nom}`) }
+
+try {
+  await etape('inscription, avec les erreurs de saisie', async () => {
+    await aller('/inscription/')
+    await cliquer('Créer mon compte')
+    await dit('Le compte est réservé aux personnes de 15 ans et plus.')
+    await remplir('Votre adresse e-mail', ancienne)
+    await remplir('Un mot de passe', mdp[0])
+    await remplir('Confirmez le mot de passe', mdp[1])
+    await page.getByText('Ajouter mon prénom').click()
+    await remplir('Prénom', 'Marie')
+    await page.getByLabel('J’ai 15 ans ou plus.').check()
+    await cliquer('Créer mon compte')
+    await dit('Les deux mots de passe sont différents.')
+    await remplir('Confirmez le mot de passe', mdp[0])
+    await cliquer('Créer mon compte')
+    await titre('Regardez vos mails')
+    assert.equal(await page.locator('#onglets').isVisible(), false, 'les onglets restent affichés')
+    await controler('inscription-envoyee')
+  })
+  await etape('connexion refusée avant la confirmation', async () => {
+    await aller('/connexion/')
+    await remplir('Votre adresse e-mail', ancienne)
+    await remplir('Mot de passe', mdp[0])
+    await cliquer('Me connecter')
+    await dit('Votre adresse n’est pas encore confirmée')
+    await page.getByRole('button', { name: 'Renvoyer le mail de confirmation' }).waitFor()
+    await controler('connexion-refusee')
+  })
+  await etape('confirmation par le lien du mail', async () => {
+    await aller(await lien(ancienne, 'Confirmez votre adresse'))
+    await titre('Votre adresse est confirmée')
+    assert.equal(page.url(), `${site}/compte/verifier/`, 'le code reste dans l’adresse')
+    await controler('adresse-confirmee')
+    await page.getByRole('link', { name: 'Voir mon compte' }).click()
+    await dit('Bonjour Marie')
+    await page.reload()
+    await page.getByRole('banner').getByRole('link', { name: 'Mon compte' }).waitFor()
+    await dit('Bonjour Marie')
+    await controler('compte')
+  })
+  await etape('profil', async () => {
+    await remplir('Prénom', 'Zoé')
+    await page.locator('#profil [type=submit]').click()
+    await dit('Bonjour Zoé')
+    await page.reload()
+    await dit('Bonjour Zoé')
+    assert.equal(await page.locator('#prenom').inputValue(), 'Zoé')
+  })
+  await etape('appareils : déconnecter un autre appareil', async () => {
+    const autre = await navigateur.newContext()
+    const p = await autre.newPage()
+    await p.goto(`${site}/connexion/`)
+    await p.locator('#email').fill(ancienne)
+    await p.locator('#motdepasse').fill(mdp[0])
+    await p.locator('#connexion [type=submit]').click()
+    await p.waitForURL('**/compte/')
+    await p.locator('#reglages').waitFor()
+    await page.reload()
+    await page.getByRole('button', { name: /^Déconnecter Chrome/ }).click()
+    await dit('est déconnecté')
+    await p.reload()
+    await p.waitForURL('**/connexion/')
+    await p.getByRole('banner').getByRole('link', { name: 'Se connecter' }).waitFor()
+    await autre.close()
+  })
+  await etape('mot de passe : erreur, puis changement', async () => {
+    await remplir('Mot de passe actuel', 'pas-le-bon-mot-de-passe')
+    await remplir('Nouveau mot de passe', mdp[1])
+    await cliquer('Changer le mot de passe')
+    await dit('Le mot de passe actuel n’est pas le bon.')
+    await remplir('Mot de passe actuel', mdp[0])
+    await cliquer('Changer le mot de passe')
+    await dit('Votre mot de passe est changé.')
+  })
+  await etape('changement d’adresse en deux clics', async () => {
+    await remplir('Nouvelle adresse e-mail', nouvelle)
+    await cliquer('Changer d’adresse')
+    await dit('Regardez vos mails')
+    await aller(await lien(ancienne, 'Changement de votre adresse'))
+    await titre('Encore un clic')
+    await aller(await lien(nouvelle, 'Confirmez votre adresse'))
+    await titre('Votre adresse est confirmée')
+    await aller('/compte/')
+    await page.locator('#adresse', { hasText: nouvelle }).waitFor()
+  })
+  await etape('téléchargement des données', async () => {
+    const [fichier] = await Promise.all([page.waitForEvent('download'), cliquer('Télécharger mes données')])
+    const donnees = JSON.parse(await readFile(await fichier.path(), 'utf8'))
+    assert.equal(donnees.compte.email, nouvelle)
+    assert.equal(donnees.sessions.length, 1)
+  })
+  await etape('déconnexion, puis mot de passe oublié', async () => {
+    await cliquer('Me déconnecter')
+    await page.waitForURL(`${site}/`)
+    await page.getByRole('banner').getByRole('link', { name: 'Se connecter' }).waitFor()
+    await aller('/mot-de-passe-oublie/')
+    await remplir('Votre adresse e-mail', nouvelle)
+    await cliquer('Recevoir le lien')
+    await dit('le mail est parti')
+    const adresse = await lien(nouvelle, 'nouveau mot de passe')
+    await aller(adresse)
+    await remplir('Votre nouveau mot de passe', mdp[0])
+    await page.getByRole('button', { name: /^Afficher/ }).click()
+    assert.equal(await page.locator('#motdepasse').getAttribute('type'), 'text')
+    await cliquer('Enregistrer')
+    await titre('Mot de passe changé')
+    await aller('/connexion/'); await aller(adresse)
+    await remplir('Votre nouveau mot de passe', mdp[0])
+    await cliquer('Enregistrer')
+    await dit('Ce lien n’est plus valable')
+  })
+  await etape('suppression du compte', async () => {
+    await aller('/connexion/')
+    await remplir('Votre adresse e-mail', nouvelle)
+    await remplir('Mot de passe', mdp[0])
+    await cliquer('Me connecter')
+    await page.waitForURL('**/compte/')
+    await page.getByText('Je veux supprimer mon compte').click()
+    await remplir('Mot de passe, pour confirmer', mdp[0])
+    const tailles = await page.locator('main button:visible').evaluateAll((b) => b.map((e) => e.getBoundingClientRect()).filter((r) => r.height < 24 || r.width < 24).length)
+    assert.equal(tailles, 0, 'un bouton est trop petit')
+    await controler('compte-suppression')
+    await cliquer('Supprimer définitivement')
+    await dit('Votre compte est supprimé.')
+    await controler('compte-supprime')
+    await aller('/compte/')
+    await page.waitForURL('**/connexion/')
+  })
+  await etape('contact et signalement', async () => {
+    await aller('/contact/')
+    await remplir('Votre nom', 'Marie')
+    await remplir('Votre adresse e-mail', ancienne)
+    await remplir('Sujet', `Essai ${essai}`)
+    await remplir('Votre message', 'Bonjour, ceci est un essai.')
+    await cliquer('Envoyer le message')
+    await dit('votre message est bien arrivé')
+    await aller('/signaler/')
+    await page.getByLabel('Une idée ou une suggestion').check()
+    await remplir('Votre idée', `Un chronomètre ${essai}`)
+    await cliquer('Envoyer')
+    await dit('Merci, c’est bien arrivé')
+    const { messages } = await (await fetch('http://127.0.0.1:8025/api/v1/search?query=to%3Arapports%40pedtanca.test')).json()
+    assert.ok(messages.some((m) => m.Subject.includes(`Essai ${essai}`)) && messages.some((m) => m.Snippet.includes(essai) && m.Subject.includes('idée')), 'les rapports ne sont pas arrivés')
+  })
+  await etape('newsletter : inscription, confirmation, désinscription', async () => {
+    await aller('/newsletter/')
+    await remplir('Votre adresse e-mail', ancienne)
+    await cliquer('M’inscrire')
+    await dit('Presque fini')
+    await aller(await lien(ancienne, 'Confirmez votre inscription'))
+    await titre(/Vous êtes inscrit/)
+    await controler('newsletter-confirmee')
+    await aller(await lien(ancienne, 'Bienvenue'))
+    await titre('C’est fait')
+    await aller('/newsletter/confirmer/')
+    await titre('Ce lien n’est plus valable')
+  })
+  await etape('API en panne : la saisie reste, et la page le dit', async () => {
+    await contexte.route('http://127.0.0.1:4000/**', (r) => r.abort())
+    await aller('/contact/')
+    for (const [l, v] of [['Votre nom', 'Marie'], ['Votre adresse e-mail', ancienne], ['Sujet', 'Panne'], ['Votre message', 'Je reste là']]) await remplir(l, v)
+    await cliquer('Envoyer le message')
+    await dit('Le service ne répond pas')
+    assert.equal(await page.locator('#message').inputValue(), 'Je reste là')
+    await aller('/compte/')
+    await page.getByRole('button', { name: 'Réessayer' }).waitFor()
+    await controler('compte-panne')
+  })
+  assert.deepEqual(erreurs, [])
+  console.log('Tous les parcours fonctionnent.')
+} catch (e) {
+  if (captures) await page.screenshot({ path: `${captures}/echec.png`, fullPage: true })
+  console.error(`\nÉchec sur ${page.url()}\n${e.message}`)
+  process.exitCode = 1
+} finally {
+  await navigateur.close()
+}

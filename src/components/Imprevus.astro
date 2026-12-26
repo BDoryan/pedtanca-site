@@ -1,0 +1,79 @@
+---
+/**
+ * Ce qu'on entend à la table de marque, et ce que Concors en fait.
+ * Les vignettes reprennent les vrais libellés de Concors ; le texte dit la même chose pour les lecteurs d'écran.
+ */
+---
+<ul class="imprevus">
+  <li>
+    <h3>«&nbsp;On est en retard, on peut encore jouer&nbsp;?&nbsp;»</h3>
+    <div class="vignette" aria-hidden="true">
+      <div class="ligne"><i class="numero">17</i><span><b>Équipe n°17</b><small>Paul Martin, Lina Robert</small></span></div>
+      <div class="choix"><span class="touche pleine">Jouer tout de suite</span><span class="touche">Au tour suivant</span></div>
+    </div>
+    <p>Quand le nombre de parties est libre, inscrivez l’équipe en plein concours. Elle joue contre l’équipe exemptée, s’il y en a une, ou entre au tirage suivant.</p>
+  </li>
+  <li>
+    <h3>«&nbsp;Désolés, on doit partir&nbsp;»</h3>
+    <div class="vignette" aria-hidden="true">
+      <div class="ligne"><i class="numero">7</i><span><b>Équipe n°7</b><small>Rose Garcia, Hugo Petit</small></span></div>
+      <div class="ligne partie"><i class="numero">8</i><span><b>Équipe n°8</b><small>Alice Moreau, Jean Blanc</small></span><em>Abandon</em></div>
+    </div>
+    <p>Signalez son abandon. L’équipe garde ses résultats, elle n’est plus tirée, et son adversaire gagne la partie en cours 13 à 6.</p>
+  </li>
+  <li>
+    <h3>«&nbsp;C’était 13 à 9, pas 13 à 7&nbsp;!&nbsp;»</h3>
+    <div class="vignette" aria-hidden="true">
+      <div class="ligne gagne"><span><b>Équipe n°3</b><small>Gagnante</small></span><strong>13</strong></div>
+      <div class="ligne"><span><b>Équipe n°9</b><small>Perdante</small></span><s>7</s><svg viewBox="0 0 22 12" width="22" height="12"><path d="M1 6h19M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><strong class="corrige">9</strong></div>
+    </div>
+    <p>Cliquez sur le résultat pour corriger le score, même plusieurs tours après. Le classement est recalculé.</p>
+  </li>
+  <li>
+    <h3>«&nbsp;Oups, j’ai cliqué trop vite&nbsp;»</h3>
+    <div class="vignette" aria-hidden="true">
+      <div class="outils">
+        <span class="touche pleine"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 3v5h5M4.6 8A7 7 0 1 1 3.5 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>Annuler</span>
+        <span class="touche"><svg class="miroir" viewBox="0 0 20 20" width="20" height="20"><path d="M4 3v5h5M4.6 8A7 7 0 1 1 3.5 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>Rétablir</span>
+      </div>
+    </div>
+    <p>Le bouton Annuler efface la dernière action. Et si vous aviez raison la première fois, Rétablir la remet en place.</p>
+  </li>
+</ul>
+<style>
+  .imprevus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .imprevus > li { display: grid; grid-template-rows: auto 1fr auto; gap: 22px; padding: clamp(20px, 2.4vw, 32px); border-radius: 20px; background: var(--blanc); }
+  h3 { position: relative; justify-self: start; padding: 14px 22px; border-radius: 20px 20px 20px 4px; background: var(--graphite); color: var(--blanc); font-size: 1.25rem; }
+  p { max-width: 34em; }
+
+  .vignette { display: grid; align-content: center; gap: 8px; min-height: 188px; padding: 18px clamp(14px, 2.4vw, 32px); border-radius: var(--rayon); background: var(--perle-claire); font-size: 16px; line-height: 1.3; }
+  .ligne { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: 1px solid var(--filet); border-radius: 12px; background: var(--blanc); }
+  .ligne > span { flex: 1; }
+  .ligne b, .ligne small { display: block; }
+  .ligne small { color: var(--texte); font-size: 14px; }
+  .numero { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--graphite); color: var(--blanc); font-style: normal; font-weight: 700; font-size: 15px; }
+  .partie { border-style: dashed; border-color: #9aa3a6; background: transparent; }
+  .partie b { color: var(--texte); text-decoration: line-through; }
+  .partie .numero { background: var(--filet); color: var(--texte); }
+  .partie em { padding: 5px 12px; border-radius: 999px; background: var(--graphite); color: var(--blanc); font-size: 14px; font-style: normal; font-weight: 700; }
+  .gagne { border-color: #f6dd92; background: #fdf0c8; }
+  .ligne strong { display: grid; place-items: center; flex: none; width: 44px; height: 42px; border-radius: 9px; background: #f4bd2b; font-size: 20px; }
+  .ligne strong.corrige { background: var(--menthe); }
+  .ligne s { color: var(--texte); font-size: 20px; font-weight: 700; }
+  .ligne svg { flex: none; color: var(--texte); }
+  .choix, .outils { display: flex; flex-wrap: wrap; gap: 8px; }
+  .outils { justify-content: center; gap: 16px; }
+  .touche { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 20px; border: 2px solid var(--filet); border-radius: 999px; background: var(--blanc); font-weight: 700; }
+  .choix .touche { flex: 1 1 auto; }
+  .pleine { border-color: var(--graphite); background: var(--graphite); color: var(--blanc); }
+  .outils .touche { min-height: 60px; padding-inline: 28px; font-size: 18px; }
+  .outils .pleine { box-shadow: 0 0 0 6px var(--menthe); }
+  .miroir { transform: scaleX(-1); }
+
+  @media (max-width: 860px) {
+    .imprevus { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .vignette { min-height: 0; }
+    .outils { padding-block: 14px; }
+  }
+  @media (max-width: 420px) { .outils { gap: 14px; } .outils .touche { padding-inline: 14px; font-size: 16px; } }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro'
+import Liste from '../../components/Liste.astro'
+import { articles, jour } from '../../data/pages'
+const pages = (await articles()).map((a) => ({ href: `/blog/${a.id}/`, titre: a.data.titre, description: a.data.description, image: a.data.image, note: `${a.data.rubrique}, le ${jour(a.data.date)}` }))
+---
+<Base titre="Le blog de PedTanca : pétanque, clubs et concours" description="Les nouveautés des logiciels PedTanca, des conseils pour vos concours de pétanque et la vie des clubs. À suivre aussi par flux RSS." fil={[{ nom: 'Blog', href: '/blog/' }]}>
+  <header class="tete pile">
+    <h1>Le blog</h1>
+    <p class="chapo">Les nouveautés de nos logiciels et des conseils pour la vie du club. <a href="/rss.xml">S’abonner au flux RSS</a></p>
+  </header>
+  <div class="contenu"><Liste {pages} /></div>
+</Base>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .contenu { padding: clamp(40px, 5vw, 72px) var(--marge) clamp(64px, 8vw, 112px); }
+</style>

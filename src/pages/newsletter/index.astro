@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro'
+import Newsletter from '../../components/Newsletter.astro'
+---
+<Base titre="La newsletter de PedTanca" description="Une fois par mois, les nouveautés des logiciels PedTanca et des conseils pour vos concours de pétanque. Désinscription en un clic." fil={[{ nom: 'Newsletter', href: '/newsletter/' }]} nonReferencee>
+  <div class="page">
+    <div class="pile">
+      <h1>Les nouvelles de PedTanca</h1>
+      <p class="chapo">Un mail par mois, pas plus.</p>
+      <ul class="liste">
+        <li>Les nouveautés de Concors, expliquées simplement</li>
+        <li>Un conseil pour organiser vos concours</li>
+        <li>Les changements du règlement, quand il y en a</li>
+      </ul>
+    </div>
+    <div class="inscription">
+      <Newsletter id="lettre-page" />
+      <p>Nous vous enverrons d’abord un mail de confirmation. Sans clic de votre part, votre adresse est effacée après 7 jours.</p>
+      <p>Votre adresse ne sert qu’à cet envoi. Chaque mail contient un lien pour vous désinscrire. <a href="/confidentialite/">Confidentialité</a></p>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 100px); align-items: start; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  .liste { display: grid; gap: 8px; }
+  .inscription { display: grid; gap: 18px; padding: clamp(24px, 3vw, 40px); border-radius: 22px; background: var(--perle); }
+  .inscription p { font-size: 16px; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } }
+</style>

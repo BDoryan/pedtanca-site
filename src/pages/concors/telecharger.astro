@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro'
+import Voir from '../../components/Voir.astro'
+import { concors } from '../../data/navigation'
+import { site } from '../../data/site'
+import { jour } from '../../data/pages'
+import { fichiers as f, numero, publieeLe } from '../../data/version'
+const systemes = [
+  { id: 'windows', nom: 'Windows', detail: 'Windows 64 bits', liens: [{ nom: 'Télécharger pour Windows', ...f.windows }], aide: 'Ouvrez le fichier, suivez l’assistant, puis lancez Concors depuis le menu Démarrer.' },
+  { id: 'mac', nom: 'Mac', detail: 'Choisissez selon votre puce', liens: [{ nom: 'Mac avec puce Apple (M1, M2…)', ...f.macApple }, { nom: 'Mac avec puce Intel', ...f.macIntel }], aide: 'Ouvrez le fichier et glissez Concors dans le dossier Applications. Votre puce est indiquée dans le menu Pomme, « À propos de ce Mac ».' },
+  { id: 'linux', nom: 'Linux', detail: '64 bits', liens: [{ nom: 'AppImage, pour toutes les distributions', ...f.appimage }, { nom: 'Paquet DEB, pour Debian et Ubuntu', ...f.deb }], aide: 'Pour l’AppImage, autorisez d’abord l’exécution du fichier dans ses propriétés.' }
+]
+---
+<Base titre="Télécharger Concors, logiciel de concours de pétanque gratuit" description="Téléchargez Concors gratuitement pour Windows, Mac ou Linux, ou ouvrez-le directement dans votre navigateur, sur ordinateur comme sur tablette." fil={[concors, { nom: 'Télécharger', href: '/concors/telecharger/' }]}>
+  <header class="tete pile">
+    <h1>Télécharger Concors</h1>
+    <p class="chapo">Le plus simple est d’ouvrir Concors dans votre navigateur&nbsp;: il n’y a rien à installer. Pour un ordinateur qui reste au club, la version à installer est la plus sûre.</p>
+    <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
+  </header>
+  <section class="systemes" aria-label="Versions à installer">
+    {systemes.map((s) => (
+      <div class="systeme" data-systeme={s.id}>
+        <div><h2>{s.nom}</h2><p>{s.detail}</p></div>
+        <ul>{s.liens.map((l) => <li><a href={l.href}><b>{l.nom}</b>{l.taille && <span>{l.taille}</span>}</a></li>)}</ul>
+        <p class="aide">{s.aide}</p>
+      </div>
+    ))}
+    {numero && publieeLe && <p class="version">Version {numero}, publiée le {jour(publieeLe)}. <a href={site.versions}>Toutes les versions</a></p>}
+  </section>
+  <section class="bande perle duo">
+    <div class="pile">
+      <h2>Windows ou Mac affiche un avertissement&nbsp;?</h2>
+      <p>C’est attendu. Les fichiers d’installation de Concors ne sont pas encore signés par un certificat payant, et votre système prévient quand il ne connaît pas l’éditeur.</p>
+      <p>Téléchargez toujours Concors depuis cette page ou depuis GitHub, jamais depuis un autre site. En cas de doute, la version en ligne fait la même chose sans installation.</p>
+    </div>
+    <div class="pile">
+      <h2>Sur une tablette</h2>
+      <p>Il n’y a rien à télécharger dans une boutique d’applications. Ouvrez Concors en ligne, puis ajoutez-le à l’écran d’accueil&nbsp;: il s’ouvrira comme une application.</p>
+      <a class="suite" href="/concors/tablette/">Installer Concors sur une tablette</a>
+    </div>
+  </section>
+  <Voir liens={['/tutoriels/concors/installer-concors/', '/concors/essayer/', '/concors/hors-ligne/']} />
+</Base>
+<script>
+  // Remonte le système du visiteur en premier.
+  const agent = navigator.userAgent
+  const id = /Windows/.test(agent) ? 'windows' : /Macintosh/.test(agent) ? 'mac' : /Linux/.test(agent) && !/Android/.test(agent) ? 'linux' : ''
+  const bloc = document.querySelector(`[data-systeme="${id || 'aucun'}"]`)
+  bloc?.parentElement!.prepend(bloc)
+</script>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .systemes { padding: clamp(40px, 5vw, 72px) var(--marge); }
+  .systeme { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1.4fr); gap: 12px clamp(24px, 4vw, 56px); padding: 30px 0; border-top: 1px solid var(--filet); }
+  h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .systeme h2 { margin-bottom: 4px; }
+  ul { display: grid; gap: 10px; align-content: start; }
+  li a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 24px; border-radius: 16px; background: var(--perle); line-height: 1.3; text-decoration: none; transition: background-color .18s; }
+  li a:hover { background: var(--menthe-pale); }
+  li span { flex: none; color: var(--texte); font-size: 16px; }
+  .version { padding-top: 22px; border-top: 1px solid var(--filet); }
+  .duo { align-items: start; }
+  @media (max-width: 860px) { .systeme { grid-template-columns: minmax(0, 1fr); } }
+</style>

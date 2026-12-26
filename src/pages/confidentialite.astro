@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base titre="Confidentialité et données personnelles | PedTanca" description="Quelles données PedTanca et Concors utilisent, pourquoi, pendant combien de temps, et comment demander leur suppression. En langage simple." fil={[{ nom: 'Confidentialité', href: '/confidentialite/' }]} nonReferencee>
+  <div class="page texte">
+    <h1>Vos données, en clair</h1>
+    <p class="chapo">Le responsable de ces données est Doryan Bessiere, créateur de PedTanca. Voici tout ce qui est utilisé, et rien d’autre.</p>
+    <h2>Quand vous visitez ce site</h2>
+    <p>Ce site n’affiche aucune publicité. Il ne dépose aucun cookie, sauf si vous vous connectez à un compte&nbsp;: un seul cookie sert alors à vous garder connecté.</p>
+    <p>Les pages sont hébergées par GitHub, une entreprise américaine. Pour la sécurité, GitHub enregistre l’adresse IP des visiteurs. Nous n’y avons pas accès. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub</a></p>
+    <p>À votre première visite, nous vous demandons si vous acceptez de partager des statistiques. <strong>Sans votre accord, rien n’est envoyé.</strong> Si vous acceptez, nous recevons l’adresse des pages consultées, le site d’où vous venez et votre système (Windows, Android…). L’écran n’est pas enregistré sur ce site, et ce que vous écrivez dans un formulaire n’est jamais transmis avec ces statistiques.</p>
+    <p><button class="bouton contour" type="button" data-statistiques hidden>Modifier mon choix</button></p>
+    <h2>Quand vous utilisez Concors</h2>
+    <p>Vos concours, les noms des joueurs et les scores sont enregistrés <strong>sur votre appareil</strong>. Ils ne nous sont pas envoyés.</p>
+    <p>Concors vous pose la même question sur les statistiques. En ligne, votre choix est commun avec ce site. <strong>Sans votre accord, rien n’est envoyé.</strong> Si vous acceptez&nbsp;:</p>
+    <ul>
+      <li>nous recevons les fonctions utilisées, la version de Concors, votre système, et parfois un nombre d’équipes, de tours ou de terrains&nbsp;;</li>
+      <li>l’écran est enregistré pour comprendre où l’on hésite. Les noms des joueurs, des équipes, des clubs et des concours, et tout ce que vous tapez, y sont remplacés par des étoiles&nbsp;;</li>
+      <li>un identifiant tiré au hasard relie ces informations à votre appareil, jamais à votre nom.</li>
+    </ul>
+    <h2>Où vont les statistiques</h2>
+    <p>Elles sont traitées par PostHog, sur des serveurs en Europe. Un identifiant tiré au hasard est enregistré sur votre appareil pour relier vos visites entre elles. Comme tout service en ligne, PostHog reçoit aussi votre adresse IP au moment de l’envoi.</p>
+    <p>Vous pouvez changer d’avis à tout moment, en bas de chaque page de ce site ou dans les <strong>Paramètres</strong> de Concors. Les envois s’arrêtent et l’identifiant est supprimé.</p>
+    <h2 id="compte">Quand vous créez un compte</h2>
+    <p>Le compte est facultatif et réservé aux personnes de 15 ans et plus. Nous enregistrons, pour le faire fonctionner&nbsp;:</p>
+    <ul>
+      <li>votre adresse e-mail, et votre mot de passe sous une forme illisible, même pour nous&nbsp;;</li>
+      <li>votre prénom et votre nom, seulement si vous les donnez&nbsp;;</li>
+      <li>vos appareils connectés, sous une forme courte comme «&nbsp;Firefox, Windows&nbsp;», et la date de votre dernière visite.</li>
+    </ul>
+    <p>Votre adresse IP sert à bloquer les essais répétés de mots de passe. Elle n’est pas enregistrée avec votre compte. Ces données sont stockées chez OVHcloud, et personne d’autre ne les utilise.</p>
+    <p>Dans <a href="/compte/">Mon compte</a>, vous pouvez tout corriger, tout télécharger et tout supprimer vous-même. Sinon, voici quand nous effaçons&nbsp;:</p>
+    <ul>
+      <li>un compte jamais confirmé, après 7 jours&nbsp;;</li>
+      <li>une connexion inutilisée, après 30 jours&nbsp;;</li>
+      <li>un compte inutilisé, après 2 ans. Nous vous écrivons un mois avant.</li>
+    </ul>
+    <h2>Quand vous nous écrivez</h2>
+    <p>Les formulaires de contact et de signalement enregistrent ce que vous saisissez, pour vous répondre et améliorer les logiciels. Ces messages restent privés et sont effacés après <strong>12 mois</strong>. Votre adresse IP limite les envois en rafale, mais elle n’est pas conservée avec le message.</p>
+    <p>Ces messages, comme les adresses de la newsletter, sont stockés chez OVHcloud, un hébergeur français.</p>
+    <h2>Quand vous vous inscrivez à la newsletter</h2>
+    <p>Nous gardons votre adresse e-mail et la date de votre accord, jusqu’à votre désinscription. Une inscription non confirmée est effacée après 7 jours. Nous ne suivons ni l’ouverture des mails ni les clics.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander à voir vos données, à les corriger, à les recevoir ou à les faire supprimer. Écrivez-nous avec le <a href="/contact/">formulaire de contact</a>&nbsp;: nous répondons sous un mois. Si la réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+    <p>Dernière mise à jour&nbsp;: 26 décembre 2026.</p>
+  </div>
+</Base>
+<style>
+  .page { max-width: none; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  .page > :global(*) { max-width: 44em; }
+  h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+</style>

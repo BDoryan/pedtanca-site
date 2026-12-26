@@ -1,0 +1,41 @@
+---
+/** Fil d'Ariane. Le point menthe, comme le but, marque la page où l'on se trouve. */
+import { fr } from '../data/site'
+const { fil } = Astro.props as { fil: { nom: string; href: string }[] }
+---
+<nav class="fil" aria-label="Fil d’Ariane">
+  <ol>
+    <li>
+      <a class="maison" href="/">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2.2 1.8 9.3h2.4v8.1h4.1v-5h3.4v5h4.1V9.3h2.4z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+        <span>Accueil</span>
+      </a>
+    </li>
+    {fil.map(({ nom, href }, i) => (
+      <li class:list={{ ici: i === fil.length - 1 }}>
+        <svg class="chevron" viewBox="0 0 8 12" width="8" height="12" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        {i === fil.length - 1 ? <span class="page" aria-current="page">{fr(nom)}</span> : <a href={href}>{fr(nom)}</a>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .fil { padding: 20px var(--marge) 0; font-size: 16px; line-height: 1.3; }
+  ol { display: inline-flex; align-items: center; max-width: 100%; padding: 0 20px 0 6px; border-radius: 999px; background: var(--perle); }
+  li { display: flex; align-items: center; flex: none; color: var(--texte); }
+  .ici { flex: 0 1 auto; }
+  a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  a:hover { color: var(--graphite); text-decoration: underline; text-decoration-color: var(--menthe); }
+  .maison { gap: 10px; }
+  .maison svg { flex: none; box-sizing: border-box; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--graphite); color: var(--blanc); }
+  .chevron { flex: none; margin: 0 12px; color: #7d858a; }
+  .page { overflow: hidden; color: var(--graphite); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .ici::after { content: ''; order: 1; flex: none; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: var(--menthe); }
+  .ici .page { order: 2; }
+  @media (max-width: 640px) {
+    .fil { padding-top: 14px; }
+    .maison { gap: 0; }
+    .maison span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .chevron { margin: 0 9px; }
+  }
+</style>

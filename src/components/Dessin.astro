@@ -1,0 +1,15 @@
+---
+/** Petits dessins des thèmes du règlement : graphite, avec le but en menthe. */
+const { nom } = Astro.props as { nom: string }
+---
+<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#1B1D21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  {nom === 'distance' && <><circle cx="10" cy="24" r="6.500" /><path d="M21 24H33" stroke-dasharray="1 6" /><circle cx="40" cy="24" r="4.500" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'but' && <><path d="M31 7V41" /><path d="M7 30C14 18 23 18 28 24" stroke-dasharray="1 6" /><circle cx="40" cy="30" r="4.500" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'cercle' && <><circle cx="24" cy="24" r="18" /><path d="M16 17C16 13 21 13 21 18V31C21 34 16 34 16 31ZM27 18C27 13 32 13 32 17V31C32 34 27 34 27 31Z" fill="#1B1D21" stroke="none" /></>}
+  {nom === 'nulle' && <><circle cx="21" cy="24" r="14" /><path d="M10 19Q21 26 32 18" /><path d="M35 8L43 16M43 8L35 16" /></>}
+  {nom === 'joueurs' && <><circle cx="15" cy="16" r="6" fill="#1B1D21" stroke="none" /><path d="M5 40C5 22 25 22 25 40Z" fill="#1B1D21" stroke="none" /><circle cx="35" cy="17" r="5" /><path d="M31 28C39 25 43 31 43 39H31" /></>}
+  {nom === 'mesure' && <><circle cx="13" cy="33" r="8.500" /><path d="M21 26L33 15" stroke-dasharray="1 6" /><circle cx="38" cy="11" r="4.500" fill="#2BDDAA" stroke="none" /><path d="M29 38H43M29 34V38M36 35V38M43 34V38" /></>}
+  {nom === 'temps' && <><circle cx="24" cy="27" r="15" /><path d="M24 18V27L30 31M19 5H29" /></>}
+  {nom === 'cartons' && <><rect x="7" y="13" width="19" height="27" rx="3" transform="rotate(-10 16 26)" /><rect x="22" y="9" width="19" height="27" rx="3" fill="#1B1D21" transform="rotate(8 31 22)" /></>}
+  {nom === 'boule' && <><circle cx="24" cy="24" r="18" /><path d="M8 17Q24 27 40 17M8 24Q24 34 41 23" /></>}
+</svg>

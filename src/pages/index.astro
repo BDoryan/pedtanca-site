@@ -1,0 +1,118 @@
+---
+import { Picture } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import Boules from '../components/Boules.astro'
+import Gratuit from '../components/Gratuit.astro'
+import QuiSommesNous from '../components/QuiSommesNous.astro'
+import Dessin from '../components/Dessin.astro'
+import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
+import poules from '../assets/captures/poules.png'
+import benevoles from '../assets/illustrations/benevoles.webp'
+import { site } from '../data/site'
+import { themesReglement, nouveautes2027, guideConcours } from '../data/navigation'
+
+const changements = [
+  { fort: '50 cm', texte: 'Le cercle de lancer a un seul diamètre intérieur, au lieu de 35 à 50 cm.' },
+  { fort: '2 minutes', texte: 'C’est le temps donné pour retrouver un but ou une boule perdus.' },
+  { fort: 'Sans téléphone', texte: 'Le portable et les appareils connectés sont interdits pendant les parties.' }
+]
+---
+<Base titre="PedTanca : des logiciels gratuits pour les clubs de pétanque" description={site.description}>
+  <section class="hero graphite">
+    <div class="pile">
+      <h1>Des logiciels libres et gratuits pour les clubs de pétanque</h1>
+      <p class="chapo">PedTanca aide les bénévoles à organiser leurs concours, et tous les joueurs à mieux connaître les règles. Gratuitement.</p>
+      <div class="boutons">
+        <a class="bouton" href="#logiciels">Découvrir nos logiciels</a>
+        <a class="bouton contour" href="/reglement/">Lire le règlement</a>
+      </div>
+    </div>
+    <div class="art"><Boules /></div>
+  </section>
+
+  <section class="bande" id="logiciels" aria-labelledby="titre-logiciels">
+    <div class="intro">
+      <h2 id="titre-logiciels">Concors, notre premier logiciel</h2>
+      <p class="chapo">Il s’occupe des inscriptions, du tirage, des scores et du classement. Vous vous occupez des joueurs.</p>
+    </div>
+    <div class="produit">
+      <a class="capture" href="/concors/" tabindex="-1" aria-hidden="true">
+        <Picture src={poules} formats={['avif', 'webp']} widths={[480, 800, 1200, 1800]} sizes="(max-width: 860px) 92vw, 800px" alt="" />
+      </a>
+      <div class="pile">
+        <img src={logoConcors} alt="Concors, logiciel de concours de pétanque" width="300" height="53" loading="lazy" />
+        <ul class="liste">
+          <li>En 4 parties, en poules ou à la mêlée</li>
+          <li>En tête-à-tête, doublette ou triplette</li>
+          <li>Sur ordinateur et sur tablette</li>
+          <li>Même sans internet, et sans compte</li>
+        </ul>
+        <a class="bouton" href="/concors/">Découvrir Concors</a>
+      </div>
+    </div>
+  </section>
+
+  <QuiSommesNous />
+
+  <section class="bande" aria-labelledby="titre-reglement">
+    <div class="intro">
+      <h2 id="titre-reglement">Le règlement de la pétanque change en 2027</h2>
+      <p class="chapo">Les nouvelles règles internationales s’appliquent à partir du 1er janvier 2027. Voici trois changements à connaître avant votre prochaine partie.</p>
+    </div>
+    <ul class="changements">
+      {changements.map((c) => <li><b>{c.fort}</b><p>{c.texte}</p></li>)}
+    </ul>
+    <a class="suite" href={nouveautes2027.href}>Voir tout ce qui change en 2027</a>
+    <h3 class="themes-titre">Une question pendant une partie&nbsp;?</h3>
+    <ul class="themes">
+      {themesReglement.map((t) => <li><a href={t.href}><Dessin nom={t.dessin!} /><b>{t.nom}</b></a></li>)}
+    </ul>
+  </section>
+
+  <section class="bande perle duo">
+    <div class="image"><Picture src={benevoles} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 92vw, 580px" alt="Deux bénévoles accueillent un joueur à la table d’inscription d’un concours" loading="lazy" /></div>
+    <div class="pile">
+      <h2>Pensé pour ceux qui tiennent la table de marque</h2>
+      <p class="chapo">Dans un club, l’informatique tombe souvent sur la personne la plus disponible, pas sur la plus à l’aise. Nos logiciels utilisent des mots simples, de gros boutons, et permettent toujours de revenir en arrière.</p>
+      <a class="suite" href={guideConcours.href}>Organiser un concours de A à Z</a>
+    </div>
+  </section>
+
+  <Gratuit />
+</Base>
+
+<style>
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; min-height: min(720px, calc(100vh - var(--entete))); padding: clamp(48px, 6vw, 88px) var(--marge); overflow: clip; }
+  .hero .pile { position: relative; z-index: 1; gap: 28px; }
+  .hero .chapo { max-width: 30em; }
+  .art { position: absolute; left: 54%; top: 50%; width: max(620px, 50vw); transform: translateY(-50%); }
+  .intro { display: grid; gap: 18px; margin-bottom: clamp(32px, 4.5vw, 60px); }
+  .intro h2 { max-width: 20em; }
+  .produit { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 64px); align-items: center; }
+  .liste { display: grid; gap: 10px; }
+  .liste li { display: flex; align-items: baseline; }
+  .liste li::before { flex: none; }
+  .duo .image img { aspect-ratio: 3 / 2; }
+
+  .changements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); margin-bottom: 24px; }
+  .changements li { padding-top: 22px; border-top: 4px solid var(--graphite); }
+  .changements b { display: block; margin-bottom: 8px; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.03em; }
+  .themes-titre { margin: clamp(44px, 5vw, 72px) 0 18px; font-size: 1.6rem; }
+  .themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .themes a { display: flex; align-items: center; gap: 18px; height: 100%; min-height: 84px; padding: 14px 20px; border-radius: var(--rayon); background: var(--perle); text-decoration: none; line-height: 1.25; transition: background-color .18s; }
+  .themes a:hover { background: var(--menthe-pale); }
+  .themes :global(svg) { flex: none; }
+
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; min-height: 0; }
+    .art { position: relative; left: 4%; top: 0; width: 112%; transform: none; margin: 36px 0 -5%; }
+    .produit { grid-template-columns: minmax(0, 1fr); }
+    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .duo .image { order: -1; }
+  }
+  @media (max-width: 640px) {
+    .changements, .themes { grid-template-columns: minmax(0, 1fr); }
+    .themes a { min-height: 68px; padding-block: 10px; }
+  }
+</style>

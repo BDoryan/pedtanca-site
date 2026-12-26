@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro'
+import Formulaire from '../components/Formulaire.astro'
+import { contact } from '../data/navigation'
+import { site } from '../data/site'
+---
+<Base titre="Contacter PedTanca" description="Une question sur PedTanca ou sur Concors, une proposition de votre club ou de votre comité ? Écrivez-nous avec ce formulaire." fil={[contact]} nonReferencee>
+  <div class="page">
+    <div class="pile">
+      <h1>Écrivez-nous</h1>
+      <p class="chapo">Une question, une proposition de votre club, un mot d’encouragement&nbsp;: tout est lu.</p>
+      <div class="note"><p><b>Un problème avec Concors, ou une idée&nbsp;?</b></p><p>Le formulaire de signalement pose les bonnes questions pour vous aider plus vite.</p><a class="suite" href="/signaler/">Signaler un problème</a></div>
+    </div>
+    <Formulaire nom="Contact" chemin="/messages/contact" bouton="Envoyer le message" merci="Merci, votre message est bien arrivé." secours={{ texte: 'Vous pouvez aussi écrire sur GitHub (nouvel onglet)', href: site.codeSite + '/issues' }}>
+      <div class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required data-vide="Indiquez votre nom." aria-describedby="nom-erreur" /><p class="erreur" id="nom-erreur"></p></div>
+      <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required data-vide="Indiquez votre adresse e-mail, pour recevoir une réponse." aria-describedby="email-erreur" /><p class="erreur" id="email-erreur"></p></div>
+      <div class="champ"><label for="club">Votre club ou comité <small>(facultatif)</small></label><input id="club" name="club" autocomplete="organization" /></div>
+      <div class="champ"><label for="sujet">Sujet</label><input id="sujet" name="sujet" required data-vide="Indiquez le sujet de votre message." aria-describedby="sujet-erreur" /><p class="erreur" id="sujet-erreur"></p></div>
+      <div class="champ"><label for="message">Votre message</label><textarea id="message" name="message" required data-vide="Écrivez votre message." aria-describedby="message-erreur"></textarea><p class="erreur" id="message-erreur"></p></div>
+      <p class="info">Vos informations servent seulement à vous répondre. Elles sont effacées après 12 mois. <a href="/confidentialite/">En savoir plus</a></p>
+    </Formulaire>
+  </div>
+</Base>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px clamp(32px, 6vw, 100px); align-items: start; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  .note { display: grid; gap: 6px; margin-top: 16px; padding: 24px 26px; border-radius: var(--rayon); background: var(--perle); }
+  .note b { color: var(--graphite); }
+  .info { font-size: 16px; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } }
+</style>

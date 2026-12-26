@@ -1,0 +1,33 @@
+---
+import Compte from '../../layouts/Compte.astro'
+import Jeton from '../../components/Jeton.astro'
+---
+<Compte titre="Confirmer votre adresse" h1="Confirmation en cours…" phrase="Dernier lancer." nom="Confirmation" href="/compte/verifier/" description="Confirmation de l’adresse e-mail de votre compte PedTanca, avec le lien reçu par mail.">
+  <Jeton />
+  <p class="chapo" id="suite">Un instant, nous vérifions votre lien.</p>
+  <p class="boutons" id="boutons" hidden><a class="bouton" id="principal" href="/compte/">Voir mon compte</a><a class="bouton contour" href="/concors/">Découvrir Concors</a></p>
+  <noscript><p>Cette page a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
+</Compte>
+<script>
+  import { appeler, messageErreur, utilisateur } from '../../lib/api'
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
+  const dire = (titre: string, suite: string, lien?: [string, string]) => {
+    $('#titre').textContent = titre
+    $('#suite').textContent = suite
+    if (lien) { $('#principal').textContent = lien[0]; $<HTMLAnchorElement>('#principal').href = lien[1]; $('#boutons').hidden = false }
+    $('#titre').focus()
+  }
+  const jeton = document.documentElement.dataset.jeton
+  const r = jeton ? await appeler(`/auth/verify-email?token=${encodeURIComponent(jeton)}`) : undefined
+  if (!r || (r.statut && !r.ok && r.statut !== 429)) {
+    dire('Ce lien n’est plus valable', 'Il a peut-être déjà servi, ou il date de plus de 24 heures. Essayez de vous connecter : nous pourrons vous envoyer un autre mail.', ['Me connecter', '/connexion/'])
+  } else if (!r.ok) {
+    dire('La confirmation n’a pas fonctionné', messageErreur(r).replace('Votre saisie est toujours là : réessayez', 'Cliquez à nouveau sur le lien du mail'))
+  } else if (!('user' in r.donnees)) {
+    // Changement d'adresse, première étape : l'ancienne adresse a donné son accord.
+    dire('Encore un clic', 'Nous venons d’écrire à votre nouvelle adresse. Cliquez sur le lien de ce second mail pour terminer.')
+  } else {
+    const connecte = await utilisateur()
+    dire('Votre adresse est confirmée', connecte ? 'Votre compte est prêt.' : 'Vous pouvez maintenant vous connecter.', connecte ? ['Voir mon compte', '/compte/'] : ['Me connecter', '/connexion/'])
+  }
+</script>

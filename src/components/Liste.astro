@@ -1,0 +1,31 @@
+---
+/** Liste de pages : un titre, une phrase, et une image quand il y en a une. */
+import { Picture } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import { fr } from '../data/site'
+interface Page { href: string; titre: string; description: string; image?: ImageMetadata; note?: string }
+const { pages, niveau = 2 } = Astro.props as { pages: Page[]; niveau?: 2 | 3 }
+const Titre = `h${niveau}` as 'h2'
+---
+<ul class="liste-pages">
+  {pages.map((p) => (
+    <li>
+      {p.image && <div class="vignette"><Picture src={p.image} formats={['avif', 'webp']} widths={[360, 720]} sizes="(max-width: 700px) 92vw, 390px" alt="" loading="lazy" /></div>}
+      {p.note && <p class="note">{p.note}</p>}
+      <Titre class="titre"><a href={p.href}>{fr(p.titre)}</a></Titre>
+      <p>{fr(p.description)}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 44px clamp(20px, 3vw, 40px); }
+  li { position: relative; display: grid; align-content: start; gap: 10px; }
+  li[hidden] { display: none; }
+  .vignette { margin-bottom: 6px; border-radius: var(--rayon); overflow: hidden; background: var(--perle); }
+  .vignette :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .titre { font-size: 1.4rem; line-height: 1.2; }
+  .titre a { text-decoration: none; }
+  .titre a::after { content: ''; position: absolute; inset: 0; border-radius: var(--rayon); }
+  li:hover .titre a { text-decoration: underline; text-decoration-color: var(--menthe); }
+  .note { font-size: 16px; }
+</style>

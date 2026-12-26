@@ -1,0 +1,65 @@
+---
+import logo from '../assets/marque/logo-horizontal-blanc.svg?url'
+import Newsletter from './Newsletter.astro'
+import { site } from '../data/site'
+import { concors, formules, decouvrir, nouveautes2027, lexique, guideConcours, apropos, contact, signaler, openSource, legales } from '../data/navigation'
+
+const colonnes = [
+  { titre: 'Concors', liens: [{ ...concors, nom: 'Présentation' }, decouvrir[0], ...formules.liens.slice(0, 2), decouvrir.at(-1)!] },
+  { titre: 'Pétanque', liens: [{ nom: 'Règlement', href: '/reglement/' }, { ...nouveautes2027, nom: 'Nouveautés 2027' }, lexique, { ...guideConcours, nom: 'Organiser un concours' }, { nom: 'Blog', href: '/blog/' }, { nom: 'Flux RSS', href: '/rss.xml' }] },
+  { titre: 'PedTanca', liens: [apropos, openSource, contact, signaler, { nom: 'Code source sur GitHub', href: site.codeSite }] }
+]
+---
+<footer class="pied graphite">
+  {!/^\/(newsletter|connexion|inscription|mot-de-passe-oublie|nouveau-mot-de-passe|compte)\//.test(Astro.url.pathname) && (
+  <div class="lettre">
+    <div>
+      <p class="invite">Les nouvelles de PedTanca, une fois par mois</p>
+      <p>Les nouveautés des logiciels et des conseils pour vos concours. Désinscription en un clic. <a href="/newsletter/">Ce que vous recevrez</a></p>
+    </div>
+    <Newsletter id="lettre-pied" />
+  </div>
+  )}
+  <div class="haut">
+    <div class="marque">
+      <a href="/" aria-label="PedTanca, accueil"><img src={logo} alt="" width="222" height="40" loading="lazy" /></a>
+      <p>Des logiciels libres et gratuits pour les clubs de pétanque.</p>
+    </div>
+    {colonnes.map(({ titre, liens }) => (
+      <nav aria-label={titre}>
+        <p class="titre">{titre}</p>
+        <ul>{liens.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+  <div class="fin">
+    <p>Créé par <a href={site.auteur.url} target="_blank" rel="noopener">{site.auteur.nom}<span class="invisible"> (nouvel onglet)</span></a></p>
+    <ul>{legales.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}<li><button type="button" data-statistiques hidden>Statistiques</button></li></ul>
+  </div>
+</footer>
+
+<style>
+  .pied { padding: clamp(48px, 6vw, 88px) var(--marge) 24px; }
+  .haut { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 40px clamp(24px, 4vw, 64px); }
+  .lettre { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px clamp(28px, 6vw, 96px); align-items: center; margin-bottom: clamp(40px, 5vw, 72px); padding-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid #44484f; }
+  .invite { margin-bottom: 10px; color: var(--blanc); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+  .lettre p a { text-decoration: underline; }
+  .lettre :global(label) { color: var(--blanc); }
+  .lettre :global(.erreur) { color: #ffb4ab; }
+  .lettre :global(.retour) { color: var(--graphite); }
+  .marque { display: grid; align-content: start; gap: 20px; }
+  .marque p { max-width: 24ch; }
+  .titre { color: var(--blanc); font-weight: 700; font-size: 19px; margin-bottom: 6px; }
+  a { text-decoration: none; }
+  a:hover, .fin p a { text-decoration: underline; }
+  a:hover { text-decoration-color: var(--menthe); }
+  li a { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; }
+  .fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; margin-top: 48px; padding-top: 16px; border-top: 1px solid #44484f; font-size: 16px; }
+  .fin ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .fin p a { display: inline-flex; align-items: center; min-height: 44px; }
+  .fin li a, .fin button { font-size: 16px; }
+  .fin button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
+  .fin button:hover { text-decoration: underline; text-decoration-color: var(--menthe); }
+  @media (max-width: 860px) { .lettre { grid-template-columns: minmax(0, 1fr); } .haut { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .haut { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+</style>

@@ -1,0 +1,52 @@
+---
+/** Champ de mot de passe, avec un bouton pour le voir. Le collage et les gestionnaires de mots de passe restent possibles. */
+interface Props {
+  id: string; label: string; nouveau?: boolean
+  /** Sans nom, le champ n'est pas envoyé à l'API. */
+  name?: string
+  /** Identifiant du mot de passe à répéter */
+  egal?: string
+}
+const { id, name, label, nouveau = false, egal } = Astro.props
+---
+<div class="champ mdp">
+  <div class="ligne"><label for={id}>{label}</label><slot name="lien" /></div>
+  <div class="saisie">
+    <input {id} {name} type="password" required data-egal={egal} autocomplete={nouveau || egal ? 'new-password' : 'current-password'} minlength={nouveau ? 12 : undefined} maxlength={nouveau ? 128 : undefined}
+      autocapitalize="off" spellcheck="false" data-vide={egal ? 'Répétez votre mot de passe.' : nouveau ? 'Choisissez un mot de passe.' : 'Indiquez votre mot de passe.'} aria-describedby={[nouveau && `${id}-aide`, `${id}-erreur`].filter(Boolean).join(' ')} />
+    <button type="button" aria-pressed="false" aria-label={`Afficher : ${label.toLowerCase()}`}>Afficher</button>
+  </div>
+  {nouveau && <span class="jauge" aria-hidden="true"><i></i></span>}
+  {nouveau && <small id={`${id}-aide`}>12 caractères au moins. Une petite phrase est facile à retenir.</small>}
+  <p class="erreur" id={`${id}-erreur`}></p>
+</div>
+<script>
+  for (const bloc of document.querySelectorAll('.mdp')) {
+    const champ = bloc.querySelector('input')!
+    const bouton = bloc.querySelector('button')!
+    // Le trait se remplit jusqu'à 12 caractères, puis passe au vert.
+    const jauge = bloc.querySelector<HTMLElement>('.jauge')
+    const suivre = () => {
+      jauge?.style.setProperty('--plein', String(Math.min(champ.value.length / 12, 1)))
+      jauge?.classList.toggle('bon', champ.value.length >= 12)
+    }
+    champ.addEventListener('input', suivre)
+    champ.form?.addEventListener('reset', () => setTimeout(suivre))
+    bouton.addEventListener('click', () => {
+      const visible = champ.type === 'password'
+      champ.type = visible ? 'text' : 'password'
+      bouton.ariaPressed = String(visible)
+    })
+  }
+</script>
+<style>
+  .ligne { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
+  .ligne :global(a) { padding: 6px 0; font-size: 16px; }
+  .jauge { display: block; height: 6px; border-radius: 6px; background: var(--perle); overflow: hidden; }
+  .jauge i { display: block; height: 100%; border-radius: 6px; background: #7d858a; transform: scaleX(var(--plein, 0)); transform-origin: left; transition: transform .2s; }
+  .jauge.bon i { background: var(--menthe); }
+  .saisie { position: relative; }
+  .formulaire .saisie input { padding-right: 118px; }
+  button { position: absolute; right: 8px; top: 8px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--perle); font-size: 16px; font-weight: 700; }
+  button:hover, button[aria-pressed=true] { background: var(--graphite); color: var(--blanc); }
+</style>

@@ -1,0 +1,12 @@
+---
+/**
+ * Lit le code placé après le # dans les liens reçus par mail, puis l'enlève de l'adresse.
+ * Cette partie n'est jamais transmise à l'hébergeur, et elle disparaît avant le chargement des statistiques.
+ */
+---
+<script is:inline>
+  document.documentElement.dataset.jeton = location.hash.slice(1)
+  if (location.hash) history.replaceState(null, '', location.pathname)
+  // Un second lien ouvert dans le même onglet ne recharge pas la page tout seul.
+  addEventListener('hashchange', () => location.reload())
+</script>

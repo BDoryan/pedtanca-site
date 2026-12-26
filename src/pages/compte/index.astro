@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro'
+import Formulaire from '../../components/Formulaire.astro'
+import MotDePasse from '../../components/MotDePasse.astro'
+import avatar from '../../assets/marque/avatar-defaut.svg?url'
+import { compte } from '../../data/navigation'
+---
+<Base titre="Mon compte | PedTanca" description="Gérez votre compte PedTanca : profil, adresse e-mail, mot de passe, appareils connectés et données personnelles." fil={[compte]} nonReferencee>
+  <div class="page">
+    <header>
+      <img src={avatar} alt="" width="112" height="112" />
+      <div><h1>Mon compte</h1><p class="chapo" id="qui" role="status">Chargement…</p></div>
+      <button class="bouton contour" type="button" id="quitter" hidden>Me déconnecter</button>
+    </header>
+    <p id="panne" hidden><button class="bouton" type="button">Réessayer</button></p>
+    <div id="reglages" hidden>
+      <section aria-labelledby="t-profil">
+        <div><h2 id="t-profil">Profil</h2><p>Facultatif. Vous pouvez laisser ces cases vides.</p></div>
+        <Formulaire id="profil" nom="Profil" chemin="/auth/update-user" bouton="Enregistrer" merci="C’est enregistré.">
+          <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="80" /></div>
+          <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" maxlength="80" /></div>
+        </Formulaire>
+      </section>
+      <section aria-labelledby="t-adresse">
+        <div><h2 id="t-adresse">Adresse e-mail</h2><p>Aujourd’hui&nbsp;: <strong id="adresse"></strong></p></div>
+        <Formulaire nom="Adresse e-mail" chemin="/auth/change-email" bouton="Changer d’adresse" merci="Regardez vos mails : un premier lien vous attend à votre adresse actuelle, puis un second à la nouvelle.">
+          <div class="champ"><label for="nouvelle">Nouvelle adresse e-mail</label><input id="nouvelle" name="newEmail" type="email" autocomplete="email" required data-vide="Indiquez la nouvelle adresse." aria-describedby="nouvelle-erreur" /><p class="erreur" id="nouvelle-erreur"></p></div>
+        </Formulaire>
+      </section>
+      <section aria-labelledby="t-mdp">
+        <div><h2 id="t-mdp">Mot de passe</h2><p>Vos autres appareils seront déconnectés.</p></div>
+        <Formulaire id="mdp" nom="Mot de passe" chemin="/auth/change-password" bouton="Changer le mot de passe" merci="Votre mot de passe est changé.">
+          <MotDePasse id="actuel" name="currentPassword" label="Mot de passe actuel" />
+          <MotDePasse id="nouveau" name="newPassword" label="Nouveau mot de passe" nouveau />
+          <input type="checkbox" class="cache" name="revokeOtherSessions" checked tabindex="-1" aria-hidden="true" />
+        </Formulaire>
+      </section>
+      <section aria-labelledby="t-appareils">
+        <div><h2 id="t-appareils">Appareils connectés</h2><p>Vous ne reconnaissez pas un appareil&nbsp;? Déconnectez-le, puis changez votre mot de passe.</p></div>
+        <div><ul id="appareils"></ul><p id="appareils-retour" role="status"></p></div>
+      </section>
+      <section aria-labelledby="t-donnees">
+        <div><h2 id="t-donnees">Mes données</h2><p>Un fichier avec tout ce que votre compte contient. <a href="/confidentialite/#compte">En savoir plus</a></p></div>
+        <div><button class="bouton contour" type="button" id="telecharger">Télécharger mes données</button><p id="telecharger-retour" role="status"></p></div>
+      </section>
+      <section aria-labelledby="t-supprimer">
+        <div><h2 id="t-supprimer">Supprimer mon compte</h2><p>Tout est effacé tout de suite, sans retour possible. Les concours enregistrés dans Concors ne sont pas touchés.</p></div>
+        <details>
+          <summary>Je veux supprimer mon compte</summary>
+          <Formulaire id="supprimer" nom="Suppression du compte" chemin="/auth/delete-user" bouton="Supprimer définitivement">
+            <MotDePasse id="confirmation" name="password" label="Mot de passe, pour confirmer" />
+          </Formulaire>
+        </details>
+      </section>
+    </div>
+    <div id="parti" hidden><p>Merci d’avoir essayé PedTanca. Vous pouvez continuer à utiliser Concors sans compte.</p><p><a class="bouton" href="/">Revenir à l’accueil</a></p></div>
+    <noscript><p>Cette page a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
+  </div>
+</Base>
+<script>
+  import { appeler, messageErreur, noterConnexion, utilisateur } from '../../lib/api'
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
+  const champ = (s: string) => $<HTMLInputElement>(s)
+  const jour = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  let session = ''
+
+  async function charger() {
+    $('#panne').hidden = true
+    const connecte = await utilisateur()
+    if (connecte === null) return location.replace('/connexion/')
+    if (!connecte) {
+      $('#qui').textContent = 'Le service ne répond pas. Réessayez dans quelques minutes.'
+      $('#panne').hidden = false
+      return
+    }
+    const { user } = connecte
+    session = connecte.session.token
+    $('#qui').textContent = user.prenom ? `Bonjour ${user.prenom}` : user.email
+    $('#adresse').textContent = user.email
+    champ('#prenom').value = user.prenom ?? ''
+    champ('#nom').value = user.nom ?? ''
+    $('#reglages').hidden = $('#quitter').hidden = false
+    await appareils()
+  }
+
+  async function appareils() {
+    const r = await appeler('/auth/list-sessions')
+    if (!r.ok) { $('#appareils-retour').textContent = messageErreur(r); return }
+    const liste = r.donnees as { token: string; userAgent: string; updatedAt: string }[]
+    liste.sort((a, b) => Number(b.token === session) - Number(a.token === session) || b.updatedAt.localeCompare(a.updatedAt))
+    $('#appareils').replaceChildren(...liste.map((s) => {
+      const li = document.createElement('li')
+      const texte = document.createElement('span')
+      const nom = document.createElement('b')
+      nom.textContent = s.userAgent
+      texte.append(nom, s.token === session ? 'Cet appareil' : `Utilisé le ${jour(s.updatedAt)}`)
+      li.append(texte)
+      if (s.token !== session) {
+        const bouton = document.createElement('button')
+        bouton.className = 'bouton contour'
+        bouton.type = 'button'
+        bouton.textContent = 'Déconnecter'
+        bouton.ariaLabel = `Déconnecter ${s.userAgent}, utilisé le ${jour(s.updatedAt)}`
+        bouton.addEventListener('click', async () => {
+          const fin = await appeler('/auth/revoke-session', { token: s.token })
+          $('#appareils-retour').textContent = fin.ok ? `${s.userAgent} est déconnecté.` : messageErreur(fin)
+          if (fin.ok) { li.remove(); $('#t-appareils').focus() }
+        })
+        li.append(bouton)
+      }
+      return li
+    }))
+  }
+
+  $('#t-appareils').tabIndex = -1
+  $('#panne button').addEventListener('click', charger)
+  $('#profil').dataset.garder = ''
+  $('#profil').addEventListener('reussi', (e) => {
+    const { prenom } = (e as CustomEvent).detail.envoyees
+    $('#qui').textContent = prenom.trim() ? `Bonjour ${prenom.trim()}` : $('#adresse').textContent
+  })
+  // Le changement de mot de passe ouvre une nouvelle session et ferme les autres.
+  $('#mdp').addEventListener('reussi', async () => { session = (await utilisateur())?.session.token ?? ''; await appareils() })
+  $('#quitter').addEventListener('click', async () => {
+    const r = await appeler('/auth/sign-out', {})
+    if (!r.ok) { $('#qui').textContent = messageErreur(r); return }
+    noterConnexion(false)
+    location.assign('/')
+  })
+  $('#telecharger').addEventListener('click', async () => {
+    const r = await appeler('/compte/donnees')
+    $('#telecharger-retour').textContent = r.ok ? 'Le fichier est téléchargé.' : messageErreur(r)
+    if (!r.ok) return
+    const lien = document.createElement('a')
+    lien.href = URL.createObjectURL(new Blob([JSON.stringify(r.donnees, null, 2)], { type: 'application/json' }))
+    lien.download = 'mes-donnees-pedtanca.json'
+    lien.click()
+    setTimeout(() => URL.revokeObjectURL(lien.href), 1000)
+  })
+  $('#supprimer').addEventListener('reussi', () => {
+    noterConnexion(false)
+    $('#reglages').hidden = $('#quitter').hidden = true
+    $('#parti').hidden = false
+    $('#qui').textContent = 'Votre compte est supprimé.'
+    const titre = $('.page h1')
+    titre.tabIndex = -1
+    titre.focus()
+    scrollTo(0, 0)
+  })
+  await charger()
+</script>
+<style>
+  .page { padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-bottom: 40px; }
+  header img { width: 96px; border-radius: 50%; }
+  header div { flex: 1 1 260px; }
+  h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+  h1:focus, h2:focus { outline: none; }
+  #qui { overflow-wrap: anywhere; }
+  section { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 560px); gap: 24px clamp(32px, 6vw, 96px); padding: 40px 0; border-top: 1px solid var(--filet); }
+  h2 { margin-bottom: 10px; font-size: 1.5rem; }
+  section > div > p { font-size: 17px; }
+  strong { color: var(--graphite); overflow-wrap: anywhere; }
+  .cache { display: none; }
+  #appareils { display: grid; gap: 12px; }
+  #appareils :global(li) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; border-radius: var(--rayon); background: var(--perle); color: var(--texte); }
+  #appareils :global(b) { display: block; color: var(--graphite); }
+  #appareils :global(.bouton) { min-height: 44px; padding: 6px 20px; }
+  [role=status]:not(#qui, :empty) { margin-top: 14px; color: var(--graphite); font-weight: 700; }
+  summary { min-height: 44px; font-weight: 700; cursor: pointer; }
+  details[open] summary { margin-bottom: 18px; }
+  #parti:not([hidden]) { display: grid; gap: 24px; justify-items: start; }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); padding: 32px 0; } }
+</style>

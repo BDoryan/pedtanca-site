@@ -1,0 +1,41 @@
+---
+import { strie } from '../data/strie'
+/** Boules et but, dessinés dans les couleurs de la marque. Lumière en haut à gauche. */
+interface Boule { x: number; y: number; r: number; angle: number; clair: string; sombre: string }
+const boules: Boule[] = [
+  { x: 545, y: 300, r: 262, angle: -24, clair: '#8b9498', sombre: '#5d666b' },
+  { x: 178, y: 566, r: 150, angle: 38, clair: '#6b7479', sombre: '#454c51' },
+  { x: 118, y: 176, r: 92, angle: 74, clair: '#c3c9cb', sombre: '#8f989c' }
+]
+---
+<svg class="boules" viewBox="0 0 860 720" aria-hidden="true">
+  <defs>
+    {boules.map((b, i) => <clipPath id={`boule-${i}`}><circle cx={b.x} cy={b.y} r={b.r} /></clipPath>)}
+  </defs>
+  {boules.map((b) => <ellipse cx={b.x + b.r * 0.2} cy={b.y + b.r * 0.24} rx={b.r * 1.02} ry={b.r * 0.98} fill="#101215" />)}
+  {boules.map((b, i) => (
+    <g clip-path={`url(#boule-${i})`}>
+      <circle cx={b.x} cy={b.y} r={b.r} fill={b.sombre} />
+      <circle cx={b.x - b.r * 0.2} cy={b.y - b.r * 0.22} r={b.r * 1.02} fill={b.clair} />
+      <g transform={`translate(${b.x} ${b.y})`} fill="none" stroke="#fff" stroke-width={Math.max(5, b.r * 0.032)}>
+        {[b.angle, b.angle + 88].map((a) => (
+          <g transform={`rotate(${a})`}>
+            <path d={strie(b.r, -0.06)} />
+            <path d={strie(b.r, 0.1)} />
+          </g>
+        ))}
+      </g>
+    </g>
+  ))}
+  <g class="but">
+    <ellipse cx="392" cy="628" rx="47" ry="45" fill="#101215" />
+    <circle cx="380" cy="614" r="46" fill="#1fb98d" />
+    <path d="M334 614A46 46 0 0 1 380 568C405 568 422 584 425 602C420 632 392 650 352 650A46 46 0 0 1 334 614Z" fill="#2BDDAA" />
+    <ellipse cx="363" cy="596" rx="12" ry="8" fill="#d8f7ee" transform="rotate(-38 363 596)" />
+  </g>
+</svg>
+<style>
+  .boules { overflow: visible; }
+  .but { animation: rouler 1.3s cubic-bezier(.16, .8, .3, 1) both; }
+  @keyframes rouler { from { transform: translateX(520px); } }
+</style>

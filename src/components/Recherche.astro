@@ -1,0 +1,49 @@
+---
+/** Filtre les listes d'une page pendant la frappe. `groupes` désigne les sections, chacune avec un titre h2 et des li. */
+interface Props { label: string; exemple: string; groupes: string; un: string; plusieurs: string }
+const { label, exemple, groupes, un, plusieurs } = Astro.props
+---
+<search class="recherche" data-groupes={groupes} data-un={un} data-plusieurs={plusieurs} hidden>
+  <label for="mot">{label}</label>
+  <div class="champ-recherche">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+    <input id="mot" type="search" placeholder={exemple} autocomplete="off" />
+  </div>
+  <p role="status"></p>
+</search>
+<script>
+  const bloc = document.querySelector<HTMLElement>('.recherche')!
+  const champ = bloc.querySelector('input')!
+  const statut = bloc.querySelector<HTMLElement>('[role=status]')!
+  const groupes = [...document.querySelectorAll<HTMLElement>(bloc.dataset.groupes!)]
+  const simple = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ')
+  bloc.hidden = false
+  const chercher = () => {
+    const mots = simple(champ.value).split(/\s+/).filter(Boolean)
+    let total = 0
+    for (const g of groupes) {
+      const titre = simple(g.querySelector('h2')!.textContent!)
+      let visibles = 0
+      for (const li of g.querySelectorAll('li')) {
+        const texte = titre + ' ' + simple(li.textContent!)
+        li.hidden = !mots.every((m) => texte.includes(m))
+        if (!li.hidden) visibles++
+      }
+      g.hidden = !visibles
+      total += visibles
+    }
+    statut.textContent = !mots.length ? '' : total ? `${total} ${total > 1 ? bloc.dataset.plusieurs : bloc.dataset.un}` : `Aucun résultat pour « ${champ.value.trim()} ». Essayez un autre mot.`
+  }
+  champ.addEventListener('input', chercher)
+  addEventListener('pageshow', chercher)
+</script>
+<style>
+  .recherche { display: grid; gap: 8px; width: min(100%, 600px); }
+  .recherche[hidden] { display: none; }
+  label { color: var(--graphite); font-weight: 700; }
+  .champ-recherche { position: relative; }
+  svg { position: absolute; left: 22px; top: 50%; translate: 0 -50%; color: var(--graphite); pointer-events: none; }
+  input { width: 100%; min-height: 62px; padding: 14px 22px 14px 60px; border: 2px solid var(--graphite); border-radius: 999px; background: var(--blanc); color: var(--graphite); font: inherit; }
+  input::placeholder { color: #666e73; opacity: 1; }
+  [role=status] { min-height: 1.6em; font-size: 17px; }
+</style>

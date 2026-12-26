@@ -1,0 +1,192 @@
+---
+import { Picture } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import Imprevus from '../../components/Imprevus.astro'
+import Questions from '../../components/Questions.astro'
+import logo from '../../assets/marque/concors-logo-compact-graphite.svg?url'
+import tableau from '../../assets/captures/melee-tournante.png'
+import creation from '../../assets/captures/creation.png'
+import inscriptions from '../../assets/captures/inscriptions.png'
+import score from '../../assets/captures/score.png'
+import ecran from '../../assets/captures/ecran-public.png'
+import tirage from '../../assets/captures/tirage.png'
+import essai from '../../assets/illustrations/essai.webp'
+import { site, fr } from '../../data/site'
+import { articles, jour } from '../../data/pages'
+import { concors, filDe, formules, organiser, partager, equipes, decouvrir } from '../../data/navigation'
+
+const nouveaute = (await articles()).find((a) => a.data.rubrique === 'Nouveautés')
+const titre = 'Concors, logiciel gratuit de concours de pétanque'
+const description =
+  'Organisez votre concours de pétanque avec Concors : inscriptions, tirage, scores et classement. En 4 parties, en poules ou à la mêlée. Gratuit et sans compte.'
+
+const etapes = [
+  { titre: 'Créez le concours', texte: 'Un nom, une formule, une taille d’équipe. Concors pose une question à la fois, puis vous vérifiez tout avant de commencer.', image: creation, alt: 'Choix entre un nombre de parties libre et des poules suivies d’une phase finale' },
+  { titre: 'Inscrivez les équipes', texte: 'Tapez les noms, appuyez sur Entrée, passez à la suivante. À la mêlée, chacun s’inscrit seul et Concors forme les équipes.', image: inscriptions, alt: 'Liste de seize doublettes inscrites et formulaire d’inscription' },
+  { titre: 'Tirez les parties', texte: 'Concors rapproche les équipes de même niveau et évite de les faire rejouer ensemble. Vous lancez chaque tour quand tout le monde est prêt.', image: tirage, alt: 'Tableau des poules avec les parties du premier tour' },
+  { titre: 'Notez les scores', texte: 'Cliquez sur l’équipe gagnante, puis sur les points du perdant. Le classement se met à jour tout seul.', image: score, alt: 'Fenêtre de saisie du score : l’équipe gagnante a 13 points, il reste à choisir ceux de la perdante' },
+  { titre: 'Affichez les rencontres', texte: 'Branchez un écran à la buvette, ou imprimez la feuille. Les joueurs savent contre qui ils jouent sans venir vous le demander.', image: ecran, alt: 'Écran public montrant les parties en cours en grands caractères' }
+]
+const questions = [
+  { q: 'Concors est-il vraiment gratuit ?', r: 'Oui, entièrement. Il n’y a ni abonnement, ni publicité, ni version payante. Concors est un logiciel libre, distribué sous licence GPL-3.0.' },
+  { q: 'Faut-il créer un compte ?', r: 'Non. Vous ouvrez Concors et vous créez votre concours.' },
+  { q: 'Peut-on s’en servir sans internet ?', r: 'Oui. Installé sur un ordinateur, Concors fonctionne hors ligne. La version en ligne aussi, après une première ouverture complète avec internet sur le même appareil.' },
+  { q: 'Combien faut-il d’équipes au minimum ?', r: 'Quatre équipes quand le nombre de parties est libre, six équipes pour des poules, et huit joueurs pour une mêlée.' },
+  { q: 'Que se passe-t-il avec un nombre impair d’équipes ?', r: 'Quand le nombre de parties est libre, une équipe est exemptée à chaque tour et gagne 13 à 6. Concors choisit parmi celles qui l’ont été le moins souvent. À la mêlée, il mélange doublettes et triplettes pour que tout le monde joue.' },
+  { q: 'Où sont enregistrés mes concours ?', r: 'Sur votre appareil. Dans un navigateur, pensez à télécharger une sauvegarde : effacer les données du navigateur efface aussi les concours.' },
+  { q: 'Peut-on utiliser Concors sur un téléphone ?', r: 'Il s’ouvre sur un téléphone, mais il est conçu pour un ordinateur ou une tablette tenue à l’horizontale.' },
+  { q: 'Concors convient-il à un concours officiel ?', r: 'Concors est pensé pour les concours amicaux et les concours de club. Pour une compétition officielle, demandez à votre comité quel logiciel utiliser.' }
+]
+const donnees = [
+  {
+    '@type': 'SoftwareApplication', name: 'Concors', description, url: 'https://www.pedtanca.fr/concors/',
+    applicationCategory: 'SportsApplication', operatingSystem: 'Windows, macOS, Linux, navigateur web', inLanguage: 'fr',
+    license: 'https://www.gnu.org/licenses/gpl-3.0.html', publisher: { '@id': 'https://www.pedtanca.fr/#organisation' },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }
+  }
+]
+---
+<Base {titre} {description} fil={filDe(concors)} {donnees}>
+  <section class="ouverture">
+    <div class="pile">
+      <img src={logo} alt="Concors" width="300" height="44" />
+      <h1>Le logiciel gratuit pour vos concours de pétanque</h1>
+    </div>
+    <div class="pile">
+      <p class="chapo">Inscriptions, tirage au sort, scores, classement&nbsp;: Concors suit votre concours de la première équipe inscrite à la remise des prix.</p>
+      <div class="boutons">
+        <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
+        <a class="bouton contour" href="/concors/telecharger/">Télécharger</a>
+      </div>
+      <ul class="points"><li>Gratuit</li><li>Sans compte</li><li>Même sans internet</li></ul>
+    </div>
+  </section>
+  <div class="vitrine">
+    <div class="capture"><Picture src={tableau} formats={['avif', 'webp']} widths={[480, 800, 1240, 2160]} sizes="(max-width: 1300px) 92vw, 1240px" alt="Tableau d’une mêlée tournante dans Concors : quatre parties terminées au premier tour, le deuxième tour en cours" loading="eager" fetchpriority="high" /></div>
+  </div>
+
+  <section class="bande graphite" aria-labelledby="titre-formules">
+    <div class="intro">
+      <h2 id="titre-formules">Choisissez votre formule</h2>
+      <p class="chapo">Un après-midi entre amis ne s’organise pas comme le challenge du club.</p>
+    </div>
+    <ul class="formules">
+      {formules.liens.map((f) => <li><a href={f.href}><h3>{f.nom}</h3><p>{fr(f.texte!)}</p></a></li>)}
+      <li class="tailles">
+        <h3>À une, deux ou trois personnes</h3>
+        <p>{equipes.map((e, i) => <>{i > 0 && ', '}<a href={e.href}>{e.nom.toLowerCase()}</a></>)}</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-etapes">
+    <div class="intro"><h2 id="titre-etapes">Votre concours en cinq étapes</h2></div>
+    <ol class="etapes">
+      {etapes.map((e) => (
+        <li>
+          <div class="pile"><h3>{e.titre}</h3><p class="chapo">{e.texte}</p></div>
+          <div class="capture"><Picture src={e.image} formats={['avif', 'webp']} widths={[400, 720, 1100, 1600]} sizes="(max-width: 860px) 92vw, 720px" alt={e.alt} loading="lazy" /></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bande perle" aria-labelledby="titre-imprevus">
+    <div class="intro">
+      <h2 id="titre-imprevus"><span>Un imprévu&nbsp;?</span> <span>Le concours continue</span></h2>
+      <p class="chapo">Voici ce qu’on entend à la table de marque, et ce que vous pourrez répondre.</p>
+    </div>
+    <Imprevus />
+    <a class="suite apres" href="/concors/retards-abandons-erreurs/">Gérer les retards, les abandons et les erreurs</a>
+  </section>
+
+  <section class="bande" aria-labelledby="titre-fonctions">
+    <div class="intro"><h2 id="titre-fonctions">Tout ce que fait Concors</h2></div>
+    <div class="fonctions">
+      {[organiser, partager, { titre: 'Bien démarrer', liens: decouvrir }].map((c) => (
+        <div>
+          <h3>{c.titre}</h3>
+          <ul>{c.liens.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="limites"><b>Ce qu’il ne fait pas encore&nbsp;:</b> l’élimination directe sans poules, les poules au goal-average et la formule où toutes les équipes se rencontrent.</p>
+    {nouveaute && (
+      <a class="nouveaute" href={`/blog/${nouveaute.id}/`}>
+        <span>Dernière nouveauté, le {jour(nouveaute.data.date)}</span>
+        <b>{fr(nouveaute.data.titre)}</b>
+      </a>
+    )}
+  </section>
+
+  <section class="bande perle faq" aria-labelledby="titre-questions">
+    <h2 id="titre-questions">Questions fréquentes</h2>
+    <Questions {questions} />
+  </section>
+
+  <section class="bande" aria-labelledby="titre-essai">
+    <div class="panneau graphite final">
+      <div class="pile">
+        <h2 id="titre-essai">Essayez-le avant le jour J</h2>
+        <p class="chapo">Concors peut inscrire des équipes fictives. Vous déroulez un concours entier chez vous, sans rien risquer.</p>
+        <div class="boutons">
+          <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
+          <a class="bouton contour" href="/concors/essayer/">Comment faire un essai</a>
+        </div>
+      </div>
+      <Picture src={essai} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 84vw, 460px" alt="" loading="lazy" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ouverture { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 80px); align-items: end; padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .ouverture .pile { gap: 24px; }
+  .ouverture img { width: 260px; margin-bottom: 4px; }
+  .ouverture h1 { max-width: 15em; }
+  .vitrine { padding: clamp(36px, 5vw, 64px) var(--marge) 0; background: linear-gradient(var(--blanc) 45%, var(--graphite) 45%); }
+  .intro { display: grid; gap: 18px; margin-bottom: clamp(32px, 4.5vw, 60px); }
+
+  .formules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .formules > li { border-radius: var(--rayon); background: #282b30; }
+  .formules > li > a, .tailles { display: grid; align-content: start; gap: 8px; height: 100%; padding: 26px 28px 30px; border-radius: var(--rayon); text-decoration: none; transition: background-color .18s; }
+  .formules > li > a:hover { background: var(--graphite-clair); }
+  .formules > li > a:hover h3 { text-decoration: underline; text-decoration-color: var(--menthe); text-underline-offset: .25em; }
+  .tailles a { color: var(--blanc); display: inline-block; padding-block: 8px; }
+
+  .etapes { display: grid; gap: clamp(56px, 7vw, 104px); }
+  .etapes li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .etapes li:nth-child(even) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .etapes li:nth-child(even) .capture { order: -1; }
+  .etapes h3 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); }
+  .etapes .pile { gap: 14px; }
+
+  #titre-imprevus span { display: inline-block; }
+  .apres { margin-top: 28px; }
+
+  .fonctions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 80px); }
+  .fonctions h3 { margin-bottom: 10px; }
+  .fonctions a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--filet); text-decoration: none; }
+  .fonctions a:hover { text-decoration: underline; text-decoration-color: var(--menthe); }
+  .limites { margin-top: 44px; max-width: 50em; }
+  .limites b { color: var(--graphite); }
+
+  .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(28px, 5vw, 80px); }
+  .final { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .final :global(img) { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--rayon); object-fit: cover; }
+
+  @media (max-width: 1000px) { .ouverture { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) {
+    .formules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .etapes li, .etapes li:nth-child(even), .faq, .final { grid-template-columns: minmax(0, 1fr); }
+    .etapes li:nth-child(even) .capture { order: 0; }
+    .fonctions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .formules, .fonctions { grid-template-columns: minmax(0, 1fr); }
+    }
+  .nouveaute { display: grid; gap: 4px; margin-top: 28px; padding: 24px 28px; border-radius: var(--rayon); background: var(--menthe-pale); color: var(--graphite); text-decoration: none; }
+  .nouveaute span { font-size: 16px; }
+  .nouveaute b { font-size: 1.3rem; line-height: 1.3; }
+  .nouveaute:hover b { text-decoration: underline; }
+</style>

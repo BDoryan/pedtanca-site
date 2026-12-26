@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Texte from '../../components/Texte.astro'
+import Voir from '../../components/Voir.astro'
+import Dessin from '../../components/Dessin.astro'
+import SourceReglement from '../../components/SourceReglement.astro'
+import { fr } from '../../data/site'
+export const getStaticPaths = async () => (await getCollection('reglement')).map((page) => ({ params: { slug: page.id }, props: { page } }))
+const { page } = Astro.props
+const { headings } = await render(page)
+const d = page.data
+---
+<Base titre={d.titreGoogle ?? `${d.titre} | PedTanca`} description={fr(d.description)} fil={[{ nom: 'Règlement', href: '/reglement/' }, { nom: d.nom, href: Astro.url.pathname }]}>
+  <header class="tete">
+    {d.dessin && <Dessin nom={d.dessin} />}
+    <div class="pile"><h1>{fr(d.titre)}</h1><p class="chapo">{fr(d.description)}</p></div>
+  </header>
+  <div class="regles"><Texte html={page.rendered!.html} titres={headings} sommaire="Les questions"><SourceReglement /></Texte></div>
+  <Voir liens={d.voir} />
+</Base>
+<style>
+  .tete { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); padding: clamp(28px, 4vw, 52px) var(--marge) 0; }
+  .tete > :global(svg) { flex: none; width: clamp(84px, 11vw, 136px); height: auto; padding: 16px; border-radius: 24px; background: var(--perle); }
+  .tete .pile { gap: 16px; }
+  h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+  /* La réponse courte suit la question : elle doit se lire en premier. */
+  .regles :global(.texte > h2 + p) { padding-left: 20px; border-left: 5px solid var(--menthe); color: var(--graphite); font-size: 1.2rem; line-height: 1.5; }
+  .regles :global(.texte em) { font-size: 16px; font-style: normal; font-weight: 700; color: var(--texte); }
+  @media (max-width: 640px) { .tete { display: grid; } }
+</style>

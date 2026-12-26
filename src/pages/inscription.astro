@@ -1,0 +1,63 @@
+---
+import Compte from '../layouts/Compte.astro'
+import Formulaire from '../components/Formulaire.astro'
+import MotDePasse from '../components/MotDePasse.astro'
+---
+<Compte titre="Créer un compte" h1="Créez votre compte" phrase="Entrez dans la partie." points={['Un seul compte pour toute la suite', 'Gratuit, sans publicité', 'Vos données, supprimées quand vous voulez']} onglets nom="Créer un compte" href="/inscription/" description="Créez votre compte PedTanca gratuit. Une adresse e-mail et un mot de passe suffisent, le prénom et le nom sont facultatifs.">
+  <div id="saisie">
+    <Formulaire id="inscription" nom="Création de compte" chemin="/auth/sign-up/email" bouton="Créer mon compte">
+      <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required data-vide="Indiquez votre adresse e-mail." aria-describedby="email-erreur" /><p class="erreur" id="email-erreur"></p></div>
+      <MotDePasse id="motdepasse" name="password" label="Un mot de passe" nouveau />
+      <MotDePasse id="motdepasse2" label="Confirmez le mot de passe" egal="motdepasse" />
+      <details class="identite">
+        <summary><span>Ajouter mon prénom et mon nom <small>(facultatif)</small></span></summary>
+        <div class="deux">
+        <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="80" /></div>
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" maxlength="80" /></div>
+        </div>
+      </details>
+      <div class="champ">
+        <div class="case"><input id="age" name="quinzeAns" type="checkbox" required data-vide="Le compte est réservé aux personnes de 15 ans et plus." aria-describedby="age-erreur" /><label for="age">J’ai 15 ans ou plus.</label></div>
+        <p class="erreur" id="age-erreur"></p>
+      </div>
+      </Formulaire>
+    <p class="info">Sans utilisation pendant deux ans, le compte est effacé. Nous vous prévenons avant. <a href="/confidentialite/#compte">Vos données</a></p>
+  </div>
+  <div id="envoye" hidden>
+    <p class="chapo">Nous avons écrit à <strong id="adresse"></strong>. Cliquez sur le lien du mail pour terminer. Il est valable 24 heures.</p>
+    <p>Rien reçu&nbsp;? Regardez dans vos courriers indésirables, ou demandez un autre mail.</p>
+    <p><button class="bouton contour" type="button" id="renvoyer">Renvoyer le mail</button></p>
+    <p id="renvoi-retour" role="status"></p>
+  </div>
+</Compte>
+<script>
+  import { appeler, messageErreur } from '../lib/api'
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
+  let email = ''
+  $('#inscription').addEventListener('reussi', (e) => {
+    email = (e as CustomEvent).detail.envoyees.email
+    $('#adresse').textContent = email
+    $('#saisie').hidden = true
+    $('#onglets').hidden = true
+    $('#envoye').hidden = false
+    $('#titre').textContent = 'Regardez vos mails'
+    $('#titre').focus()
+  })
+  $('#renvoyer').addEventListener('click', async () => {
+    const r = await appeler('/auth/send-verification-email', { email })
+    $('#renvoi-retour').textContent = r.ok ? 'C’est envoyé.' : messageErreur(r)
+  })
+</script>
+<style>
+  #envoye { display: grid; gap: 20px; justify-items: start; }
+  #envoye[hidden] { display: none; }
+  #envoye strong { color: var(--graphite); overflow-wrap: anywhere; }
+  .info { margin-top: 20px; }
+  .deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px; padding-top: 10px; }
+  .identite { width: 100%; }
+  summary { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 700; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+'; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--perle); font-size: 20px; line-height: 1; }
+  [open] summary::before { content: '–'; }
+  summary small { color: var(--texte); font-size: 16px; font-weight: 400; }
+</style>

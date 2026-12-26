@@ -1,0 +1,8 @@
+---
+import { getCollection, render } from 'astro:content'
+import Article from '../../layouts/Article.astro'
+export const getStaticPaths = async () => (await getCollection('blog')).map((page) => ({ params: { slug: page.id }, props: { page } }))
+const { page } = Astro.props
+const { headings } = await render(page)
+---
+<Article donnees={page.data} html={page.rendered!.html} titres={headings} section={{ nom: 'Blog', href: '/blog/' }} />

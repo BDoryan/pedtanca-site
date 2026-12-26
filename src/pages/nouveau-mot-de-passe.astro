@@ -1,0 +1,36 @@
+---
+import Compte from '../layouts/Compte.astro'
+import Formulaire from '../components/Formulaire.astro'
+import Jeton from '../components/Jeton.astro'
+import MotDePasse from '../components/MotDePasse.astro'
+---
+<Compte titre="Choisir un nouveau mot de passe" h1="Un nouveau mot de passe" phrase="On repart du bon pied." nom="Nouveau mot de passe" href="/nouveau-mot-de-passe/" description="Choisissez un nouveau mot de passe pour votre compte PedTanca, avec le lien reçu par mail.">
+  <Jeton />
+  <div id="avec">
+    <Formulaire id="nouveau" nom="Nouveau mot de passe" chemin="/auth/reset-password" bouton="Enregistrer">
+      <input type="hidden" name="token" id="token" />
+      <MotDePasse id="motdepasse" name="newPassword" label="Votre nouveau mot de passe" nouveau />
+      <p class="info">Par sécurité, tous vos appareils seront déconnectés.</p>
+    </Formulaire>
+  </div>
+  <div id="sans" hidden><p class="chapo">Ce lien n’est pas complet, ou il a déjà servi.</p></div>
+  <div id="fait" hidden><p class="chapo">C’est enregistré. Vous pouvez vous connecter avec ce mot de passe.</p><p><a class="bouton" href="/connexion/">Me connecter</a></p></div>
+  <p class="liens" id="autre"><a href="/mot-de-passe-oublie/">Demander un nouveau lien</a></p>
+</Compte>
+<script>
+  import { noterConnexion } from '../lib/api'
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
+  const jeton = document.documentElement.dataset.jeton
+  if (jeton) $<HTMLInputElement>('#token').value = jeton
+  else { $('#avec').hidden = true; $('#sans').hidden = false }
+  $('#nouveau').addEventListener('reussi', () => {
+    noterConnexion(false)
+    $('#avec').hidden = $('#autre').hidden = true
+    $('#fait').hidden = false
+    $('#titre').textContent = 'Mot de passe changé'
+    $('#titre').focus()
+  })
+</script>
+<style>
+  #fait:not([hidden]) { display: grid; gap: 24px; justify-items: start; }
+</style>

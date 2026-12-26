@@ -1,0 +1,82 @@
+---
+/**
+ * Formulaire envoyé à l'API PedTanca. L'adresse de l'API vient de PUBLIC_API_URL (voir README).
+ * Si l'envoi échoue, le texte saisi reste en place et une autre solution est proposée.
+ * Une page peut réagir aux événements « reussi » et « echoue », qui portent la réponse et les données envoyées.
+ */
+interface Props { id?: string; nom: string; chemin: string; bouton: string; merci?: string; secours?: { texte: string; href: string }; compact?: boolean }
+const { id, nom, chemin, bouton, merci = '', secours, compact = false } = Astro.props
+---
+<form {id} class:list={['formulaire', { compact }]} aria-label={nom} data-chemin={chemin} data-merci={merci} method="post" novalidate>
+  <slot />
+  {chemin.startsWith('/messages/') && <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off" /></label></p>}
+  <button class="bouton" type="submit">{bouton}</button>
+  <p class="retour" role="status"></p>
+  <p class="secours" hidden>{secours && <a href={secours.href} target="_blank" rel="noopener">{secours.texte}</a>}</p>
+  <noscript><p>L’envoi a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
+</form>
+<script>
+  import { appeler, messageErreur } from '../lib/api'
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.formulaire')) {
+    const retour = form.querySelector<HTMLElement>('.retour')!
+    const secours = form.querySelector<HTMLElement>('.secours')!
+    const bouton = form.querySelector<HTMLButtonElement>('[type=submit]')!
+    const dire = (texte: string, etat: string) => { retour.textContent = texte; retour.dataset.etat = etat }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const champs = [...form.querySelectorAll<HTMLInputElement>('input, textarea, select')].filter((c) => !c.closest('[hidden], .piege'))
+      for (const champ of champs) {
+        const erreur = document.getElementById(`${champ.id}-erreur`)
+        if (!erreur) continue
+        const autre = champ.dataset.egal && document.querySelector<HTMLInputElement>(`#${champ.dataset.egal}`)
+        if (autre) champ.setCustomValidity(champ.value && champ.value !== autre.value ? 'différent' : '')
+        const ok = champ.checkValidity()
+        champ.ariaInvalid = ok ? null : 'true'
+        erreur.textContent = ok ? '' : champ.validity.valueMissing ? champ.dataset.vide ?? 'Ce champ est obligatoire.' : champ.validity.customError ? 'Les deux mots de passe sont différents.' : champ.validity.tooShort ? `Il faut au moins ${champ.minLength} caractères.` : 'Vérifiez cette adresse, par exemple nom@exemple.fr.'
+      }
+      const premier = champs.find((c) => !c.checkValidity())
+      if (premier) { dire('Il manque une information.', 'erreur'); premier.focus(); return }
+
+      bouton.disabled = true
+      dire('Envoi en cours…', '')
+      secours.hidden = true
+      const envoyees = Object.fromEntries([...form.querySelectorAll<HTMLInputElement>('[name]')]
+        .filter((c) => (champs.includes(c) || c.name === 'site') && (c.type !== 'radio' || c.checked))
+        .map((c) => [c.name, c.type === 'checkbox' ? c.checked : c.value]))
+      const reponse = await appeler(form.dataset.chemin!, envoyees)
+      bouton.disabled = false
+      if (reponse.ok) {
+        if (!form.hasAttribute('data-garder')) form.reset()
+        dire(form.dataset.merci!, 'ok')
+      } else {
+        dire(messageErreur(reponse), 'erreur')
+        secours.hidden = !secours.firstElementChild
+      }
+      form.dispatchEvent(new CustomEvent(reponse.ok ? 'reussi' : 'echoue', { detail: { ...reponse, envoyees } }))
+    })
+  }
+</script>
+<style is:global>
+  .formulaire { display: grid; gap: 24px; justify-items: start; }
+  /* Pas de grille ici : les gestionnaires de mots de passe ajoutent leur icône à côté du champ, qui bougerait. */
+  .formulaire .champ { width: 100%; }
+  .formulaire .champ > * + * { margin-top: 8px; }
+  .formulaire .champ > label, .formulaire .champ > small { display: block; }
+  .formulaire .champ > input, .formulaire .champ > textarea { display: block; }
+  .formulaire label, .formulaire legend { color: var(--graphite); font-weight: 700; }
+  .formulaire .champ small { color: var(--texte); font-size: 16px; font-weight: 400; }
+  .formulaire input:not([type=radio], [type=checkbox]), .formulaire textarea, .formulaire select { width: 100%; min-height: 56px; padding: 14px 18px; border: 2px solid #7d858a; border-radius: 12px; background: var(--blanc); color: var(--graphite); font: inherit; }
+  .formulaire textarea { min-height: 170px; resize: vertical; }
+  .formulaire input:focus-visible, .formulaire textarea:focus-visible, .formulaire select:focus-visible { outline: 3px solid var(--graphite); outline-offset: 0; border-color: var(--graphite); }
+  .formulaire [aria-invalid=true] { border-color: #b3261e !important; }
+  .formulaire .erreur { min-height: 0; color: #b3261e; font-size: 16px; font-weight: 700; }
+  .formulaire .erreur:empty, .formulaire .retour:empty { display: none; }
+  .formulaire .piege { position: absolute; left: -9999px; }
+  .formulaire .retour { padding: 14px 20px; border-radius: 12px; background: var(--perle); color: var(--graphite); font-weight: 700; }
+  .formulaire .retour[data-etat=ok] { background: var(--menthe-pale); }
+  .formulaire .retour[data-etat=erreur] { background: #fbe9e7; }
+  .formulaire [disabled] { opacity: .6; cursor: progress; }
+  .formulaire.compact { gap: 14px; }
+</style>

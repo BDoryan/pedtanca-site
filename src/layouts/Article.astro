@@ -1,0 +1,44 @@
+---
+/** Gabarit des guides et des articles du blog. */
+import { Picture, getImage } from 'astro:assets'
+import type { ImageMetadata, MarkdownHeading } from 'astro'
+import Base from './Base.astro'
+import Texte from '../components/Texte.astro'
+import Voir from '../components/Voir.astro'
+import { jour } from '../data/pages'
+import { site, fr } from '../data/site'
+interface Props {
+  donnees: { titre: string; titreGoogle?: string; nom: string; description: string; image: ImageMetadata; alt: string; voir: string[]; date?: Date; rubrique?: string }
+  html: string
+  titres: MarkdownHeading[]
+  section: { nom: string; href: string }
+}
+const { donnees: d, html, titres, section } = Astro.props
+const partage = await getImage({ src: d.image, format: 'jpg', width: Math.min(1200, d.image.width) })
+const url = new URL(Astro.url.pathname, Astro.site).href
+const article = {
+  '@type': d.date ? 'BlogPosting' : 'Article', headline: d.titre, description: d.description, inLanguage: 'fr-FR', mainEntityOfPage: url,
+  image: new URL(partage.src, Astro.site).href, author: { '@type': 'Person', name: site.auteur.nom, url: site.auteur.url },
+  publisher: { '@id': new URL('/#organisation', Astro.site).href }, ...(d.date && { datePublished: d.date.toISOString().slice(0, 10) })
+}
+---
+<Base titre={d.titreGoogle ?? `${d.titre} | PedTanca`} description={fr(d.description)} fil={[section, { nom: d.nom, href: Astro.url.pathname }]} donnees={[article]} imagePartage={partage.src} article>
+  <header class="tete">
+    <div class="pile">
+      <h1>{fr(d.titre)}</h1>
+      <p class="chapo">{fr(d.description)}</p>
+      {d.date && <p class="date">{d.rubrique}, le <time datetime={d.date.toISOString().slice(0, 10)}>{jour(d.date)}</time>, par {site.auteur.nom}</p>}
+    </div>
+    <div class="image"><Picture src={d.image} formats={['avif', 'webp']} widths={[400, 766, 1200]} sizes="(max-width: 860px) 92vw, 560px" alt={d.alt} loading="eager" fetchpriority="high" /></div>
+  </header>
+  <Texte {html} {titres} />
+  <slot />
+  <Voir liens={d.voir} />
+</Base>
+<style>
+  .tete { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4vw, 52px) var(--marge) 0; }
+  h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); }
+  .date { font-size: 16px; }
+  .image :global(img) { aspect-ratio: 3 / 2; object-fit: cover; }
+  @media (max-width: 860px) { .tete { grid-template-columns: minmax(0, 1fr); } }
+</style>

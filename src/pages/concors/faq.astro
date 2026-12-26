@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro'
+import Questions from '../../components/Questions.astro'
+import Voir from '../../components/Voir.astro'
+import { concors } from '../../data/navigation'
+const groupes = [
+  { titre: 'Avant de commencer', questions: [
+    { q: 'Concors est-il gratuit ?', r: 'Oui, entièrement et sans version payante. C’est un logiciel libre, sous licence GPL-3.0 ou ultérieure.' },
+    { q: 'Faut-il un compte ou une adresse e-mail ?', r: 'Non. Vous ouvrez Concors et vous créez votre concours.' },
+    { q: 'Sur quels appareils fonctionne-t-il ?', r: 'Sur Windows, Mac et Linux, et dans le navigateur d’un ordinateur ou d’une tablette tenue à l’horizontale. Sur un téléphone, l’écran est trop petit pour être confortable.' },
+    { q: 'Est-ce que je peux m’entraîner sans risque ?', r: 'Oui. Créez un concours à part et cliquez sur Simulation : Concors inscrit des équipes fictives.' }
+  ] },
+  { titre: 'Les formules de concours', questions: [
+    { q: 'Quelles formules sont possibles ?', r: 'Un nombre de parties au choix (3, 4 ou plus) où tout le monde joue à chaque tour, ou des poules de 3 ou 4 suivies d’une phase finale, avec ou sans concours B. Les équipes sont déjà formées, tirées à la mêlée, ou changées à chaque tour.' },
+    { q: 'Que ne sait-il pas encore faire ?', r: 'L’élimination directe sans poules, les poules au goal-average et la formule où toutes les équipes se rencontrent.' },
+    { q: 'Combien d’équipes faut-il au minimum ?', r: 'Quatre équipes, six pour des poules, et huit joueurs pour une mêlée.' },
+    { q: 'Que se passe-t-il avec un nombre impair d’équipes ?', r: 'Dans un concours au nombre de parties libre, une équipe est exemptée à chaque tour et gagne 13 à 6. Concors la choisit parmi celles qui l’ont été le moins souvent.' },
+    { q: 'Deux équipes peuvent-elles se rencontrer deux fois ?', r: 'Seulement si aucun autre tirage n’est possible, par exemple au quatrième tour d’un concours à quatre équipes.' }
+  ] },
+  { titre: 'Pendant le concours', questions: [
+    { q: 'Le bouton Démarrer est grisé, pourquoi ?', r: 'Il manque des inscrits. Le bouton s’active dès que le minimum est atteint.' },
+    { q: 'Pourquoi un nom de joueur est-il refusé ?', r: 'Ce nom est déjà inscrit dans le concours. Les majuscules ne comptent pas. Pour deux homonymes, ajoutez leur club ou un second prénom.' },
+    { q: 'Je ne peux pas tirer le tour suivant, pourquoi ?', r: 'Une partie du tour n’a pas encore de résultat. Le compteur au-dessus du tableau indique combien il en reste.' },
+    { q: 'J’ai saisi un mauvais score, que faire ?', r: 'Cliquez sur le résultat et corrigez-le, même plusieurs tours après. Avec des poules, une fois le tour suivant tiré, seuls les points peuvent changer, pas le gagnant.' },
+    { q: 'Pourquoi le classement affiche-t-il des points négatifs ?', r: 'Cette colonne donne les points marqués moins les points encaissés. Une défaite 6 à 13 compte pour −7.' },
+    { q: 'L’écran public ou l’impression ne s’ouvre pas, pourquoi ?', r: 'Dans un navigateur, c’est souvent le blocage des fenêtres. Autorisez Concors à ouvrir de nouveaux onglets, puis réessayez.' }
+  ] },
+  { titre: 'Vos données', questions: [
+    { q: 'Où sont enregistrés mes concours ?', r: 'Sur votre appareil, au fur et à mesure. Ils ne sont pas copiés d’un appareil à l’autre.' },
+    { q: 'Je ne retrouve plus mon concours, que faire ?', r: 'Ouvrez Concors sur le même appareil, avec le même navigateur et le même profil que le jour du concours. Si les données du navigateur ont été effacées, il faut une sauvegarde pour le retrouver.' },
+    { q: 'Concors envoie-t-il des informations ?', r: 'Seulement si vous l’acceptez. Il partage alors des statistiques et un enregistrement de l’écran où les noms des joueurs, des équipes et des concours sont remplacés par des étoiles. Vous changez d’avis quand vous voulez dans les Paramètres.' },
+    { q: 'Mes anciens fichiers PetanqueManager s’ouvrent-ils ?', r: 'Non. Les fichiers .pm de l’ancien logiciel Java ne sont pas compatibles avec Concors.' }
+  ] }
+]
+---
+<Base titre="Questions fréquentes sur Concors, logiciel de pétanque" description="Formules, nombre d’équipes, scores, données, dépannage : les réponses aux questions que se posent les organisateurs qui utilisent Concors." fil={[concors, { nom: 'Questions fréquentes', href: '/concors/faq/' }]}>
+  <header class="tete pile">
+    <h1>Questions fréquentes sur Concors</h1>
+    <p class="chapo">Vous ne trouvez pas votre réponse&nbsp;? <a href="/contact/">Écrivez-nous</a>, ou <a href="/signaler/">signalez un problème</a>.</p>
+  </header>
+  <div class="groupes">
+    {groupes.map((g) => <section aria-label={g.titre}><h2>{g.titre}</h2><Questions questions={g.questions} /></section>)}
+  </div>
+  <Voir liens={['/tutoriels/', '/concors/essayer/', '/reglement/']} />
+</Base>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .groupes { display: grid; gap: clamp(48px, 6vw, 80px); padding: clamp(44px, 5vw, 76px) var(--marge) clamp(64px, 7vw, 100px); }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px clamp(28px, 5vw, 80px); }
+  h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); } }
+</style>

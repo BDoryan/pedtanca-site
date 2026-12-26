@@ -1,0 +1,11 @@
+---
+import Formulaire from './Formulaire.astro'
+const { id } = Astro.props as { id: string }
+---
+<Formulaire nom="Inscription à la newsletter" chemin="/messages/newsletter" bouton="M’inscrire" merci="Presque fini : cliquez sur le lien que nous venons de vous envoyer par mail." compact>
+  <div class="champ">
+    <label for={id}>Votre adresse e-mail</label>
+    <input id={id} name="email" type="email" autocomplete="email" required data-vide="Indiquez votre adresse e-mail." aria-describedby={`${id}-erreur`} />
+    <p class="erreur" id={`${id}-erreur`}></p>
+  </div>
+</Formulaire>

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro'
+import Formulaire from '../components/Formulaire.astro'
+import { signaler } from '../data/navigation'
+const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XIkSnegugh0rUUv0bsEJkVR2HCy-5HYA/viewform'
+---
+<Base titre="Signaler un problème ou proposer une idée | PedTanca" description="Quelque chose ne marche pas dans Concors, ou il vous manque une fonction ? Décrivez-le ici, sans créer de compte." fil={[signaler]} nonReferencee>
+  <div class="page">
+    <div class="pile">
+      <h1>Un problème&nbsp;? Une idée&nbsp;?</h1>
+      <p class="chapo">Quelques phrases suffisent. Décrivez ce que vous faisiez, comme vous l’expliqueriez à un autre bénévole.</p>
+      <p class="note">N’indiquez pas le vrai nom des joueurs. Un numéro d’équipe suffit.</p>
+    </div>
+    <Formulaire nom="Signalement" chemin="/messages/signalement" bouton="Envoyer" merci="Merci, c’est bien arrivé. Votre retour aidera tous les clubs." secours={{ texte: 'Utiliser l’ancien formulaire Google (nouvel onglet)', href: googleForm }}>
+      <fieldset>
+        <legend>De quoi s’agit-il&nbsp;?</legend>
+        <label><input type="radio" name="type" value="probleme" checked /> Un problème</label>
+        <label><input type="radio" name="type" value="idee" /> Une idée ou une suggestion</label>
+      </fieldset>
+      <div class="groupe" data-type="probleme">
+        <div class="champ"><label for="probleme">Que s’est-il passé&nbsp;?</label><textarea id="probleme" name="probleme" required data-vide="Décrivez ce qui s’est passé." aria-describedby="probleme-erreur"></textarea><p class="erreur" id="probleme-erreur"></p></div>
+        <div class="champ"><label for="attendu">Qu’attendiez-vous&nbsp;? <small>(facultatif)</small></label><input id="attendu" name="attendu" /></div>
+        <div class="champ"><label for="etapes">Comment refaire le problème&nbsp;? <small>(facultatif)</small></label><textarea id="etapes" name="etapes"></textarea></div>
+      </div>
+      <div class="groupe" data-type="idee" hidden>
+        <div class="champ"><label for="idee">Votre idée</label><textarea id="idee" name="idee" required data-vide="Décrivez votre idée." aria-describedby="idee-erreur"></textarea><p class="erreur" id="idee-erreur"></p></div>
+        <div class="champ"><label for="utilite">En quoi vous aiderait-elle&nbsp;? <small>(facultatif)</small></label><textarea id="utilite" name="utilite"></textarea></div>
+      </div>
+      <div class="champ"><label for="appareil">Votre appareil <small>(facultatif)</small></label><input id="appareil" name="appareil" aria-describedby="appareil-aide" /><small id="appareil-aide">Par exemple&nbsp;: ordinateur Windows, iPad.</small></div>
+      <div class="champ"><label for="version">Version de Concors <small>(facultatif)</small></label><input id="version" name="version" aria-describedby="version-aide" /><small id="version-aide">Elle est écrite en bas du menu.</small></div>
+      <div class="champ"><label for="courriel">Votre adresse e-mail <small>(facultatif, pour vous répondre)</small></label><input id="courriel" name="email" type="email" autocomplete="email" aria-describedby="courriel-erreur" /><p class="erreur" id="courriel-erreur"></p></div>
+      <p class="info">Votre message reste privé et il est effacé après 12 mois. <a href="/confidentialite/">En savoir plus</a></p>
+    </Formulaire>
+  </div>
+</Base>
+<script>
+  const choix = document.querySelectorAll<HTMLInputElement>('input[name=type]')
+  const montrer = () => {
+    const type = [...choix].find((c) => c.checked)!.value
+    document.querySelectorAll<HTMLElement>('.groupe').forEach((g) => { g.hidden = g.dataset.type !== type })
+  }
+  choix.forEach((c) => c.addEventListener('change', montrer))
+  document.querySelector('form.formulaire')!.addEventListener('reset', () => setTimeout(montrer))
+  addEventListener('pageshow', montrer)
+  // Concors peut ouvrir cette page avec ?version=…&appareil=…
+  const parametres = new URLSearchParams(location.search)
+  for (const nom of ['version', 'appareil']) {
+    const valeur = parametres.get(nom)
+    if (valeur) document.querySelector<HTMLInputElement>(`#${nom}`)!.value = valeur.slice(0, 120)
+  }
+</script>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px clamp(32px, 6vw, 100px); align-items: start; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  .note { padding: 18px 22px; border-radius: var(--rayon); background: var(--perle); color: var(--graphite); }
+  fieldset { display: grid; gap: 10px; width: 100%; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: 10px; padding: 0; }
+  fieldset label { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 18px; border: 2px solid var(--filet); border-radius: 12px; font-weight: 400; cursor: pointer; }
+  fieldset label:has(:checked) { border-color: var(--graphite); background: var(--perle-claire); font-weight: 700; }
+  [type=radio] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--graphite); }
+  .groupe { display: grid; gap: 24px; width: 100%; }
+  .groupe[hidden] { display: none; }
+  .info { font-size: 16px; }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } }
+</style>

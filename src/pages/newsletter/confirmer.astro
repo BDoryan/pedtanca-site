@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro'
+import Jeton from '../../components/Jeton.astro'
+import { fr } from '../../data/site'
+---
+<Base titre="Confirmer votre inscription | PedTanca" description="Confirmation de votre inscription à la newsletter de PedTanca, avec le lien reçu par mail." fil={[{ nom: 'Newsletter', href: '/newsletter/' }, { nom: 'Confirmation', href: '/newsletter/confirmer/' }]} nonReferencee>
+  <Jeton />
+  <div id="lettre" class="page pile" data-ok={fr('Vous êtes inscrit !')} data-suite="À bientôt dans votre boîte mail. Chaque envoi contient un lien pour vous désinscrire.">
+    <h1 tabindex="-1">Confirmation en cours…</h1>
+    <p class="chapo" id="suite">Un instant, s’il vous plaît.</p>
+    <p class="boutons"><a class="bouton" href="/blog/">Lire le blog</a><a class="bouton contour" href="/contact/">Nous écrire</a></p>
+    <noscript><p>Cette page a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
+  </div>
+</Base>
+<script>
+  import { appeler } from '../../lib/api'
+  const page = document.querySelector<HTMLElement>('#lettre')!
+  const titre = page.querySelector('h1')!
+  const r = await appeler('/messages/newsletter/confirmer', { jeton: document.documentElement.dataset.jeton ?? '' })
+  titre.textContent = r.ok ? page.dataset.ok! : r.statut === 400 ? 'Ce lien n’est plus valable' : 'Le service ne répond pas'
+  page.querySelector('#suite')!.textContent = r.ok ? page.dataset.suite! : r.statut === 400
+    ? 'Copiez bien l’adresse complète du mail. Si cela ne suffit pas, écrivez-nous.'
+    : 'Cliquez à nouveau sur le lien du mail dans quelques minutes.'
+  titre.focus()
+</script>
+<style>
+  .page { min-height: 46vh; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
+  h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+  h1:focus { outline: none; }
+</style>

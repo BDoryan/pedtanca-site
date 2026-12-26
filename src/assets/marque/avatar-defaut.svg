@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="titre">
+  <title id="titre">Avatar par défaut</title>
+  <rect width="512" height="512" fill="#E9ECEC"/>
+  <g fill="#1B1D21">
+    <circle cx="256" cy="158" r="77"/>
+    <path d="M66 512v-47c0-107 83-194 190-194s190 87 190 194v47z"/>
+  </g>
+  <rect x="232" y="344" width="48" height="12" rx="6" fill="#2BDDAA"/>
+</svg>

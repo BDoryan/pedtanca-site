@@ -1,0 +1,105 @@
+/* Charte PedTanca « Graphite et menthe ». Le menthe est un repère : jamais un texte sur fond clair. */
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-display: swap; src: url('../assets/polices/DMSans_400Regular.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: swap; src: url('../assets/polices/DMSans_700Bold.woff2') format('woff2'); }
+
+:root {
+  --graphite: #1b1d21;
+  --graphite-clair: #33363c;
+  --menthe: #2bddaa;
+  --menthe-pale: #d8f7ee;
+  --blanc: #fff;
+  --perle: #e9ecec;
+  --perle-claire: #f4f6f6;
+  --texte: #4c5357;
+  --filet: #d5dada;
+  --rayon: 14px;
+  --marge: max(20px, calc((100vw - 1240px) / 2), 4vw);
+  --entete: 76px;
+  color-scheme: light;
+}
+
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--entete) + 16px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanc); color: var(--graphite); font: 18px/1.6 'DM Sans', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.35rem, 5.2vw, 4.25rem); }
+h2 { font-size: clamp(1.9rem, 3.7vw, 3rem); }
+h3 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -.015em; }
+p { color: var(--texte); text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .25em; }
+img, svg { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--graphite); outline-offset: 3px; box-shadow: 0 0 0 3px var(--blanc); border-radius: 6px; }
+::selection { background: var(--menthe); color: var(--graphite); }
+
+.bande { padding: clamp(64px, 8.5vw, 124px) var(--marge); }
+.perle { background: var(--perle); }
+.graphite { background: var(--graphite); color: var(--blanc); }
+.graphite p { color: #c9cfcf; }
+.graphite :focus-visible { outline-color: var(--menthe); box-shadow: none; }
+/* Encart sombre posé sur le fond clair : en fin de page, il ne se confond pas avec le pied de page. */
+.panneau { padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 72px); border-radius: clamp(22px, 2vw, 28px); }
+.chapo { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.55; max-width: 38em; }
+.pile { display: grid; justify-items: start; align-content: center; gap: 22px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); align-items: center; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 28px; border: 2px solid var(--graphite); border-radius: 999px; background: var(--graphite); color: var(--blanc); font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; transition: background-color .18s, color .18s, border-color .18s; }
+.bouton:hover { background: var(--graphite-clair); border-color: var(--graphite-clair); }
+.bouton.contour { background: transparent; color: var(--graphite); }
+.bouton.contour:hover { background: var(--graphite); color: var(--blanc); }
+.graphite .bouton { background: var(--menthe); border-color: var(--menthe); color: var(--graphite); }
+.graphite .bouton:hover { background: var(--blanc); border-color: var(--blanc); }
+.graphite .bouton.contour { background: transparent; border-color: #7d858a; color: var(--blanc); }
+.graphite .bouton.contour:hover { background: var(--blanc); border-color: var(--blanc); color: var(--graphite); }
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.suite { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-thickness: 2px; }
+.suite:hover { text-decoration-color: var(--menthe); }
+
+.points { display: flex; flex-wrap: wrap; gap: 6px 26px; font-weight: 700; }
+.points li::before, .liste li::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .6em; border-radius: 50%; background: var(--menthe); }
+.capture { border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--filet); box-shadow: 0 24px 60px -24px rgb(27 29 33 / .35); background: var(--perle); }
+.capture img { width: 100%; }
+.image { border-radius: var(--rayon); overflow: hidden; background: var(--perle); }
+.image img { width: 100%; }
+
+/* Textes écrits en Markdown */
+.texte { max-width: 44em; }
+.texte > * + * { margin-top: 1.15em; }
+.texte > h2 { margin-top: 2em; font-size: clamp(1.55rem, 2.5vw, 2.05rem); scroll-margin-top: 16px; }
+.texte > h2:first-child { margin-top: 0; }
+.texte > h3 { margin-top: 1.7em; }
+.texte > h2 + *, .texte > h3 + * { margin-top: .7em; }
+.texte li { color: var(--texte); }
+.texte strong { color: var(--graphite); }
+.texte a { color: var(--graphite); }
+.texte a:hover { text-decoration-color: var(--menthe); }
+.texte ul { display: grid; gap: .55em; }
+.texte ul > li { position: relative; padding-left: 1.5em; }
+.texte ul > li::before { content: ''; position: absolute; left: .1em; top: .56em; width: .5em; height: .5em; border-radius: 50%; background: var(--menthe); }
+.texte ol { display: grid; gap: 1em; counter-reset: etape; }
+.texte ol > li { position: relative; min-height: 34px; padding: 3px 0 0 52px; counter-increment: etape; }
+.texte ol > li::before { content: counter(etape); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--graphite); color: var(--blanc); font-size: 16px; font-weight: 700; }
+.texte blockquote { margin-inline: 0; padding: 20px 24px; border-radius: var(--rayon); background: var(--perle); }
+.texte blockquote p { color: var(--graphite); }
+.texte blockquote p + p { margin-top: .7em; }
+.texte .tableau { overflow-x: auto; }
+.texte table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+.texte th, .texte td { padding: 12px 20px 12px 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; }
+.texte th { color: var(--graphite); }
+.texte td { color: var(--texte); }
+
+.evitement { position: absolute; left: 16px; top: -80px; z-index: 30; padding: 12px 20px; border-radius: 8px; background: var(--graphite); color: var(--blanc); font-weight: 700; }
+.evitement:focus { top: 12px; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .duo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .boutons { width: 100%; }
+  .boutons .bouton { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

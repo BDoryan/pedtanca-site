@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Liste from '../../components/Liste.astro'
+import Recherche from '../../components/Recherche.astro'
+import { parOrdre } from '../../data/pages'
+const tous = parOrdre(await getCollection('tutoriels'))
+const etapes = (['Avant le concours', 'Pendant le concours', 'Après le concours'] as const).map((nom) => ({
+  nom,
+  pages: tous.filter((t) => t.data.etape === nom).map((t) => ({ href: `/tutoriels/concors/${t.id}/`, titre: t.data.titre, description: t.data.description, image: t.data.image }))
+}))
+---
+<Base titre="Tutoriels Concors : apprendre à gérer un concours de pétanque" description="Installer Concors, inscrire les équipes, saisir les scores, imprimer le classement : des tutoriels courts et illustrés, un geste à la fois." fil={[{ nom: 'Tutoriels', href: '/tutoriels/' }]}>
+  <header class="tete pile">
+    <h1>Que voulez-vous faire&nbsp;?</h1>
+    <p class="chapo">{tous.length} tutoriels courts pour prendre en main Concors, un geste à la fois.</p>
+    <Recherche label="Chercher un tutoriel" exemple="score, imprimer, retard…" groupes=".etape" un="tutoriel" plusieurs="tutoriels" />
+  </header>
+  <div class="etapes">
+    {etapes.map((e) => <section class="etape" aria-label={e.nom}><h2>{e.nom}</h2><Liste pages={e.pages} niveau={3} /></section>)}
+  </div>
+</Base>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .etapes { display: grid; gap: clamp(56px, 6vw, 88px); padding: clamp(24px, 3vw, 40px) var(--marge) clamp(64px, 8vw, 112px); }
+  .etape[hidden] { display: none; }
+  h2 { margin-bottom: 28px; font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+  /* Les captures se lisent depuis leur coin en haut à gauche. */
+  .etape :global(.vignette) { border: 1px solid var(--filet); }
+  .etape :global(.vignette img) { object-position: left top; }
+</style>

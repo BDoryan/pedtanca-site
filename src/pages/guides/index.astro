@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Liste from '../../components/Liste.astro'
+import feuille from '../../assets/illustrations/papier.webp'
+import { parOrdre } from '../../data/pages'
+const pages = parOrdre(await getCollection('guides')).map((g) => ({ href: `/guides/${g.id}/`, titre: g.data.titre, description: g.data.description, image: g.data.image }))
+pages.splice(3, 0, { href: '/guides/feuille-de-concours-4-parties/', titre: 'Feuille de concours en 4 parties à imprimer', description: 'Un tableau vierge et gratuit, pour tenir votre concours sur papier.', image: feuille })
+---
+<Base titre="Guides pour organiser un concours de pétanque | PedTanca" description="Formule, terrains, bénévoles, table de marque, nombre impair d’équipes : des guides pratiques pour organiser un concours de pétanque, avec ou sans logiciel." fil={[{ nom: 'Guides', href: '/guides/' }]}>
+  <header class="tete pile">
+    <h1>Bien organiser son concours de pétanque</h1>
+    <p class="chapo">Des conseils pour les bénévoles, utiles avec un ordinateur comme avec un crayon.</p>
+  </header>
+  <div class="contenu"><Liste {pages} /></div>
+</Base>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .contenu { padding: clamp(40px, 5vw, 72px) var(--marge) clamp(64px, 8vw, 112px); }
+</style>

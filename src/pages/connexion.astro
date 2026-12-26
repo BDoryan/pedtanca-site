@@ -1,0 +1,34 @@
+---
+import Compte from '../layouts/Compte.astro'
+import Formulaire from '../components/Formulaire.astro'
+import MotDePasse from '../components/MotDePasse.astro'
+---
+<Compte titre="Se connecter" h1="Retrouvez votre compte" phrase="La partie reprend." points={['Un seul compte pour toute la suite', 'Gratuit, et toujours facultatif']} onglets nom="Se connecter" href="/connexion/" description="Connectez-vous à votre compte PedTanca. Le compte est gratuit et facultatif : Concors fonctionne sans compte.">
+  <Formulaire id="connexion" nom="Connexion" chemin="/auth/sign-in/email" bouton="Me connecter">
+    <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required data-vide="Indiquez votre adresse e-mail." aria-describedby="email-erreur" /><p class="erreur" id="email-erreur"></p></div>
+    <MotDePasse id="motdepasse" name="password" label="Mot de passe"><a slot="lien" href="/mot-de-passe-oublie/">Mot de passe oublié</a></MotDePasse>
+  </Formulaire>
+  <p id="renvoi" hidden><button class="bouton contour" type="button">Renvoyer le mail de confirmation</button></p>
+  <p id="renvoi-retour" role="status"></p>
+  <p class="info">Pas besoin de compte pour organiser un concours&nbsp;: <a href="/concors/">Concors</a> fonctionne sans.</p>
+</Compte>
+<script>
+  import { appeler, messageErreur, noterConnexion, repereConnexion, utilisateur } from '../lib/api'
+  const form = document.querySelector<HTMLFormElement>('#connexion')!
+  const renvoi = document.querySelector<HTMLElement>('#renvoi')!
+  let email = ''
+
+  // Déjà connecté : la page n'a rien à demander. Sans repère, l'API n'est pas interrogée.
+  if (repereConnexion() && await utilisateur()) location.replace('/compte/')
+
+  form.addEventListener('reussi', () => { noterConnexion(true); location.assign('/compte/') })
+  form.addEventListener('echoue', (e) => {
+    const { donnees, envoyees } = (e as CustomEvent).detail
+    email = envoyees.email
+    renvoi.hidden = donnees?.code !== 'EMAIL_NOT_VERIFIED'
+  })
+  renvoi.querySelector('button')!.addEventListener('click', async () => {
+    const r = await appeler('/auth/send-verification-email', { email })
+    document.querySelector('#renvoi-retour')!.textContent = r.ok ? 'C’est envoyé. Regardez vos mails, et vos courriers indésirables.' : messageErreur(r)
+  })
+</script>

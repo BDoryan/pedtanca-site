@@ -1,0 +1,31 @@
+---
+/** Corps d'une page écrite en Markdown, avec son sommaire quand elle est longue. */
+import type { MarkdownHeading } from 'astro'
+import { fr } from '../data/site'
+const { html, titres, sommaire = 'Sur cette page' } = Astro.props as { html: string; titres: MarkdownHeading[]; sommaire?: string }
+// Un tableau large défile dans son cadre, y compris au clavier.
+const corps = fr(html).replaceAll('<table>', '<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table>').replaceAll('</table>', '</table></div>')
+const parties = titres.filter((t) => t.depth === 2)
+---
+<div class:list={['corps', { avec: parties.length > 2 }]}>
+  {parties.length > 2 && (
+    <nav aria-labelledby="titre-sommaire">
+      <p id="titre-sommaire">{sommaire}</p>
+      <ul>{parties.map((t) => <li><a href={`#${t.slug}`}>{fr(t.text)}</a></li>)}</ul>
+    </nav>
+  )}
+  <div class="texte"><slot name="image" /><Fragment set:html={corps} /><slot /></div>
+</div>
+<style>
+  .corps { padding: clamp(40px, 5vw, 76px) var(--marge) clamp(56px, 7vw, 100px); }
+  .avec { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  nav { position: sticky; top: calc(var(--entete) + 28px); max-height: calc(100vh - var(--entete) - 56px); overflow-y: auto; font-size: 16px; line-height: 1.35; }
+  nav p { margin-bottom: 8px; color: var(--graphite); font-weight: 700; }
+  nav a { display: flex; align-items: center; min-height: 40px; padding: 6px 0; color: var(--texte); text-decoration: none; }
+  nav a:hover { color: var(--graphite); text-decoration: underline; text-decoration-color: var(--menthe); }
+  @media (max-width: 1000px) {
+    .avec { grid-template-columns: minmax(0, 1fr); }
+    nav { position: static; max-height: none; padding: 20px 24px; border-radius: var(--rayon); background: var(--perle-claire); }
+    nav a { min-height: 44px; }
+  }
+</style>

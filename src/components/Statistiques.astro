@@ -1,0 +1,93 @@
+---
+/** Demande d'accord pour les statistiques. Cachée tant que le script n'a pas vérifié qu'aucun choix n'existe. */
+---
+<section class="accord" id="accord" aria-labelledby="titre-accord" tabindex="-1" hidden>
+  <div>
+    <h2 id="titre-accord">Aidez-nous à améliorer PedTanca</h2>
+    <p>Acceptez-vous de partager avec PostHog, en Europe, des statistiques de visite et, dans Concors, un enregistrement de l’écran où les noms sont cachés&nbsp;? <button type="button" class="plus" aria-haspopup="dialog">En savoir plus</button></p>
+    <p class="actuel" hidden></p>
+  </div>
+  <div class="choix">
+    <button type="button" class="bouton contour" data-choix="denied">Refuser</button>
+    <button type="button" class="bouton contour" data-choix="granted">Accepter</button>
+  </div>
+</section>
+
+<dialog class="details" aria-labelledby="titre-details">
+  <h2 id="titre-details">Les statistiques d’utilisation</h2>
+  <p>Si vous acceptez, ce site transmet les pages consultées, le site d’où vous venez et votre système. Concors transmet les fonctions utilisées, sa version, et parfois un nombre d’équipes, de tours ou de terrains.</p>
+  <p>Dans Concors, l’écran est aussi enregistré pour voir où l’on hésite. Les noms des joueurs, des équipes, des clubs et des concours, et tout ce que vous tapez, y sont remplacés par des étoiles.</p>
+  <p>Votre choix vaut pour ce site et pour Concors en ligne, sur cet appareil. Vous pouvez le changer en bas de chaque page. <a href="/confidentialite/">Confidentialité</a></p>
+  <form method="dialog"><button class="bouton">Fermer</button></form>
+</dialog>
+
+<script>
+  import { analyticsKey, getConsent, pageProperties, saveConsent, sendEvent, type Consent } from '../lib/statistiques'
+
+  const cle = analyticsKey(import.meta.env.PUBLIC_POSTHOG_KEY)
+  const bandeau = document.querySelector<HTMLElement>('#accord')!
+  const details = document.querySelector<HTMLDialogElement>('.details')!
+  const actuel = bandeau.querySelector<HTMLElement>('.actuel')!
+  const enLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  let ouvreur: HTMLElement | null = null
+
+  /** Une page vue, avec le site d'où vient la personne s'il est extérieur. */
+  const pageVue = () => {
+    if (enLocal) return
+    const proprietes = { ...pageProperties(new URL(location.href)), platform: 'site' }
+    const origine = document.referrer ? new URL(document.referrer) : null
+    if (origine && origine.host !== location.host) Object.assign(proprietes, { $referrer: origine.origin + '/', $referring_domain: origine.host })
+    sendEvent(cle, '$pageview', proprietes)
+  }
+  const montrer = () => {
+    const choix = getConsent()
+    actuel.hidden = choix === null
+    actuel.textContent = `Votre choix actuel : ${choix === 'granted' ? 'accepté' : 'refusé'}.`
+    bandeau.hidden = false
+    // Un élément atteint au clavier ne doit pas rester caché derrière le bandeau.
+    document.documentElement.style.scrollPaddingBottom = `${bandeau.offsetHeight + 24}px`
+  }
+
+  if (cle) {
+    const choix = getConsent()
+    if (choix === 'granted') pageVue()
+    if (choix === null) montrer()
+    document.querySelectorAll<HTMLButtonElement>('[data-statistiques]').forEach((b) => {
+      b.hidden = false
+      b.addEventListener('click', () => { ouvreur = b; montrer(); bandeau.focus() })
+    })
+    bandeau.querySelectorAll<HTMLButtonElement>('[data-choix]').forEach((b) => b.addEventListener('click', () => {
+      const avant = getConsent()
+      const nouveau = b.dataset.choix as Consent
+      saveConsent(nouveau)
+      bandeau.hidden = true
+      document.documentElement.style.scrollPaddingBottom = ''
+      ;(ouvreur ?? document.querySelector<HTMLElement>('#contenu'))?.focus({ preventScroll: true })
+      ouvreur = null
+      if (nouveau === 'granted' && avant !== 'granted') pageVue()
+    }))
+    bandeau.querySelector('.plus')!.addEventListener('click', () => details.showModal())
+    details.addEventListener('click', (e) => { if (e.target === details) details.close() })
+  }
+</script>
+
+<style>
+  .accord { position: fixed; z-index: 15; right: 20px; bottom: 20px; left: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; max-width: 980px; margin-inline: auto; padding: 22px 28px; border: 1px solid var(--filet); border-radius: 20px; background: var(--blanc); box-shadow: 0 18px 50px -14px rgb(27 29 33 / .45); }
+  .accord[hidden] { display: none; }
+  .accord h2 { font-size: 1.2rem; }
+  .accord p { margin-top: 4px; font-size: 16px; line-height: 1.5; }
+  .actuel { color: var(--graphite); font-weight: 700; }
+  /* Les deux réponses ont le même poids : refuser doit être aussi simple qu'accepter. */
+  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choix .bouton { min-height: 50px; padding: 8px 24px; }
+  .plus { padding: 0; border: 0; background: none; color: var(--graphite); font: inherit; text-decoration: underline; cursor: pointer; }
+  .details { max-width: min(600px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: clamp(24px, 4vw, 40px); border: 0; border-radius: 22px; color: var(--texte); }
+  .details::backdrop { background: rgb(27 29 33 / .6); }
+  .details h2 { font-size: 1.6rem; }
+  .details p { margin-top: 14px; font-size: 17px; }
+  .details form { margin-top: 24px; }
+  @media (max-width: 760px) {
+    .accord { right: 10px; bottom: 10px; left: 10px; grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
+  }
+  @media print { .accord { display: none; } }
+</style>
