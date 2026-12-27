@@ -71,12 +71,12 @@ async function controler(ecran, chemin, etat, action, accord = 'denied') {
 }
 const ouvrir = (rubrique) => async (page) => page.getByRole('button', { name: rubrique }).click()
 const clavier = async (page, nom) => {
-  const bouton = page.getByRole('button', { name: 'Règlement' })
+  const bouton = page.getByRole('button', { name: 'Ressources' })
   await bouton.focus()
   await page.keyboard.press('Enter')
-  verifier(await page.getByRole('link', { name: /Distance du but/ }).first().isVisible(), `${nom} : Entrée n'ouvre pas le panneau`)
+  verifier(await page.getByRole('link', { name: /Tous les tutoriels/ }).first().isVisible(), `${nom} : Entrée n'ouvre pas le panneau`)
   await page.keyboard.press('Tab')
-  verifier(await page.evaluate(() => !!document.activeElement.closest('#panneau-reglement')), `${nom} : Tab n'entre pas dans le panneau`)
+  verifier(await page.evaluate(() => !!document.activeElement.closest('#panneau-ressources')), `${nom} : Tab n'entre pas dans le panneau`)
   await page.keyboard.press('Escape')
   verifier(await bouton.evaluate((b) => b.ariaExpanded === 'false' && b === document.activeElement), `${nom} : Échap ne ferme pas le panneau`)
 }
@@ -103,7 +103,7 @@ const extension = async (page, nom) => {
 }
 const idee = async (page, nom) => {
   await page.locator('#probleme').fill('Un chronomètre')
-  await page.getByLabel('Une idée').check()
+  await page.getByLabel('J’ai une idée').check()
   verifier(await page.locator('#idee').inputValue() === 'Un chronomètre', `${nom} : le texte écrit ne suit pas le choix`)
   verifier(await page.locator('#idee').isVisible() && !(await page.locator('#probleme').isVisible()), `${nom} : le choix ne change pas les questions`)
 }
@@ -162,7 +162,6 @@ const taches = [
   () => controler('telephone', '/', 'détails de l’accord', details, null),
   ...pages.flatMap((c) => [() => controler('ordinateur', c), () => controler('telephone', c)]),
   () => controler('ordinateur', '/', 'mégamenu Nos logiciels', ouvrir('Nos logiciels')),
-  () => controler('ordinateur', '/', 'mégamenu Règlement', ouvrir('Règlement')),
   () => controler('ordinateur', '/', 'mégamenu Ressources', ouvrir('Ressources')),
   () => controler('ordinateur', '/', 'clavier', clavier),
   () => controler('telephone', '/', 'menu ouvert', mobile),

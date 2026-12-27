@@ -2,16 +2,16 @@
 import logo from '../assets/marque/logo-horizontal-blanc.svg?url'
 import Newsletter from './Newsletter.astro'
 import { site } from '../data/site'
-import { concors, formules, decouvrir, nouveautes2027, lexique, guideConcours, apropos, contact, signaler, openSource, legales } from '../data/navigation'
+import { concors, formules, decouvrir, guideConcours, apropos, contact, signaler, openSource, legales } from '../data/navigation'
 
 const colonnes = [
   { titre: 'Concors', liens: [{ ...concors, nom: 'Présentation' }, decouvrir[0], ...formules.liens.slice(0, 2), decouvrir.at(-1)!] },
-  { titre: 'Pétanque', liens: [{ nom: 'Règlement', href: '/reglement/' }, { ...nouveautes2027, nom: 'Nouveautés 2027' }, lexique, { ...guideConcours, nom: 'Organiser un concours' }, { nom: 'Blog', href: '/blog/' }, { nom: 'Flux RSS', href: '/rss.xml' }] },
+  { titre: 'Pétanque', liens: [{ ...guideConcours, nom: 'Organiser un concours' }, { nom: 'Tous les guides', href: '/guides/' }, { nom: 'Tutoriels', href: '/tutoriels/' }, { nom: 'Blog', href: '/blog/' }, { nom: 'Flux RSS', href: '/rss.xml' }] },
   { titre: 'PedTanca', liens: [apropos, openSource, contact, signaler, { nom: 'Code source sur GitHub', href: site.codeSite }] }
 ]
 ---
 <footer class="pied graphite">
-  {!/^\/(newsletter|connexion|inscription|mot-de-passe-oublie|nouveau-mot-de-passe|compte|signaler)\//.test(Astro.url.pathname) && (
+  {!/^\/(newsletter|connexion|inscription|mot-de-passe-oublie|nouveau-mot-de-passe|compte|signaler|contact)\//.test(Astro.url.pathname) && (
   <div class="lettre">
     <div>
       <p class="invite">Les nouvelles de PedTanca, une fois par mois</p>
@@ -45,6 +45,7 @@ const colonnes = [
   .invite { margin-bottom: 10px; color: var(--blanc); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
   .lettre p a { text-decoration: underline; }
   .lettre :global(label) { color: var(--blanc); }
+  .lettre :global(.champ label::after) { color: #ffb4ab !important; }
   .lettre :global(.erreur) { color: #ffb4ab; }
   .lettre :global(.retour) { color: var(--graphite); }
   .marque { display: grid; align-content: start; gap: 20px; }

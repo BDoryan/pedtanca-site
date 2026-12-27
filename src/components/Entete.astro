@@ -3,23 +3,16 @@ import { Picture } from 'astro:assets'
 import logo from '../assets/marque/logo-horizontal-graphite.svg?url'
 import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
 import capture from '../assets/captures/poules.png'
-import cercle from '../assets/illustrations/boules.webp'
 import guide from '../assets/illustrations/concours.webp'
-import Dessin from './Dessin.astro'
-import { compte, connexion, rubriques, partager, equipes, decouvrir, nouveautes2027, lexique, apropos, contact, concors, guideConcours } from '../data/navigation'
+import { compte, connexion, rubriques, partager, equipes, decouvrir, apropos, contact, concors, guideConcours } from '../data/navigation'
 import { fr } from '../data/site'
 
 const ici = Astro.url.pathname
 const dans = (href: string) => ici.startsWith(href)
 const actives: Record<string, boolean> = {
   logiciels: dans('/concors/'),
-  reglement: dans('/reglement/'),
   ressources: dans('/guides/') || dans('/tutoriels/') || dans('/blog/')
 }
-const vignettes = {
-  reglement: { image: cercle, lien: nouveautes2027 },
-  ressources: { image: guide, lien: guideConcours }
-} as const
 ---
 <header class="entete">
   <div class="barre">
@@ -45,10 +38,10 @@ const vignettes = {
                     <span class="appel">Découvrir Concors</span>
                   </a>
                 ) : (
-                  <a class="carte" href={vignettes[rubrique.id as 'reglement'].lien.href}>
-                    <Picture src={vignettes[rubrique.id as 'reglement'].image} formats={['avif', 'webp']} widths={[360, 720]} sizes="360px" alt="" loading="lazy" />
-                    <span class="appel">{fr(vignettes[rubrique.id as 'reglement'].lien.nom)}</span>
-                    <span class="mot">{vignettes[rubrique.id as 'reglement'].lien.texte}</span>
+                  <a class="carte" href={guideConcours.href}>
+                    <Picture src={guide} formats={['avif', 'webp']} widths={[360, 720]} sizes="360px" alt="" loading="lazy" />
+                    <span class="appel">{fr(guideConcours.nom)}</span>
+                    <span class="mot">{guideConcours.texte}</span>
                   </a>
                 )}
                 {rubrique.colonnes.map((colonne) => (
@@ -58,7 +51,6 @@ const vignettes = {
                       {colonne.liens.map((lien) => (
                         <li>
                           <a href={lien.href} aria-current={ici === lien.href ? 'page' : undefined}>
-                            {lien.dessin && <Dessin nom={lien.dessin} />}
                             <span><b>{fr(lien.nom)}</b>{lien.texte && <small>{fr(lien.texte)}</small>}</span>
                           </a>
                         </li>
@@ -75,7 +67,6 @@ const vignettes = {
               </div>
               <ul class="bas">
                 {rubrique.id === 'logiciels' && decouvrir.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}
-                {rubrique.id === 'reglement' && [rubrique.entree, lexique].map((l) => <li><a href={l.href}>{l.nom}</a></li>)}
               </ul>
             </div>
           </li>
@@ -206,8 +197,6 @@ const vignettes = {
   @media (min-width: 1024px) {
     .panneau { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--entete)); overflow-y: auto; padding: 30px var(--marge) 18px; background: var(--blanc); border-block: 1px solid var(--filet); box-shadow: 0 30px 50px -30px rgb(27 29 33 / .4); }
     .grille { grid-template-columns: 320px repeat(3, minmax(0, 1fr)); }
-    .reglement .grille { grid-template-columns: 340px minmax(0, 1fr); }
-    .reglement .colonne ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; }
     .ressources .grille { grid-template-columns: 380px repeat(2, minmax(0, 1fr)); }
   }
 
@@ -241,7 +230,5 @@ const vignettes = {
   }
   @media (min-width: 640px) and (max-width: 1023px) {
     .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .reglement .colonne { grid-column: 1 / -1; }
-    .reglement .colonne ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
   }
 </style>

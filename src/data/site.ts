@@ -1,7 +1,7 @@
 export const site = {
   nom: 'PedTanca',
   description:
-    'PedTanca développe des logiciels libres et gratuits pour les clubs de pétanque. Découvrez Concors, pour organiser vos concours, et le règlement expliqué simplement.',
+    'PedTanca développe des logiciels libres et gratuits pour les clubs de pétanque. Découvrez Concors, pour organiser vos concours du tirage à la finale.',
   /** La version en ligne de Concors ne change pas d'adresse : les concours y sont enregistrés dans le navigateur. */
   appConcors: 'https://www.pedtanca.fr/app/',
   codeConcors: 'https://github.com/BDoryan/pedtanca-concors',

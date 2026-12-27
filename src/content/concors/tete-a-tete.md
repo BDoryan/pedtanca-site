@@ -5,7 +5,7 @@ nom: "Tête-à-tête"
 description: "Un joueur contre un joueur, trois boules chacun. Ce qu’il faut prévoir pour un concours individuel, et comment le gérer dans Concors."
 image: ../../assets/illustrations/tete-a-tete.webp
 alt: "Deux joueurs de pétanque s’affrontent en tête-à-tête"
-voir: ["/guides/combien-de-terrains/", "/concors/doublette/", "/reglement/nombre-de-boules-et-de-joueurs/"]
+voir: ["/guides/combien-de-terrains/", "/concors/doublette/", "/concors/triplette/"]
 ---
 
 Pas de partenaire pour rattraper une boule ratée : le tête-à-tête est la formule la plus exigeante pour les joueurs, et la plus simple pour les inscriptions.

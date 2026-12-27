@@ -67,6 +67,7 @@ export const decouvrir: Lien[] = [
   { nom: 'Questions fréquentes', href: '/concors/faq/' }
 ]
 
+/** Les pages du règlement restent en ligne et dans le plan du site pour Google, mais aucun menu n'y mène. */
 export const themesReglement: Lien[] = [
   { nom: 'Distance du but', href: '/reglement/distance-du-but/', texte: 'De 6 à 10 mètres', dessin: 'distance' },
   { nom: 'Cochonnet sorti ou déplacé', href: '/reglement/cochonnet-sorti-ou-deplace/', texte: 'Nul, perdu, masqué', dessin: 'but' },
@@ -114,12 +115,6 @@ const ressources: Colonne[] = [
 
 export const rubriques: Rubrique[] = [
   { id: 'logiciels', nom: 'Nos logiciels', entree: concors, colonnes: [organiser, partager, formules] },
-  {
-    id: 'reglement',
-    nom: 'Règlement',
-    entree: { nom: 'Toutes les questions sur le règlement', href: '/reglement/' },
-    colonnes: [{ titre: 'Les règles par thème', liens: themesReglement }]
-  },
   { id: 'ressources', nom: 'Ressources', entree: guideConcours, colonnes: ressources }
 ]
 export const apropos: Lien = { nom: 'À propos', href: '/a-propos/' }

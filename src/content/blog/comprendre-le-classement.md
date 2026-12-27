@@ -7,7 +7,7 @@ date: 2026-12-18
 rubrique: "Conseils"
 image: ../../assets/illustrations/classement.webp
 alt: "Un organisateur devant le classement d’un concours"
-voir: ["/concors/classement/", "/guides/feuille-de-concours-4-parties/", "/reglement/points-et-mesure/"]
+voir: ["/concors/classement/", "/guides/feuille-de-concours-4-parties/", "/guides/choisir-une-formule-de-concours/"]
 ---
 
 À la remise des prix, une équipe vous demande pourquoi elle finit derrière une autre qui a gagné autant de parties. Refaisons le calcul ensemble.
