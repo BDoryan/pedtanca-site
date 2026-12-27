@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro'
+import Questions from '../../components/Questions.astro'
+import Voir from '../../components/Voir.astro'
+import { marca } from '../../data/navigation'
+const groupes = [
+  { titre: 'Avant de commencer', questions: [
+    { q: 'Marca est-il gratuit ?', r: 'Toutes les fonctions de Marca sont gratuites. Le logiciel est libre et distribué sous licence GPL 3 ou ultérieure.' },
+    { q: 'Faut-il un compte ou une adresse e-mail ?', r: 'Vous pouvez organiser un concours sans compte ni adresse e-mail. Si vous créez un compte gratuit, vous pourrez garder une copie en ligne et proposer le suivi sur téléphone.' },
+    { q: 'Sur quels appareils fonctionne-t-il ?', r: 'Marca s’installe sur Windows, macOS et Linux. Vous pouvez aussi l’ouvrir dans le navigateur d’un ordinateur ou d’une tablette à l’horizontale, où le tableau reste plus lisible que sur un téléphone.' },
+    { q: 'Est-ce que je peux m’entraîner sans risque ?', r: 'Créez un concours d’essai, puis utilisez le bouton Simulation pour inscrire des équipes fictives et vous entraîner au tirage et à la saisie.' }
+  ] },
+  { titre: 'Les formules de concours', questions: [
+    { q: 'Quelles formules sont possibles ?', r: 'Vous pouvez choisir le nombre de tours ou organiser des poules de trois ou quatre équipes suivies d’une phase finale, avec un concours B facultatif. Vous pouvez inscrire des équipes déjà formées, tirer les partenaires à la mêlée ou les renouveler à chaque tour en mêlée tournante.' },
+    { q: 'Que ne sait-il pas encore faire ?', r: 'Les formats qui restent à ajouter sont l’élimination directe sans poules, les poules au goal-average et la formule où toutes les équipes se rencontrent.' },
+    { q: 'Combien d’équipes faut-il au minimum ?', r: 'Prévoyez au moins quatre équipes pour un concours en tours, six équipes pour des poules ou huit joueurs pour une mêlée.' },
+    { q: 'Que se passe-t-il avec un nombre impair d’équipes ?', r: 'Dans un concours au nombre de parties libre, une équipe est exemptée à chaque tour et gagne 13 à 6, ou 11 à 5 si vous jouez en 11 points. Marca la choisit parmi celles qui l’ont été le moins souvent.' },
+    { q: 'Deux équipes peuvent-elles se rencontrer deux fois ?', r: 'Marca évite une nouvelle rencontre entre les mêmes équipes tant qu’il reste une possibilité de les départager autrement. Avec quatre équipes, une revanche est inévitable au quatrième tour.' }
+  ] },
+  { titre: 'Pendant le concours', questions: [
+    { q: 'Le bouton Démarrer est grisé, pourquoi ?', r: 'Vous pourrez démarrer dès que le nombre minimum d’inscrits de la formule choisie sera atteint.' },
+    { q: 'Pourquoi un nom de joueur est-il refusé ?', r: 'Marca repère les noms déjà inscrits, même si les majuscules diffèrent. Si deux personnes ont le même nom, ajoutez leur club ou un autre prénom pour les distinguer.' },
+    { q: 'Je ne peux pas tirer le tour suivant, pourquoi ?', r: 'Une partie du tour n’a pas encore de résultat. Le compteur au-dessus du tableau indique combien il en reste.' },
+    { q: 'J’ai saisi un mauvais score, que faire ?', r: 'Cliquez sur le résultat et corrigez-le, même plusieurs tours après. Avec des poules, une fois le tour suivant tiré, seuls les points peuvent changer, pas le gagnant.' },
+    { q: 'Pourquoi le classement affiche-t-il des points négatifs ?', r: 'Cette colonne donne les points marqués moins les points encaissés. Une défaite 6 à 13 compte pour −7.' },
+    { q: 'L’écran public ou l’impression ne s’ouvre pas, pourquoi ?', r: 'Dans un navigateur, c’est souvent le blocage des fenêtres. Autorisez Marca à ouvrir de nouveaux onglets, puis réessayez.' }
+  ] },
+  { titre: 'Le suivi sur téléphone', questions: [
+    { q: 'Comment les joueurs suivent-ils le concours ?', r: 'Connectez-vous à votre compte PedTanca avec internet. Dans le concours, cliquez sur QR code, activez le suivi et imprimez l’affiche. Les joueurs scannent le code et choisissent leur équipe.' },
+    { q: 'De quoi ont-ils besoin ?', r: 'Les joueurs ont besoin d’un téléphone connecté à internet pour ouvrir la page du concours dans leur navigateur. Ils peuvent la consulter sans compte ni application.' },
+    { q: 'Les notifications n’arrivent pas, pourquoi ?', r: 'Sur iPhone, il faut d’abord ajouter la page à l’écran d’accueil, puis l’ouvrir avec sa nouvelle icône. Vérifiez aussi que les notifications sont autorisées dans les réglages du téléphone.' },
+    { q: 'La page ne se met plus à jour, que faire ?', r: 'Vérifiez que l’ordinateur du concours est connecté à internet et à votre compte. Un bandeau rouge vous prévient quand l’envoi est arrêté.' }
+  ] },
+  { titre: 'Vos données', questions: [
+    { q: 'Où sont enregistrés mes concours ?', r: 'Marca enregistre les concours sur votre appareil à mesure que vous travaillez. Si vous connectez un compte, une copie en ligne vous permet de les retrouver sur un autre appareil.' },
+    { q: 'Je ne retrouve plus mon concours, que faire ?', r: 'Si vous aviez un compte, connectez-vous : vos concours reviennent. Sinon, ouvrez Marca sur le même appareil, avec le même navigateur et le même profil que le jour du concours. Si les données du navigateur ont été effacées, il faut une sauvegarde pour le retrouver.' },
+    { q: 'Marca envoie-t-il des informations ?', r: 'Sans compte et sans votre accord, aucune. Si vous acceptez les statistiques, il partage des statistiques et un enregistrement de l’écran où les noms des joueurs, des équipes et des concours sont remplacés par des étoiles. Vous changez d’avis quand vous voulez dans les Paramètres.' },
+    { q: 'Mes anciens fichiers PetanqueManager s’ouvrent-ils ?', r: 'Non. Les fichiers .pm de l’ancien logiciel Java ne sont pas compatibles avec Marca.' }
+  ] }
+]
+---
+<Base titre="Questions fréquentes sur Marca, logiciel de pétanque" description="Trouvez les réponses aux questions sur Marca, de la création du concours à la saisie des scores, au suivi et à la sauvegarde." fil={[marca, { nom: 'Questions fréquentes', href: '/marca/faq/' }]}>
+  <header class="tete pile">
+    <h1>Questions fréquentes sur Marca</h1>
+    <p class="chapo">Vous ne trouvez pas votre réponse&nbsp;? <a href="/contact/">Écrivez-nous</a>, ou <a href="/signaler/">signalez un problème</a>.</p>
+  </header>
+  <div class="groupes">
+    {groupes.map((g) => <section aria-label={g.titre}><h2>{g.titre}</h2><Questions questions={g.questions} /></section>)}
+  </div>
+  <Voir liens={['/tutoriels/', '/marca/essayer/', '/guides/']} />
+</Base>
+<style>
+  .tete { padding: clamp(28px, 4vw, 56px) var(--marge) 0; }
+  .groupes { display: grid; gap: clamp(48px, 6vw, 80px); padding: clamp(44px, 5vw, 76px) var(--marge) clamp(64px, 7vw, 100px); }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px clamp(28px, 5vw, 80px); }
+  h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -3,7 +3,7 @@ on:
   push: { branches: [main] }
   pull_request:
   workflow_dispatch:
-  # Chaque nuit : reprend la dernière version de Concors, et son numéro sur la page de téléchargement.
+  # Chaque nuit : reprend la dernière version de Marca, et son numéro sur la page de téléchargement.
   schedule: [{ cron: '20 3 * * *' }]
 permissions: { contents: read }
 
@@ -24,11 +24,11 @@ jobs:
           curl -fsS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:4321/
           npm test
 
-      # Concors en ligne reste à l'adresse /app/ : les concours des utilisateurs sont enregistrés dans leur navigateur pour cette adresse.
+      # Marca en ligne reste à l'adresse /app/ : les concours des utilisateurs sont enregistrés dans leur navigateur pour cette adresse.
       - uses: actions/checkout@v4
-        with: { repository: BDoryan/pedtanca-concors, ref: main, path: concors }
-      - name: Ajouter Concors dans /app/
-        working-directory: concors
+        with: { repository: BDoryan/pedtanca-marca, ref: main, path: marca }
+      - name: Ajouter Marca dans /app/
+        working-directory: marca
         env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
         run: |
           npm ci

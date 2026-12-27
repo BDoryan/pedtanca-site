@@ -1,4 +1,4 @@
-// Prend les captures de Concors dans src/assets/captures/, avec des équipes fictives.
+// Prend les captures de Marca dans src/assets/captures/, avec des équipes fictives.
 // node scripts/captures.mjs [adresse] [scène…]   (par défaut : la version publiée, toutes les scènes)
 import { chromium } from 'playwright-core'
 

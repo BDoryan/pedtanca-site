@@ -4,8 +4,8 @@ import Formulaire from '../components/Formulaire.astro'
 import { signaler } from '../data/navigation'
 const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XIkSnegugh0rUUv0bsEJkVR2HCy-5HYA/viewform'
 ---
-<Ecrire titre="Signaler un problème ou proposer une idée | PedTanca" description="Décrivez un problème rencontré dans Concors ou proposez une amélioration. Le formulaire est accessible sans compte." fil={[signaler]} h1={'Un problème\u00a0? Une idée\u00a0?'} merci="Si vous avez indiqué votre adresse e-mail, nous pourrons vous répondre ou vous demander des précisions.">
-  <Fragment slot="chapo">Racontez-nous ce qui s’est passé dans Concors ou ce que vous aimeriez pouvoir faire. Vous pouvez envoyer votre retour sans compte.</Fragment>
+<Ecrire titre="Signaler un problème ou proposer une idée | PedTanca" description="Décrivez un problème rencontré dans Marca ou proposez une amélioration. Le formulaire est accessible sans compte." fil={[signaler]} h1={'Un problème\u00a0? Une idée\u00a0?'} merci="Si vous avez indiqué votre adresse e-mail, nous pourrons vous répondre ou vous demander des précisions.">
+  <Fragment slot="chapo">Racontez-nous ce qui s’est passé dans Marca ou ce que vous aimeriez pouvoir faire. Vous pouvez envoyer votre retour sans compte.</Fragment>
   <Formulaire id="signalement" nom="Signalement" chemin="/messages/signalement" bouton="Envoyer" merci="Merci, c’est bien arrivé." secours={{ texte: 'Utiliser l’ancien formulaire Google (nouvel onglet)', href: googleForm }}>
     <fieldset>
       <legend class="invisible">De quoi s’agit-il&nbsp;?</legend>
@@ -40,7 +40,7 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
     <details>
       <summary><span><b id="contexte-titre">Préciser l’appareil ou le concours</b><span id="contexte">Facultatif</span></span></summary>
       <div class="precisions">
-        <div class="champ"><label for="version">Version de Concors</label><input id="version" name="version" maxlength="60" aria-describedby="version-aide" /><small id="version-aide">Elle est écrite en bas du menu.</small></div>
+        <div class="champ"><label for="version">Version de Marca</label><input id="version" name="version" maxlength="60" aria-describedby="version-aide" /><small id="version-aide">Elle est écrite en bas du menu.</small></div>
         <div class="champ"><label for="appareil">Appareil</label><input id="appareil" name="appareil" maxlength="200" aria-describedby="appareil-aide" /><small id="appareil-aide">Par exemple&nbsp;: ordinateur Windows, iPad.</small></div>
         <div class="champ"><label for="concours">Concours</label><input id="concours" name="concours" maxlength="200" aria-describedby="concours-aide" /><small id="concours-aide">Par exemple&nbsp;: doublette, 12 équipes, tour 2.</small></div>
       </div>
@@ -66,11 +66,11 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
     if (avant !== apres && !apres.value) { apres.value = avant.value; avant.value = '' }
   })
 
-  // Concors ouvre cette page avec ?version=…&appareil=…&concours=…
+  // Marca ouvre cette page avec ?version=…&appareil=…&concours=…
   const parametres = new URLSearchParams(location.search)
   for (const champ of precisions) champ.defaultValue = (parametres.get(champ.name) ?? '').slice(0, champ.maxLength)
   const recu = precisions.some((c) => c.defaultValue)
-  if (recu) $('#contexte-titre').textContent = 'Joint par Concors, modifiable'
+  if (recu) $('#contexte-titre').textContent = 'Joint par Marca, modifiable'
   const resumer = () => {
     const [version, ...autres] = precisions.map((c) => c.value.trim())
     $('#contexte').textContent = [version && `Version ${version}`, ...autres].filter(Boolean).join(' · ') || (recu ? 'Rien ne sera joint' : 'Facultatif')

@@ -6,7 +6,7 @@ etape: "Avant le concours"
 ordre: 2
 image: ../../assets/captures/simulation.png
 alt: "Fenêtre de simulation, où l’on indique le nombre d’équipes fictives"
-voir: ["/tutoriels/concors/creer-un-concours/", "/tutoriels/concors/saisir-les-scores/", "/blog/premier-concours/"]
+voir: ["/tutoriels/marca/creer-un-concours/", "/tutoriels/marca/saisir-les-scores/", "/blog/premier-concours/"]
 ---
 
 ## Créer l’essai

@@ -1,12 +1,12 @@
 ---
 titre: "Organiser des poules et une phase finale"
 nom: "Organiser des poules"
-description: "Préparez les poules, suivez les barrages et lancez la phase finale dans Concors, avec un concours B si vous l’avez prévu."
+description: "Préparez les poules, suivez les barrages et lancez la phase finale dans Marca, avec un concours B si vous l’avez prévu."
 etape: "Pendant le concours"
 ordre: 6
 image: ../../assets/captures/poules-terminees.png
 alt: "Tableau à la fin des poules, avec les équipes qualifiées et celles du concours B"
-voir: ["/concors/poules-et-phase-finale/", "/guides/concours-par-poules/", "/tutoriels/concors/corriger-un-score/"]
+voir: ["/marca/poules-et-phase-finale/", "/guides/concours-par-poules/", "/tutoriels/marca/corriger-un-score/"]
 ---
 
 ## Préparer le concours
@@ -39,4 +39,4 @@ Corrigez les points ou le vainqueur avant de lancer le tour suivant. Une fois qu
 
 ## Une équipe s’en va
 
-Lorsque vous signalez l’abandon d’une équipe, ses prochains adversaires gagnent d’office au [score prévu par le réglage du concours](/concors/score-et-duree/) et vous pouvez continuer le tableau.
+Lorsque vous signalez l’abandon d’une équipe, ses prochains adversaires gagnent d’office au [score prévu par le réglage du concours](/marca/score-et-duree/) et vous pouvez continuer le tableau.

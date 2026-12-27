@@ -5,7 +5,7 @@ nom: "Boules et joueurs"
 description: "Le nombre de boules dépend de la formation. Retrouvez aussi l’ordre de jeu et les règles de remplacement d’un partenaire."
 ordre: 5
 dessin: "joueurs"
-voir: ["/reglement/points-et-mesure/", "/reglement/boules-homologuees/", "/concors/doublette/"]
+voir: ["/reglement/points-et-mesure/", "/reglement/boules-homologuees/", "/marca/doublette/"]
 ---
 
 ## Combien de boules chaque joueur a-t-il ?

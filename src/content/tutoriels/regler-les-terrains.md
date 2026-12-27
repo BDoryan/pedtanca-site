@@ -1,12 +1,12 @@
 ---
 titre: "Régler le nombre de terrains"
 nom: "Régler les terrains"
-description: "Indiquez les terrains disponibles pour que Concors les attribue aux parties, puis ajustez le nombre si la situation change."
+description: "Indiquez les terrains disponibles pour que Marca les attribue aux parties, puis ajustez le nombre si la situation change."
 etape: "Avant le concours"
 ordre: 7
 image: ../../assets/captures/terrains.png
 alt: "Fenêtre « Combien de terrains ? » avec les boutons moins et plus"
-voir: ["/concors/terrains/", "/guides/combien-de-terrains/", "/tutoriels/concors/afficher-sur-un-ecran/"]
+voir: ["/marca/terrains/", "/guides/combien-de-terrains/", "/tutoriels/marca/afficher-sur-un-ecran/"]
 ---
 
 ## Indiquer les terrains disponibles
@@ -16,7 +16,7 @@ voir: ["/concors/terrains/", "/guides/combien-de-terrains/", "/tutoriels/concors
 3. Tapez un nombre, ou utilisez les boutons plus et moins.
 4. Cliquez sur **Valider**.
 
-Renseignez le nombre de terrains avant le démarrage pour que Concors puisse attribuer les premières places dès le tirage.
+Renseignez le nombre de terrains avant le démarrage pour que Marca puisse attribuer les premières places dès le tirage.
 
 ## Quand il manque des terrains
 

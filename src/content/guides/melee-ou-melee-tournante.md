@@ -6,7 +6,7 @@ description: "Dans les deux mêlées, les joueurs viennent seuls. Le choix dépe
 ordre: 6
 image: ../../assets/illustrations/triplette.webp
 alt: "Des joueurs de pétanque réunis sur un terrain"
-voir: ["/concors/melee/", "/concors/melee-tournante/", "/tutoriels/concors/lancer-une-melee/"]
+voir: ["/marca/melee/", "/marca/melee-tournante/", "/tutoriels/marca/lancer-une-melee/"]
 ---
 
 En mêlée, chacun peut s’inscrire seul et laisser le tirage décider de ses partenaires. Selon la variante, les équipes sont formées une fois pour la journée ou renouvelées à chaque tour.
@@ -46,4 +46,4 @@ Avec dix-sept inscrits en doublette, vous pouvez par exemple former sept doublet
 
 ## Sur le papier ou avec un logiciel ?
 
-Le premier tirage d’une mêlée simple peut se faire avec des jetons ou des cartes. Au fil des tours, [un logiciel](/concors/melee-tournante/) aide à varier les partenaires et à reporter les résultats sur le classement de chaque joueur.
+Le premier tirage d’une mêlée simple peut se faire avec des jetons ou des cartes. Au fil des tours, [un logiciel](/marca/melee-tournante/) aide à varier les partenaires et à reporter les résultats sur le classement de chaque joueur.

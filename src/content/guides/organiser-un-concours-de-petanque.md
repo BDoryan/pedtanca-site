@@ -26,7 +26,7 @@ Pour choisir la formule, commencez par répondre à ces trois questions.
 - Combien de [terrains](/guides/combien-de-terrains/) avez-vous ?
 - À quelle heure voulez-vous remettre les prix ?
 
-Pour un premier concours amical, [quatre parties en doublette](/concors/concours-en-4-parties/) donnent à chacun plusieurs rencontres à jouer et vous évitent de préparer un tableau de phase finale. Si vous souhaitez une finale ou des équipes tirées au sort, comparez [les autres formules](/guides/choisir-une-formule-de-concours/).
+Pour un premier concours amical, [quatre parties en doublette](/marca/concours-en-4-parties/) donnent à chacun plusieurs rencontres à jouer et vous évitent de préparer un tableau de phase finale. Si vous souhaitez une finale ou des équipes tirées au sort, comparez [les autres formules](/guides/choisir-une-formule-de-concours/).
 
 ## Préparer l’affiche
 
@@ -44,7 +44,7 @@ Prévoyez une affiche où les joueurs trouvent rapidement les informations néce
 - Tracez les terrains, ou au moins numérotez-les.
 - Préparez [la table de marque](/guides/preparer-la-table-de-marque/) et testez le matériel.
 - [Répartissez les rôles](/guides/repartir-les-roles/) entre les bénévoles.
-- Si vous utilisez Concors, faites un [concours d’essai](/concors/essayer/).
+- Si vous utilisez Marca, faites un [concours d’essai](/marca/essayer/).
 
 ## Le jour J : les inscriptions
 
@@ -56,7 +56,7 @@ Rappelez l’heure de clôture dix minutes avant le tirage prévu. En respectant
 
 1. Souhaitez la bienvenue, et rappelez la formule et le nombre de parties.
 2. Tirez le premier tour et annoncez les parties, terrain par terrain.
-3. Affichez les rencontres sur une feuille, sur un écran ou sur le [téléphone des joueurs](/concors/suivi-sur-telephone/).
+3. Affichez les rencontres sur une feuille, sur un écran ou sur le [téléphone des joueurs](/marca/suivi-sur-telephone/).
 4. Notez chaque score dès qu’il arrive, et répétez-le à voix haute.
 5. Lancez le tour suivant quand tous les scores sont là.
 

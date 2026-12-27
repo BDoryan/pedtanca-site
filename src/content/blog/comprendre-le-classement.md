@@ -7,7 +7,7 @@ date: 2026-12-18
 rubrique: "Conseils"
 image: ../../assets/illustrations/classement.webp
 alt: "Un organisateur devant le classement d’un concours"
-voir: ["/concors/classement/", "/guides/feuille-de-concours-4-parties/", "/guides/choisir-une-formule-de-concours/"]
+voir: ["/marca/classement/", "/guides/feuille-de-concours-4-parties/", "/guides/choisir-une-formule-de-concours/"]
 ---
 
 Au moment d’annoncer les résultats, on vous demande pourquoi la doublette n° 1 termine derrière la n° 4 alors qu’elle l’a battue. Les deux équipes ont remporté deux parties, mais le classement tient compte de l’ensemble des tours. En reprenant leurs scores, on peut expliquer la différence.
@@ -34,6 +34,6 @@ Avec une différence de +9, la doublette n° 4 prend l’avantage. Ses victoires
 
 ## Compter les exemptions et les derniers cas d’égalité
 
-Concors compare d’abord le nombre de tours comptés, puis les victoires et la différence de points. Une exemption compte comme un tour et une victoire. Avec des parties en 13 points, elle ajoute un score de 13 à 6, soit +7. En 11 points, le score d’office est de 11 à 5. Si les équipes restent à égalité après ces vérifications, l’ordre du premier tirage les départage.
+Marca compare d’abord le nombre de tours comptés, puis les victoires et la différence de points. Une exemption compte comme un tour et une victoire. Avec des parties en 13 points, elle ajoute un score de 13 à 6, soit +7. En 11 points, le score d’office est de 11 à 5. Si les équipes restent à égalité après ces vérifications, l’ordre du premier tirage les départage.
 
-Expliquez avant le premier tirage comment les équipes seront départagées et quel score sera retenu pour les exemptions. Cette méthode s’applique aux concours où vous choisissez le nombre de tours. En poules suivies d’une phase finale, le [classement de Concors](/concors/classement/) reflète le parcours dans le tableau.
+Expliquez avant le premier tirage comment les équipes seront départagées et quel score sera retenu pour les exemptions. Cette méthode s’applique aux concours où vous choisissez le nombre de tours. En poules suivies d’une phase finale, le [classement de Marca](/marca/classement/) reflète le parcours dans le tableau.

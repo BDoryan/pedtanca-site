@@ -1,12 +1,12 @@
 ---
 titre: "Lancer une mêlée ou une mêlée tournante"
 nom: "Lancer une mêlée"
-description: "Inscrivez les joueurs individuellement et laissez Concors tirer les équipes, une seule fois ou au début de chaque tour."
+description: "Inscrivez les joueurs individuellement et laissez Marca tirer les équipes, une seule fois ou au début de chaque tour."
 etape: "Avant le concours"
 ordre: 5
 image: ../../assets/captures/inscriptions-melee.png
 alt: "Inscription de seize joueurs à la mêlée, avec l’annonce de huit doublettes"
-voir: ["/guides/melee-ou-melee-tournante/", "/concors/melee/", "/tutoriels/concors/tirer-le-tour-suivant/"]
+voir: ["/guides/melee-ou-melee-tournante/", "/marca/melee/", "/tutoriels/marca/tirer-le-tour-suivant/"]
 ---
 
 ## Choisir la mêlée
@@ -25,7 +25,7 @@ Les poules demandent des équipes fixes, c’est pourquoi l’option de renouvel
 
 ## Lire l’annonce des équipes
 
-À partir de huit inscrits, Concors annonce les équipes que le tirage pourra former. Avec dix-sept joueurs en doublette, par exemple, il indique sept doublettes et une triplette pour que toutes les équipes aient un adversaire au premier tour.
+À partir de huit inscrits, Marca annonce les équipes que le tirage pourra former. Avec dix-sept joueurs en doublette, par exemple, il indique sept doublettes et une triplette pour que toutes les équipes aient un adversaire au premier tour.
 
 ## Démarrer
 

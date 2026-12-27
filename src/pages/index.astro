@@ -6,7 +6,7 @@ import Gratuit from '../components/Gratuit.astro'
 import Liste from '../components/Liste.astro'
 import SuiviTelephone from '../components/SuiviTelephone.astro'
 import QuiSommesNous from '../components/QuiSommesNous.astro'
-import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
+import logoMarca from '../assets/marque/marca-logo-graphite.svg?url'
 import poules from '../assets/captures/poules.png'
 import benevoles from '../assets/illustrations/benevoles.webp'
 import { site } from '../data/site'
@@ -36,15 +36,15 @@ const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
 
   <section class="bande" id="logiciels" aria-labelledby="titre-logiciels">
     <div class="intro">
-      <h2 id="titre-logiciels">Concors, notre premier logiciel</h2>
-      <p class="chapo">Avec Concors, vous inscrivez les équipes, lancez le tirage et enregistrez les résultats au même endroit. Le classement se met à jour au fil des parties.</p>
+      <h2 id="titre-logiciels">Marca, notre premier logiciel</h2>
+      <p class="chapo">Avec Marca, vous inscrivez les équipes, lancez le tirage et enregistrez les résultats au même endroit. Le classement se met à jour au fil des parties.</p>
     </div>
     <div class="produit">
-      <a class="capture" href="/concors/" tabindex="-1" aria-hidden="true">
+      <a class="capture" href="/marca/" tabindex="-1" aria-hidden="true">
         <Picture src={poules} formats={['avif', 'webp']} widths={[480, 800, 1200, 1800]} sizes="(max-width: 860px) 92vw, 800px" alt="" />
       </a>
       <div class="pile">
-        <img src={logoConcors} alt="Concors, logiciel de concours de pétanque" width="300" height="53" loading="lazy" />
+        <img src={logoMarca} alt="Marca, logiciel de concours de pétanque" width="300" height="56" loading="lazy" />
         <ul class="liste">
           <li>En 4 parties, en poules ou à la mêlée</li>
           <li>En tête-à-tête, doublette ou triplette</li>
@@ -53,10 +53,10 @@ const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
           <li>Même sans internet</li>
         </ul>
         <div class="boutons">
-          <a class="bouton" href={site.appConcors}>Essayer Concors en ligne</a>
-          <a class="bouton contour" href="/concors/">Découvrir Concors</a>
+          <a class="bouton" href={site.appMarca}>Essayer Marca en ligne</a>
+          <a class="bouton contour" href="/marca/">Découvrir Marca</a>
         </div>
-        <a class="suite" href="/blog/concors-premiere-version/">Lire l’annonce de lancement</a>
+        <a class="suite" href="/blog/concors-devient-marca/">Découvrir le passage à Marca</a>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@ const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
     <div class="image"><Picture src={benevoles} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 92vw, 580px" alt="Deux bénévoles accueillent un joueur à la table d’inscription d’un concours" loading="lazy" /></div>
     <div class="pile">
       <h2>Pensé pour ceux qui tiennent la table de marque</h2>
-      <p class="chapo">Quand les joueurs rapportent les scores en même temps que d’autres cherchent leur terrain, il faut pouvoir retrouver rapidement la bonne rencontre. Le tableau de Concors vous permet de le faire et de revenir sur une erreur sans quitter le concours.</p>
+      <p class="chapo">Quand les joueurs rapportent les scores en même temps que d’autres cherchent leur terrain, il faut pouvoir retrouver rapidement la bonne rencontre. Le tableau de Marca vous permet de le faire et de revenir sur une erreur sans quitter le concours.</p>
       <a class="suite" href={guideConcours.href}>Organiser un concours de A à Z</a>
     </div>
   </section>

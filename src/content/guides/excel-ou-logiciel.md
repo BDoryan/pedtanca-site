@@ -6,7 +6,7 @@ description: "Comparez la feuille papier, le tableur et le logiciel pour choisir
 ordre: 9
 image: ../../assets/illustrations/papier.webp
 alt: "Un organisateur compare son tableau de concours sur papier et son ordinateur"
-voir: ["/guides/feuille-de-concours-4-parties/", "/blog/du-papier-au-numerique/", "/concors/"]
+voir: ["/guides/feuille-de-concours-4-parties/", "/blog/du-papier-au-numerique/", "/marca/"]
 ---
 
 Le bon outil dépend du nombre d’équipes, de la fréquence de vos concours et des personnes qui tiennent la table de marque. Une feuille déjà connue du club peut suffire pour un petit concours, tandis qu’un outil spécialisé prend en charge les tirages et les classements que vous refaites régulièrement.
@@ -40,4 +40,4 @@ Prévoyez un ordinateur ou une tablette sur place, ainsi qu’un essai pour vér
 
 Pour décider, demandez-vous comment le concours se passerait si la personne qui le gère habituellement était absente.
 
-Si personne ne peut reprendre le tableau, profitez d’un petit concours pour essayer une autre méthode à deux. Vous pouvez ouvrir [Concors](/concors/) gratuitement et garder une feuille vierge à portée de main pendant l’essai.
+Si personne ne peut reprendre le tableau, profitez d’un petit concours pour essayer une autre méthode à deux. Vous pouvez ouvrir [Marca](/marca/) gratuitement et garder une feuille vierge à portée de main pendant l’essai.

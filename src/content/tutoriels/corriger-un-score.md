@@ -6,7 +6,7 @@ etape: "Pendant le concours"
 ordre: 9
 image: ../../assets/captures/correction.png
 alt: "Fenêtre « Corriger le résultat » : l’équipe gagnante est en doré et les points actuels sont encadrés"
-voir: ["/concors/retards-abandons-erreurs/", "/concors/classement/", "/tutoriels/concors/gerer-un-retard-ou-un-abandon/"]
+voir: ["/marca/retards-abandons-erreurs/", "/marca/classement/", "/tutoriels/marca/gerer-un-retard-ou-un-abandon/"]
 ---
 
 ## Changer le résultat
@@ -16,7 +16,7 @@ voir: ["/concors/retards-abandons-erreurs/", "/concors/classement/", "/tutoriels
 3. Si le gagnant est faux, cliquez sur la bonne équipe, sous **Qui a gagné ?**
 4. Cliquez sur les bons points de l’équipe perdante.
 
-Dès que vous validez la correction, Concors actualise le classement.
+Dès que vous validez la correction, Marca actualise le classement.
 
 ## Ce qui ne change pas
 

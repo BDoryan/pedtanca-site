@@ -18,8 +18,8 @@ const commun = {
 }
 
 export const collections = {
-  concors: defineCollection({
-    loader: dossier('concors'),
+  marca: defineCollection({
+    loader: dossier('marca'),
     schema: ({ image }) => z.object({ ...commun, image: image(), alt: z.string() })
   }),
   tutoriels: defineCollection({

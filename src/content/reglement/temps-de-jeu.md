@@ -5,7 +5,7 @@ nom: "Temps de jeu"
 description: "Retrouvez les délais prévus pour lancer une boule, chercher le but, arriver après le début d’une partie ou demander un temps mort."
 ordre: 7
 dessin: "temps"
-voir: ["/reglement/cartons-et-sanctions/", "/reglement/nouveautes-2027/", "/concors/retards-abandons-erreurs/"]
+voir: ["/reglement/cartons-et-sanctions/", "/reglement/nouveautes-2027/", "/marca/retards-abandons-erreurs/"]
 ---
 
 ## Combien de temps a-t-on pour jouer une boule ?

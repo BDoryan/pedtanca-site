@@ -20,12 +20,12 @@ Un fichier Markdown dans `src/content/` devient une page :
 | `blog/` | `/blog/…` (aussi dans le flux RSS) |
 | `guides/` | `/guides/…` |
 | `reglement/` | `/reglement/…` |
-| `tutoriels/` | `/tutoriels/concors/…` |
-| `concors/` | `/concors/…` |
+| `tutoriels/` | `/tutoriels/marca/…` |
+| `marca/` | `/marca/…` |
 
 Copiez un fichier existant pour partir du bon en-tête. Les champs sont décrits dans `src/content.config.ts`.
 Une description trop longue ou un lien « voir » inconnu arrête la construction, avec un message qui dit quoi corriger.
-Le dernier article de la rubrique « Nouveautés » s'affiche tout seul sur la page Concors.
+Le dernier article de la rubrique « Nouveautés » s'affiche tout seul sur la page Marca.
 
 Dans le règlement, chaque titre `##` est une question. Le paragraphe qui suit est la réponse courte, mise en avant. Terminez par `*Article 9*`.
 
@@ -33,10 +33,10 @@ Dans le règlement, chaque titre `##` est une question. Le paragraphe qui suit e
 
 - `src/data/navigation.ts` : le menu, le pied de page et le fil d'Ariane.
 - `src/data/site.ts` : nom, adresses, et pages cachées de Google.
-- `src/data/version.ts` : lit la dernière version de Concors sur GitHub. La page de téléchargement se met à jour à chaque construction du site.
+- `src/data/version.ts` : lit la dernière version de Marca sur GitHub. La page de téléchargement se met à jour à chaque construction du site.
 - `src/styles/global.css` : la charte « Graphite et menthe ».
-- `scripts/captures.mjs` : reprend les captures de la version publiée de Concors, avec des équipes fictives.
-- `scripts/captures-suivi.mjs` : captures du suivi sur téléphone et du compte, à partir d’une copie compilée de Concors et d’une fausse API.
+- `scripts/captures.mjs` : reprend les captures de la version publiée de Marca, avec des équipes fictives.
+- `scripts/captures-suivi.mjs` : captures du suivi sur téléphone et du compte, à partir d’une copie compilée de Marca et d’une fausse API.
 
 ## Les formulaires
 
@@ -62,7 +62,7 @@ Les liens reçus par mail portent leur code après un `#`. Cette partie n'est tr
 
 ## Statistiques
 
-Le site utilise le même projet PostHog que Concors, avec son propre accord (`src/lib/statistiques.ts`). L’ancien refus reste valable et les visiteurs qui avaient accepté les pages vues sont invités à choisir de nouveau.
+Le site utilise le même projet PostHog que Marca, avec son propre accord (`src/lib/statistiques.ts`). L’ancien refus reste valable et les visiteurs qui avaient accepté les pages vues sont invités à choisir de nouveau.
 Après accord, le site envoie les pages vues et charge le replay pour les pages publiques indexables (`src/lib/replay.ts`). Les formulaires sont exclus du replay et les saisies sont masquées. Rien ne part depuis `localhost`. Pour tout désactiver : `PUBLIC_POSTHOG_KEY= npm run build`.
 
 ## Hébergement
@@ -76,9 +76,9 @@ GitHub Pages ne fait pas de redirections 301. Les anciennes adresses passent don
 
 Chaque envoi sur `main` lance `.github/workflows/site.yml` : construction, contrôles, puis publication sur `www.pedtanca.fr`. Si un contrôle échoue, le site en ligne ne change pas.
 
-La pipeline ajoute **Concors en ligne à l'adresse `/app/`**, construit depuis la branche `main` de [pedtanca-concors](https://github.com/BDoryan/pedtanca-concors). Cette adresse ne doit pas changer : les concours des utilisateurs sont enregistrés dans leur navigateur pour elle. Une publication a aussi lieu chaque nuit, pour reprendre la dernière version de Concors. Pour ne pas attendre : onglet **Actions** > **Site** > **Run workflow**.
+La pipeline ajoute **Marca en ligne à l'adresse `/app/`**, construit depuis la branche `main` de [pedtanca-marca](https://github.com/BDoryan/pedtanca-marca). Cette adresse ne doit pas changer : les concours des utilisateurs sont enregistrés dans leur navigateur pour elle. Une publication a aussi lieu chaque nuit, pour reprendre la dernière version de Marca. Pour ne pas attendre : onglet **Actions** > **Site** > **Run workflow**.
 
-`public/sw.js` et la redirection de l'accueil (`Base.astro`) servent aux appareils qui avaient installé Concors à la racine du site. Il faut les garder.
+`public/sw.js` et la redirection de l'accueil (`Base.astro`) servent aux appareils qui avaient installé Marca à la racine du site. Il faut les garder.
 
 Les comptes, les formulaires et la newsletter ont besoin de `https://api.pedtanca.fr` (dépôt `pedtanca-api`).
 
@@ -86,4 +86,4 @@ Les comptes, les formulaires et la newsletter ont besoin de `https://api.pedtanc
 
 Copyright © 2026 Doryan Bessiere. Le code du site est publié sous [GNU General Public License v3.0 uniquement](LICENSE) (`GPL-3.0-only`).
 
-La police DM Sans est distribuée sous [SIL Open Font License](src/assets/polices/OFL.txt). Le logiciel Concors est distribué sous GNU GPL 3 ou ultérieure.
+La police DM Sans est distribuée sous [SIL Open Font License](src/assets/polices/OFL.txt). Le logiciel Marca est distribué sous GNU GPL 3 ou ultérieure.

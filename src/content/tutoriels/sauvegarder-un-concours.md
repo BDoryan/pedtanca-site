@@ -1,13 +1,13 @@
 ---
 titre: "Sauvegarder un concours et le retrouver ailleurs"
-titreGoogle: "Sauvegarder et restaurer un concours dans Concors"
+titreGoogle: "Sauvegarder et restaurer un concours dans Marca"
 nom: "Sauvegarder"
 description: "Gardez une copie de votre concours pour le retrouver sur un autre appareil ou le restaurer à partir d’un fichier de sauvegarde."
 etape: "Après le concours"
 ordre: 14
 image: ../../assets/captures/sauvegarde.png
-alt: "Menu de Concors avec le bouton « Restaurer » et, à côté du concours, le bouton de téléchargement"
-voir: ["/concors/hors-ligne/", "/tutoriels/concors/imprimer/", "/confidentialite/"]
+alt: "Menu de Marca avec le bouton « Restaurer » et, à côté du concours, le bouton de téléchargement"
+voir: ["/marca/hors-ligne/", "/tutoriels/marca/imprimer/", "/confidentialite/"]
 ---
 
 Vos modifications sont enregistrées au fil du concours sur l’appareil que vous utilisez. Une copie conservée ailleurs vous permettra de reprendre le travail sur un autre appareil si nécessaire.
@@ -18,7 +18,7 @@ Vos modifications sont enregistrées au fil du concours sur l’appareil que vou
 2. Saisissez votre adresse e-mail et votre mot de passe.
 3. Attendez la mention **Enregistré en ligne** à côté de votre concours.
 
-Après avoir vérifié que la copie est en ligne, ouvrez le même compte sur l’autre appareil pour retrouver le concours. Consultez le [fonctionnement de la copie en ligne](/concors/compte-en-ligne/) si vous souhaitez savoir quand elle est actualisée.
+Après avoir vérifié que la copie est en ligne, ouvrez le même compte sur l’autre appareil pour retrouver le concours. Consultez le [fonctionnement de la copie en ligne](/marca/compte-en-ligne/) si vous souhaitez savoir quand elle est actualisée.
 
 Sans compte, suivez les étapes ci-dessous.
 
@@ -32,7 +32,7 @@ La copie reprend les équipes, les tirages et les scores saisis au moment de l�
 
 ## Dans un navigateur : la restaurer
 
-1. Ouvrez Concors sur l'autre appareil.
+1. Ouvrez Marca sur l'autre appareil.
 2. Cliquez sur **Restaurer**, à côté de **Vos concours**, et choisissez le fichier.
 3. Vérifiez le nombre d'équipes et le dernier score avant de continuer.
 
@@ -40,7 +40,7 @@ Si un concours identique est déjà présent sur l’appareil, la restauration c
 
 ## Avec la version installée
 
-La version installée utilise un dossier local. Fermez Concors avant de copier le dossier `contests` à l’emplacement indiqué pour votre système.
+La version installée utilise un dossier local. Fermez Marca avant de copier le dossier `contests` à l’emplacement indiqué pour votre système.
 
 | Système | Où le trouver |
 | --- | --- |
@@ -55,5 +55,5 @@ Le dossier porte encore le premier nom du logiciel, c'est normal.
 Sans compte, faites attention à :
 
 - Vider les données du navigateur, ou utiliser la navigation privée.
-- Sur tablette, laisser Concors fermé très longtemps.
+- Sur tablette, laisser Marca fermé très longtemps.
 - La corbeille à côté du concours : cette suppression ne s'annule pas, et elle vaut aussi pour la copie en ligne.

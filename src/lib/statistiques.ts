@@ -1,6 +1,6 @@
 /**
  * Statistiques du site (PostHog, serveurs en Europe). Le choix du site couvre aussi le replay.
- * Concors utilise le même projet PostHog avec un choix distinct.
+ * Marca utilise le même projet PostHog avec un choix distinct.
  *
  * La clé de projet (« phc_… ») est publique : elle permet d'envoyer des événements, pas de les lire.
  * PUBLIC_POSTHOG_KEY la remplace à la construction ; une valeur vide désactive les statistiques.

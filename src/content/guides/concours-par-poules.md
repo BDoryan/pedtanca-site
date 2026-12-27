@@ -6,7 +6,7 @@ description: "Suivez la progression des équipes dans une poule et calculez le n
 ordre: 5
 image: ../../assets/illustrations/table.webp
 alt: "Une table de marque pendant un concours de pétanque"
-voir: ["/concors/poules-et-phase-finale/", "/concors/concours-b/", "/tutoriels/concors/organiser-des-poules/"]
+voir: ["/marca/poules-et-phase-finale/", "/marca/concours-b/", "/tutoriels/marca/organiser-des-poules/"]
 ---
 
 Une poule regroupe un petit nombre d’équipes qui jouent leur qualification. Dans cette formule, une première défaite laisse encore une chance d’accéder à la phase finale.
@@ -51,4 +51,4 @@ Avec seize équipes, les finalistes jouent cinq ou six parties, ce qui peut occu
 
 ## Que faire des équipes éliminées ?
 
-En prévoyant un [concours B](/concors/concours-b/), vous permettez aux équipes éliminées de poursuivre dans un tableau séparé jusqu’à leur propre finale.
+En prévoyant un [concours B](/marca/concours-b/), vous permettez aux équipes éliminées de poursuivre dans un tableau séparé jusqu’à leur propre finale.

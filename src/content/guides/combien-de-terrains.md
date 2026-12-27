@@ -6,7 +6,7 @@ description: "Calculez combien de terrains il faut selon la taille des équipes 
 ordre: 3
 image: ../../assets/illustrations/terrains.webp
 alt: "Plusieurs terrains de pétanque numérotés"
-voir: ["/concors/terrains/", "/guides/nombre-impair-d-equipes/", "/tutoriels/concors/regler-les-terrains/"]
+voir: ["/marca/terrains/", "/guides/nombre-impair-d-equipes/", "/tutoriels/marca/regler-les-terrains/"]
 ---
 
 Pour faire jouer un tour en même temps, comptez **un terrain pour deux équipes**. Partez du nombre d’équipes inscrites plutôt que du nombre total de joueurs.

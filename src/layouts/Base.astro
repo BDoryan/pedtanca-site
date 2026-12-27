@@ -70,7 +70,7 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe
     <script is:inline>document.documentElement.classList.add('js')</script>
     {Astro.url.pathname === '/' && (
       <script is:inline>
-        // Concors était installé à la racine : les anciennes icônes doivent encore ouvrir le logiciel, pas le site.
+        // Le logiciel était installé à la racine : les anciennes icônes doivent encore ouvrir le logiciel, pas le site.
         if (matchMedia('(display-mode: standalone)').matches || navigator.standalone || location.hash.startsWith('#/')) location.replace('/app/' + location.search + location.hash)
       </script>
     )}

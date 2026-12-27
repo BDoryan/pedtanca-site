@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 250" role="img">
+  <title>Marca</title>
+  <g transform="translate(0 4) scale(2.42)">
+  <rect width="100" height="100" rx="22" fill="#1B1D21"/>
+  <path d="M19 69 28 31h9l12 16 18-16h10l-6 28H60l3-14-14 13h-5l-9-13-5 24z" fill="#FFFFFF"/>
+  <path d="M19 69h36" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="73" cy="69" r="8" fill="#2BDDAA"/>
+  </g>
+  <g transform="translate(273 15) scale(1)">
+  <g fill="#1B1D21" fill-rule="evenodd" transform="matrix(1 0 -.22 1 50 11)">
+    <g transform="translate(0)"><path d="M0 200V20Q0 0 20 0H63Q76 0 85 12L138 80L195 12Q204 0 220 0H272V177Q272 200 249 200H191V111L146 164H126L81 112V179Q81 200 61 200Z"/></g>
+    <g transform="translate(276)"><path d="M0 200L70 20Q78 0 99 0H169L248 200H162L150 166H91L79 200ZM108 117H133L121 78Z"/></g>
+    <g transform="translate(528)"><path d="M0 200V25Q0 0 25 0H142C203 0 229 30 229 72C229 104 213 126 187 138L236 200H144L100 144H87V181Q87 200 68 200ZM87 56V89H124C139 89 146 83 146 72C146 61 139 56 124 56Z"/></g>
+    <g transform="translate(776)"><path d="M219 19L204 81C185 70 163 62 137 62C105 62 87 76 87 100C87 125 105 138 137 138C161 138 185 133 210 121L200 187C175 199 148 204 117 204C46 204 0 168 0 100C0 36 49 -4 124 -4C162 -4 196 4 219 19Z"/></g>
+    <g transform="translate(1001)"><path d="M0 200L70 20Q78 0 99 0H169L248 200H162L150 166H91L79 200ZM108 117H133L121 78Z"/></g>
+  </g>
+  </g>
+</svg>

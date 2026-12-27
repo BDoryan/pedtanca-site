@@ -6,7 +6,7 @@ etape: "Avant le concours"
 ordre: 4
 image: ../../assets/captures/joueurs-deja-venus.png
 alt: "Inscription d’une équipe : deux joueuses déjà venues sont proposées sous le champ"
-voir: ["/tutoriels/concors/regler-les-terrains/", "/tutoriels/concors/tirer-le-tour-suivant/", "/tutoriels/concors/lancer-une-melee/"]
+voir: ["/tutoriels/marca/regler-les-terrains/", "/tutoriels/marca/tirer-le-tour-suivant/", "/tutoriels/marca/lancer-une-melee/"]
 ---
 
 ## Ajouter une équipe
@@ -30,7 +30,7 @@ Dans **Joueur ou n° d’équipe**, vous pouvez chercher une partie du nom ou sa
 
 ## Un nom est refusé
 
-Lorsque Concors refuse un nom, vérifiez s’il figure déjà dans les inscrits. S’il s’agit de deux personnes différentes, vous pouvez les distinguer avec une initiale ou le nom du club.
+Lorsque Marca refuse un nom, vérifiez s’il figure déjà dans les inscrits. S’il s’agit de deux personnes différentes, vous pouvez les distinguer avec une initiale ou le nom du club.
 
 ## Avant de démarrer
 
@@ -38,4 +38,4 @@ Lorsque Concors refuse un nom, vérifiez s’il figure déjà dans les inscrits.
 2. Demandez une dernière fois si quelqu’un attend pour s’inscrire.
 3. Cliquez sur **Démarrer le concours**.
 
-Vous pouvez démarrer à partir de quatre équipes, ou de six si vous avez choisi les poules. Si Concors signale une exemption liée à un nombre impair d’équipes, confirmez avec **Continuer**.
+Vous pouvez démarrer à partir de quatre équipes, ou de six si vous avez choisi les poules. Si Marca signale une exemption liée à un nombre impair d’équipes, confirmez avec **Continuer**.

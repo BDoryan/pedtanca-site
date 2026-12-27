@@ -6,7 +6,7 @@ description: "Organisez la table de marque pour que les bénévoles puissent acc
 ordre: 7
 image: ../../assets/illustrations/essai.webp
 alt: "Un essai du logiciel sur un ordinateur portable, la veille du concours"
-voir: ["/guides/repartir-les-roles/", "/guides/organiser-un-concours-de-petanque/", "/concors/hors-ligne/"]
+voir: ["/guides/repartir-les-roles/", "/guides/organiser-un-concours-de-petanque/", "/marca/hors-ligne/"]
 ---
 
 Installez la table de marque de façon à pouvoir inscrire une équipe, retrouver sa rencontre et noter son score sans quitter votre place.
@@ -34,9 +34,9 @@ Installez la table de marque de façon à pouvoir inscrire une équipe, retrouve
 
 Si deux bénévoles partagent la table, laissez à l’un assez de place pour accueillir et répondre aux joueurs pendant que l’autre saisit les noms et les scores.
 
-Gardez l’ordinateur orienté vers les bénévoles et mettez à disposition [un écran public](/concors/ecran-public/) ou une feuille un peu plus loin. Les équipes pourront y chercher leur prochain terrain sans s’arrêter à la table.
+Gardez l’ordinateur orienté vers les bénévoles et mettez à disposition [un écran public](/marca/ecran-public/) ou une feuille un peu plus loin. Les équipes pourront y chercher leur prochain terrain sans s’arrêter à la table.
 
-Si vous utilisez le [suivi sur téléphone](/concors/suivi-sur-telephone/), affichez aussi le QR code à la buvette pour que les joueurs puissent le scanner pendant la pause.
+Si vous utilisez le [suivi sur téléphone](/marca/suivi-sur-telephone/), affichez aussi le QR code à la buvette pour que les joueurs puissent le scanner pendant la pause.
 
 ## Juste avant le tirage
 
@@ -46,4 +46,4 @@ Si vous utilisez le [suivi sur téléphone](/concors/suivi-sur-telephone/), affi
 
 ## Avant de tout ranger
 
-Avant de débrancher le matériel, demandez à un autre bénévole de relire les derniers scores. Conservez ensuite le classement en PDF et une [sauvegarde du concours](/tutoriels/concors/sauvegarder-un-concours/) pour les archives.
+Avant de débrancher le matériel, demandez à un autre bénévole de relire les derniers scores. Conservez ensuite le classement en PDF et une [sauvegarde du concours](/tutoriels/marca/sauvegarder-un-concours/) pour les archives.

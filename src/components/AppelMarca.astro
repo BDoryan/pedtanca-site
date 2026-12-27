@@ -1,0 +1,21 @@
+---
+import icone from '../assets/marque/marca-icone.svg?url'
+import { site } from '../data/site'
+---
+<section class="appel" aria-label="Essayer Marca">
+  <div class="graphite">
+    <img src={icone} alt="" width="64" height="64" loading="lazy" />
+    <p>Vous pouvez <b>utiliser Marca gratuitement et sans compte</b>, dans votre navigateur ou après l’avoir installé sur votre ordinateur. Le logiciel fonctionne sans publicité.</p>
+    <div class="boutons">
+      <a class="bouton" href={site.appMarca}>Ouvrir Marca</a>
+      <a class="bouton contour" href="/marca/telecharger/">Télécharger</a>
+    </div>
+  </div>
+</section>
+<style>
+  .appel { padding: 0 var(--marge) clamp(56px, 7vw, 100px); }
+  .appel > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 28px; align-items: center; padding: 28px clamp(24px, 3vw, 40px); border-radius: 22px; }
+  p { max-width: 34em; }
+  b { display: block; color: var(--blanc); font-size: 1.2rem; }
+  @media (max-width: 1000px) { .appel > div { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
+</style>

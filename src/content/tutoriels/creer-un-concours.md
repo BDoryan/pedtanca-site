@@ -1,12 +1,12 @@
 ---
 titre: "Créer un concours"
 nom: "Créer un concours"
-description: "Choisissez la formule, la composition des équipes, le score et la durée des parties avant d’ouvrir les inscriptions dans Concors."
+description: "Choisissez la formule, la composition des équipes, le score et la durée des parties avant d’ouvrir les inscriptions dans Marca."
 etape: "Avant le concours"
 ordre: 3
 image: ../../assets/captures/creation.png
 alt: "Deuxième étape de la création : nombre de parties au choix, ou poules puis phase finale"
-voir: ["/tutoriels/concors/inscrire-les-equipes/", "/guides/choisir-une-formule-de-concours/", "/tutoriels/concors/organiser-des-poules/"]
+voir: ["/tutoriels/marca/inscrire-les-equipes/", "/guides/choisir-une-formule-de-concours/", "/tutoriels/marca/organiser-des-poules/"]
 ---
 
 Après avoir cliqué sur **Créer un concours**, vous pourrez choisir vos réglages une question à la fois et revenir à une étape précédente si nécessaire.
@@ -36,7 +36,7 @@ Si vous gardez les réglages proposés, les parties se jouent en treize points, 
 - **Score à atteindre** : 13, 11, 9 ou 7 points, ou **Autre** pour écrire le vôtre.
 - **Durée limite** : 45 min, 1 h, 1 h 15, 1 h 30, ou **Autre**. Vous pourrez encore la changer pendant le concours.
 
-[Bien choisir le score et la durée](/concors/score-et-duree/)
+[Bien choisir le score et la durée](/marca/score-et-duree/)
 
 ## 6. Tout est bon ?
 

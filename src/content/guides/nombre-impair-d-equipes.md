@@ -6,14 +6,14 @@ description: "Apprenez à répartir les exemptions, à fixer le score d’office
 ordre: 4
 image: ../../assets/illustrations/boules.webp
 alt: "Des boules de pétanque autour du cochonnet"
-voir: ["/concors/tirage-au-sort/", "/guides/combien-de-terrains/", "/concors/retards-abandons-erreurs/"]
+voir: ["/marca/tirage-au-sort/", "/guides/combien-de-terrains/", "/marca/retards-abandons-erreurs/"]
 ---
 
 Si treize équipes se présentent pour un concours par tours, l’une d’elles reste sans adversaire à chaque tirage. On dit qu’elle est **exemptée** pour ce tour.
 
 ## Ce que gagne l’équipe exemptée
 
-L’exemption compte généralement comme une victoire, avec un score annoncé avant le premier tour. Dans Concors, ce résultat dépend du [nombre de points à atteindre](/concors/score-et-duree/). Il est de 13 à 6 quand les parties se jouent en treize points et de 11 à 5 quand elles se jouent en onze points.
+L’exemption compte généralement comme une victoire, avec un score annoncé avant le premier tour. Dans Marca, ce résultat dépend du [nombre de points à atteindre](/marca/score-et-duree/). Il est de 13 à 6 quand les parties se jouent en treize points et de 11 à 5 quand elles se jouent en onze points.
 
 ## Comment rester juste
 
@@ -30,9 +30,9 @@ Sur trois tours avec sept équipes, trois équipes différentes peuvent être ex
 ## Trois façons d’éviter l’exemption
 
 1. Cherchez une équipe de plus parmi les joueurs présents qui n’ont pas encore de partenaire.
-2. Si vous faites les inscriptions à la mêlée, Concors peut varier la taille des équipes pour former un [nombre pair d’équipes](/concors/melee/).
+2. Si vous faites les inscriptions à la mêlée, Marca peut varier la taille des équipes pour former un [nombre pair d’équipes](/marca/melee/).
 3. Si votre formule prévoit des poules, combinez des poules de quatre et de trois selon le nombre d’inscrits.
 
 ## Une équipe arrive juste après le tirage
 
-Lorsqu’une nouvelle équipe arrive juste après le tirage, elle peut parfois prendre la rencontre de l’équipe exemptée. Concors [vous propose de les faire jouer ensemble](/concors/retards-abandons-erreurs/) au moment de l’inscription.
+Lorsqu’une nouvelle équipe arrive juste après le tirage, elle peut parfois prendre la rencontre de l’équipe exemptée. Marca [vous propose de les faire jouer ensemble](/marca/retards-abandons-erreurs/) au moment de l’inscription.

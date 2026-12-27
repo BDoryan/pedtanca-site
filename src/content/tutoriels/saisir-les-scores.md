@@ -6,7 +6,7 @@ etape: "Pendant le concours"
 ordre: 8
 image: ../../assets/captures/score.png
 alt: "Fenêtre « Résultat de la partie » avec les points de 0 à 12"
-voir: ["/tutoriels/concors/corriger-un-score/", "/tutoriels/concors/tirer-le-tour-suivant/", "/concors/scores/"]
+voir: ["/tutoriels/marca/corriger-un-score/", "/tutoriels/marca/tirer-le-tour-suivant/", "/marca/scores/"]
 ---
 
 ## Depuis le tableau
@@ -25,7 +25,7 @@ Lorsque le résultat est enregistré, le côté de l’équipe gagnante apparaî
 
 ## Vous avez cliqué sur la mauvaise équipe
 
-Si la fenêtre est encore ouverte, vous pouvez cliquer sur **Annuler** avant de saisir les points. Si vous avez déjà validé, rouvrez la rencontre pour [corriger le score](/tutoriels/concors/corriger-un-score/).
+Si la fenêtre est encore ouverte, vous pouvez cliquer sur **Annuler** avant de saisir les points. Si vous avez déjà validé, rouvrez la rencontre pour [corriger le score](/tutoriels/marca/corriger-un-score/).
 
 ## Une bonne habitude
 

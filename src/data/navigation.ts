@@ -18,56 +18,56 @@ export interface Rubrique {
 
 export const accueil: Lien = { nom: 'Accueil', href: '/' }
 
-export const concors: Lien = {
-  nom: 'Concors',
-  href: '/concors/',
+export const marca: Lien = {
+  nom: 'Marca',
+  href: '/marca/',
   texte: 'Le logiciel gratuit pour organiser vos concours de pétanque.'
 }
 
 export const organiser: Colonne = {
   titre: 'Pendant le concours',
   liens: [
-    { nom: 'Inscriptions', href: '/concors/inscriptions/', texte: 'Inscrivez un joueur seul ou une équipe complète.' },
-    { nom: 'Tirage au sort', href: '/concors/tirage-au-sort/', texte: 'Le tirage rapproche les équipes aux résultats voisins.' },
-    { nom: 'Tableau des rencontres', href: '/concors/tableau-des-rencontres/', texte: 'Retrouvez les rencontres de chaque tour.' },
-    { nom: 'Saisie des scores', href: '/concors/scores/', texte: 'Saisissez les résultats depuis le tableau.' },
-    { nom: 'Retards et abandons', href: '/concors/retards-abandons-erreurs/', texte: 'Gérez une arrivée tardive ou un départ en cours de concours.' },
-    { nom: 'Terrains', href: '/concors/terrains/', texte: 'Chaque partie reçoit le sien.' }
+    { nom: 'Inscriptions', href: '/marca/inscriptions/', texte: 'Inscrivez un joueur seul ou une équipe complète.' },
+    { nom: 'Tirage au sort', href: '/marca/tirage-au-sort/', texte: 'Le tirage rapproche les équipes aux résultats voisins.' },
+    { nom: 'Tableau des rencontres', href: '/marca/tableau-des-rencontres/', texte: 'Retrouvez les rencontres de chaque tour.' },
+    { nom: 'Saisie des scores', href: '/marca/scores/', texte: 'Saisissez les résultats depuis le tableau.' },
+    { nom: 'Retards et abandons', href: '/marca/retards-abandons-erreurs/', texte: 'Gérez une arrivée tardive ou un départ en cours de concours.' },
+    { nom: 'Terrains', href: '/marca/terrains/', texte: 'Chaque partie reçoit le sien.' }
   ]
 }
 export const partager: Colonne = {
   titre: 'Afficher et garder',
   liens: [
-    { nom: 'Suivi sur téléphone', href: '/concors/suivi-sur-telephone/', texte: 'Les joueurs retrouvent leur partie grâce au QR code.' },
-    { nom: 'Classement', href: '/concors/classement/', texte: 'Consultez les résultats par équipe ou par joueur.' },
-    { nom: 'Écran public', href: '/concors/ecran-public/', texte: 'Affichez les rencontres sur une télévision.' },
-    { nom: 'Impression et PDF', href: '/concors/impression/', texte: 'Imprimez les rencontres ou le classement.' },
-    { nom: 'Hors ligne', href: '/concors/hors-ligne/', texte: 'Continuez le concours sans connexion.' },
-    { nom: 'Compte et copie en ligne', href: '/concors/compte-en-ligne/', texte: 'Retrouvez vos concours sur un autre appareil.' }
+    { nom: 'Suivi sur téléphone', href: '/marca/suivi-sur-telephone/', texte: 'Les joueurs retrouvent leur partie grâce au QR code.' },
+    { nom: 'Classement', href: '/marca/classement/', texte: 'Consultez les résultats par équipe ou par joueur.' },
+    { nom: 'Écran public', href: '/marca/ecran-public/', texte: 'Affichez les rencontres sur une télévision.' },
+    { nom: 'Impression et PDF', href: '/marca/impression/', texte: 'Imprimez les rencontres ou le classement.' },
+    { nom: 'Hors ligne', href: '/marca/hors-ligne/', texte: 'Continuez le concours sans connexion.' },
+    { nom: 'Compte et copie en ligne', href: '/marca/compte-en-ligne/', texte: 'Retrouvez vos concours sur un autre appareil.' }
   ]
 }
 export const formules: Colonne = {
   titre: 'Formules de concours',
   liens: [
-    { nom: 'Concours en 4 parties', href: '/concors/concours-en-4-parties/', texte: 'Tout le monde joue à chaque tour.' },
-    { nom: 'Poules et phase finale', href: '/concors/poules-et-phase-finale/', texte: 'Les qualifiés poursuivent jusqu’en finale.' },
-    { nom: 'Concours B', href: '/concors/concours-b/', texte: 'Les équipes éliminées poursuivent dans leur propre tableau.' },
-    { nom: 'Mêlée', href: '/concors/melee/', texte: 'Chacun s’inscrit seul.' },
-    { nom: 'Mêlée tournante', href: '/concors/melee-tournante/', texte: 'Les partenaires changent à chaque tour.' }
+    { nom: 'Concours en 4 parties', href: '/marca/concours-en-4-parties/', texte: 'Tout le monde joue à chaque tour.' },
+    { nom: 'Poules et phase finale', href: '/marca/poules-et-phase-finale/', texte: 'Les qualifiés poursuivent jusqu’en finale.' },
+    { nom: 'Concours B', href: '/marca/concours-b/', texte: 'Les équipes éliminées poursuivent dans leur propre tableau.' },
+    { nom: 'Mêlée', href: '/marca/melee/', texte: 'Chacun s’inscrit seul.' },
+    { nom: 'Mêlée tournante', href: '/marca/melee-tournante/', texte: 'Les partenaires changent à chaque tour.' }
   ]
 }
 export const equipes: Lien[] = [
-  { nom: 'Tête-à-tête', href: '/concors/tete-a-tete/' },
-  { nom: 'Doublette', href: '/concors/doublette/' },
-  { nom: 'Triplette', href: '/concors/triplette/' }
+  { nom: 'Tête-à-tête', href: '/marca/tete-a-tete/' },
+  { nom: 'Doublette', href: '/marca/doublette/' },
+  { nom: 'Triplette', href: '/marca/triplette/' }
 ]
 export const decouvrir: Lien[] = [
-  { nom: 'Télécharger Concors', href: '/concors/telecharger/' },
-  { nom: 'Score et durée', href: '/concors/score-et-duree/' },
-  { nom: 'Essayer avec des équipes fictives', href: '/concors/essayer/' },
-  { nom: 'Concors sur tablette', href: '/concors/tablette/' },
-  { nom: 'Pour un concours amical', href: '/concors/concours-amical/' },
-  { nom: 'Questions fréquentes', href: '/concors/faq/' }
+  { nom: 'Télécharger Marca', href: '/marca/telecharger/' },
+  { nom: 'Score et durée', href: '/marca/score-et-duree/' },
+  { nom: 'Essayer avec des équipes fictives', href: '/marca/essayer/' },
+  { nom: 'Marca sur tablette', href: '/marca/tablette/' },
+  { nom: 'Pour un concours amical', href: '/marca/concours-amical/' },
+  { nom: 'Questions fréquentes', href: '/marca/faq/' }
 ]
 
 /** Les pages du règlement restent en ligne et dans le plan du site pour Google, mais aucun menu n'y mène. */
@@ -96,28 +96,34 @@ export const guideConcours: Lien = {
 }
 const ressources: Colonne[] = [
   {
-    titre: 'Apprendre Concors',
+    titre: 'Apprendre Marca',
     liens: [
-      { nom: 'Tous les tutoriels', href: '/tutoriels/', texte: 'Prenez en main Concors avec des étapes illustrées.' },
-      { nom: 'Créer un concours', href: '/tutoriels/concors/creer-un-concours/' },
-      { nom: 'Lancer une mêlée', href: '/tutoriels/concors/lancer-une-melee/' },
-      { nom: 'Corriger un score', href: '/tutoriels/concors/corriger-un-score/' }
+      { nom: 'Tous les tutoriels', href: '/tutoriels/', texte: 'Prenez en main Marca avec des étapes illustrées.' },
+      { nom: 'Créer un concours', href: '/tutoriels/marca/creer-un-concours/', texte: 'Choisissez votre formule, puis ouvrez les inscriptions.' },
+      { nom: 'Lancer une mêlée', href: '/tutoriels/marca/lancer-une-melee/', texte: 'Inscrivez les joueurs un par un et tirez leurs partenaires au sort.' },
+      { nom: 'Corriger un score', href: '/tutoriels/marca/corriger-un-score/', texte: 'Retrouvez la rencontre et vérifiez le résultat enregistré.' }
     ]
   },
   {
     titre: 'Organiser et s’informer',
     liens: [
       { nom: 'Tous les guides', href: '/guides/', texte: 'Préparez votre concours avec les guides du club.' },
-      { nom: 'Quelle formule choisir ?', href: '/guides/choisir-une-formule-de-concours/' },
-      { nom: 'Combien de terrains prévoir ?', href: '/guides/combien-de-terrains/' },
-      { nom: 'Feuille de concours à imprimer', href: '/guides/feuille-de-concours-4-parties/' },
-      { nom: 'Le blog', href: '/blog/', texte: 'Retrouvez les annonces de Concors et les conseils aux clubs.' }
+      { nom: 'Quelle formule choisir ?', href: '/guides/choisir-une-formule-de-concours/', texte: 'Comparez les formats selon le nombre d’équipes et le temps disponible.' },
+      { nom: 'Combien de terrains prévoir ?', href: '/guides/combien-de-terrains/', texte: 'Estimez combien de parties pourront se jouer en même temps.' },
+      { nom: 'Feuille de concours à imprimer', href: '/guides/feuille-de-concours-4-parties/', texte: 'Gardez une feuille prête pour noter les rencontres et les résultats de quatre tours.' },
+      { nom: 'Le blog', href: '/blog/', texte: 'Retrouvez les annonces de Marca et les conseils aux clubs.' }
     ]
   }
 ]
 
+const logiciels: Colonne[] = [
+  { titre: 'Gérer le concours', liens: organiser.liens.filter(({ nom }) => ['Inscriptions', 'Tirage au sort', 'Saisie des scores'].includes(nom)) },
+  { titre: 'Suivre les résultats', liens: partager.liens.slice(0, 3) },
+  { titre: formules.titre, liens: formules.liens.filter(({ nom }) => ['Concours en 4 parties', 'Poules et phase finale', 'Mêlée'].includes(nom)) }
+]
+
 export const rubriques: Rubrique[] = [
-  { id: 'logiciels', nom: 'Nos logiciels', entree: concors, colonnes: [organiser, partager, formules] },
+  { id: 'logiciels', nom: 'Nos logiciels', entree: marca, colonnes: logiciels },
   { id: 'ressources', nom: 'Ressources', entree: guideConcours, colonnes: ressources }
 ]
 export const apropos: Lien = { nom: 'À propos', href: '/a-propos/' }
@@ -132,7 +138,7 @@ export const legales: Lien[] = [
 ]
 
 const sections: Lien[] = [
-  concors,
+  marca,
   { nom: 'Règlement', href: '/reglement/' },
   { nom: 'Guides', href: '/guides/' },
   { nom: 'Tutoriels', href: '/tutoriels/' },

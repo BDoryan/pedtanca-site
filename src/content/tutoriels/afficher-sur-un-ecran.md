@@ -6,7 +6,7 @@ etape: "Pendant le concours"
 ordre: 12
 image: ../../assets/captures/ecran-public.png
 alt: "Écran public avec les parties en cours, en grands caractères"
-voir: ["/concors/ecran-public/", "/tutoriels/concors/suivre-sur-telephone/", "/tutoriels/concors/imprimer/"]
+voir: ["/marca/ecran-public/", "/tutoriels/marca/suivre-sur-telephone/", "/tutoriels/marca/imprimer/"]
 ---
 
 ## Brancher l’écran
@@ -25,7 +25,7 @@ Vous pouvez ouvrir les deux affichages en même temps, sur deux écrans.
 
 ## Rien ne s’ouvre ?
 
-Si rien ne s’ouvre dans le navigateur, regardez dans la barre d’adresse si une fenêtre a été bloquée. Autorisez son ouverture pour Concors, puis réessayez.
+Si rien ne s’ouvre dans le navigateur, regardez dans la barre d’adresse si une fenêtre a été bloquée. Autorisez son ouverture pour Marca, puis réessayez.
 
 ## Vérifier la lisibilité
 

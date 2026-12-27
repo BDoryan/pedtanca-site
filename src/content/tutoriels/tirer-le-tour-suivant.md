@@ -5,8 +5,8 @@ description: "Vérifiez les scores du tour, choisissez quand lancer les prochain
 etape: "Pendant le concours"
 ordre: 11
 image: ../../assets/captures/quatre-parties.png
-alt: "Tableau d’un concours dans Concors, avec plusieurs tours l’un sous l’autre"
-voir: ["/tutoriels/concors/imprimer/", "/tutoriels/concors/sauvegarder-un-concours/", "/concors/tirage-au-sort/"]
+alt: "Tableau d’un concours dans Marca, avec plusieurs tours l’un sous l’autre"
+voir: ["/tutoriels/marca/imprimer/", "/tutoriels/marca/sauvegarder-un-concours/", "/marca/tirage-au-sort/"]
 ---
 
 ## Tirer le tour suivant
@@ -18,7 +18,7 @@ voir: ["/tutoriels/concors/imprimer/", "/tutoriels/concors/sauvegarder-un-concou
 
 ## Faire une pause
 
-Vous pouvez laisser le panneau ouvert pendant la pause ou fermer Concors, puisque les résultats sont déjà enregistrés. Pour reprendre après fermeture, ouvrez **Continuer le concours** depuis le tableau de bord.
+Vous pouvez laisser le panneau ouvert pendant la pause ou fermer Marca, puisque les résultats sont déjà enregistrés. Pour reprendre après fermeture, ouvrez **Continuer le concours** depuis le tableau de bord.
 
 ## Terminer le concours
 

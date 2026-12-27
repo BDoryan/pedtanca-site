@@ -1,13 +1,13 @@
 ---
 titre: "Afficher le QR code du concours"
-titreGoogle: "Afficher le QR code pour suivre un concours | Tutoriel Concors"
+titreGoogle: "Afficher le QR code pour suivre un concours | Tutoriel Marca"
 nom: "Suivi sur téléphone"
 description: "Affichez le QR code du concours et expliquez aux joueurs comment suivre leurs rencontres et activer les notifications s’ils le souhaitent."
 etape: "Pendant le concours"
 ordre: 12.5
 image: ../../assets/captures/suivi-qr-code.png
 alt: "Fenêtre « Suivi sur téléphone » : le QR code, le bouton « Imprimer l’affiche » et le choix entre les numéros et les noms"
-voir: ["/concors/suivi-sur-telephone/", "/tutoriels/concors/afficher-sur-un-ecran/", "/concors/compte-en-ligne/"]
+voir: ["/marca/suivi-sur-telephone/", "/tutoriels/marca/afficher-sur-un-ecran/", "/marca/compte-en-ligne/"]
 ---
 
 Pour publier le suivi, connectez-vous à votre [compte PedTanca](/inscription/) depuis un appareil qui a accès à internet. Les joueurs pourront ensuite ouvrir la page avec leur téléphone, sans compte.

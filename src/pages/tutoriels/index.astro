@@ -7,12 +7,12 @@ import { parOrdre } from '../../data/pages'
 const tous = parOrdre(await getCollection('tutoriels'))
 const etapes = (['Avant le concours', 'Pendant le concours', 'Après le concours'] as const).map((nom) => ({
   nom,
-  pages: tous.filter((t) => t.data.etape === nom).map((t) => ({ href: `/tutoriels/concors/${t.id}/`, titre: t.data.titre, description: t.data.description, image: t.data.image }))
+  pages: tous.filter((t) => t.data.etape === nom).map((t) => ({ href: `/tutoriels/marca/${t.id}/`, titre: t.data.titre, description: t.data.description, image: t.data.image }))
 }))
 ---
-<Base titre="Tutoriels Concors : apprendre à gérer un concours de pétanque" description="Installer Concors, inscrire les équipes, saisir les scores, imprimer le classement : des tutoriels courts et illustrés, un geste à la fois." fil={[{ nom: 'Tutoriels', href: '/tutoriels/' }]}>
+<Base titre="Tutoriels Marca : apprendre à gérer un concours de pétanque" description="Installer Marca, inscrire les équipes, saisir les scores, imprimer le classement : des tutoriels courts et illustrés, un geste à la fois." fil={[{ nom: 'Tutoriels', href: '/tutoriels/' }]}>
   <header class="tete pile">
-    <h1>Prendre en main Concors</h1>
+    <h1>Prendre en main Marca</h1>
     <p class="chapo">Ces {tous.length} tutoriels vous accompagnent de la préparation du concours à la sauvegarde des résultats.</p>
     <Recherche label="Chercher un tutoriel" exemple="score, imprimer, retard…" groupes=".etape" un="tutoriel" plusieurs="tutoriels" />
   </header>

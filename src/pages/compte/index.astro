@@ -82,7 +82,7 @@ const rubriques = [
         </div>
       </div>
     </div>
-    <div id="parti" hidden><p>Merci d’avoir essayé PedTanca. Vous pouvez continuer à utiliser Concors sans compte.</p><p><a class="bouton" href="/">Revenir à l’accueil</a></p></div>
+    <div id="parti" hidden><p>Merci d’avoir essayé PedTanca. Vous pouvez continuer à utiliser Marca sans compte.</p><p><a class="bouton" href="/">Revenir à l’accueil</a></p></div>
     <noscript><p>Cette page a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
   </div>
 </Base>
@@ -134,13 +134,14 @@ const rubriques = [
   async function appareils() {
     const r = await appeler('/auth/list-sessions')
     if (!r.ok) { $('#appareils-retour').textContent = messageErreur(r); return }
-    const liste = r.donnees as { token: string; userAgent: string; updatedAt: string }[]
+    const liste = r.donnees as { token: string; userAgent: string | null; updatedAt: string }[]
     liste.sort((a, b) => Number(b.token === session) - Number(a.token === session) || b.updatedAt.localeCompare(a.updatedAt))
     $('#appareils').replaceChildren(...liste.map((s) => {
       const li = document.createElement('li')
       const texte = document.createElement('span')
       const nom = document.createElement('b')
-      nom.textContent = s.userAgent
+      const appareil = s.userAgent?.replace(/^Concors(?=,|$)/, 'Marca') || 'Appareil inconnu'
+      nom.textContent = appareil
       texte.append(nom, s.token === session ? 'Cet appareil' : `Utilisé le ${jour(s.updatedAt)}`)
       li.append(texte)
       if (s.token !== session) {
@@ -148,10 +149,10 @@ const rubriques = [
         bouton.className = 'bouton contour'
         bouton.type = 'button'
         bouton.textContent = 'Déconnecter'
-        bouton.ariaLabel = `Déconnecter ${s.userAgent}, utilisé le ${jour(s.updatedAt)}`
+        bouton.ariaLabel = `Déconnecter ${appareil}, utilisé le ${jour(s.updatedAt)}`
         bouton.addEventListener('click', async () => {
           const fin = await appeler('/auth/revoke-session', { token: s.token })
-          $('#appareils-retour').textContent = fin.ok ? `${s.userAgent} est déconnecté.` : messageErreur(fin)
+          $('#appareils-retour').textContent = fin.ok ? `${appareil} est déconnecté.` : messageErreur(fin)
           if (fin.ok) { li.remove(); $('#t-appareils').focus() }
         })
         li.append(bouton)

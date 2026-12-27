@@ -6,7 +6,7 @@ description: "Comparez les formules de concours de pétanque selon le nombre d�
 ordre: 2
 image: ../../assets/illustrations/classement.webp
 alt: "Un organisateur devant le classement d’un concours"
-voir: ["/concors/concours-en-4-parties/", "/guides/concours-par-poules/", "/guides/melee-ou-melee-tournante/"]
+voir: ["/marca/concours-en-4-parties/", "/guides/concours-par-poules/", "/guides/melee-ou-melee-tournante/"]
 ---
 
 Avant d’annoncer un concours, estimez le nombre d’équipes, le temps dont vous disposez et le nombre de terrains. Ces trois repères vous aideront à choisir une formule qui convient aux joueurs comme aux bénévoles.
@@ -25,14 +25,14 @@ Dans un concours en quatre parties, chaque équipe reste en jeu après une défa
 - **Pour** : personne ne rentre chez soi après une défaite, et l’heure de fin est facile à prévoir.
 - **Contre** : il n’y a pas de finale, et il faut un terrain pour deux équipes à chaque tour.
 
-Vous pouvez garder le même principe en jouant trois ou cinq tours. Le guide du [concours en quatre parties](/concors/concours-en-4-parties/) vous aide à estimer le nombre de rencontres.
+Vous pouvez garder le même principe en jouant trois ou cinq tours. Le guide du [concours en quatre parties](/marca/concours-en-4-parties/) vous aide à estimer le nombre de rencontres.
 
 ## Les poules et la phase finale
 
 Les équipes commencent dans des poules de trois ou quatre, puis les qualifiées poursuivent dans un tableau à élimination jusqu’à la finale.
 
 - **Pour** : chaque équipe joue au moins deux parties, et le concours finit en beauté.
-- **Contre** : les équipes éliminées s’ennuient, sauf si vous ajoutez un [concours B](/concors/concours-b/). La journée est aussi plus longue pour les finalistes.
+- **Contre** : les équipes éliminées s’ennuient, sauf si vous ajoutez un [concours B](/marca/concours-b/). La journée est aussi plus longue pour les finalistes.
 
 [En savoir plus](/guides/concours-par-poules/)
 
@@ -43,7 +43,7 @@ Les équipes commencent dans des poules de trois ou quatre, puis les qualifiées
 - **Pour** : c’est la formule la plus rapide, et il faut de moins en moins de terrains.
 - **Contre** : la moitié des équipes ne joue qu’une partie. Il faut presque toujours un second concours pour elles.
 
-Concors ne gère pas encore l’élimination directe sans poules.
+Marca ne gère pas encore l’élimination directe sans poules.
 
 ## La mêlée
 
@@ -56,4 +56,4 @@ Il y a [deux sortes de mêlée](/guides/melee-ou-melee-tournante/).
 
 ## Tête-à-tête, doublette ou triplette ?
 
-Le nombre de terrains disponibles peut trancher le choix de la formation. Pour 48 joueurs, il faut 24 terrains en [tête-à-tête](/concors/tete-a-tete/), 12 en [doublette](/concors/doublette/) et 8 en [triplette](/concors/triplette/) si toutes les rencontres commencent ensemble.
+Le nombre de terrains disponibles peut trancher le choix de la formation. Pour 48 joueurs, il faut 24 terrains en [tête-à-tête](/marca/tete-a-tete/), 12 en [doublette](/marca/doublette/) et 8 en [triplette](/marca/triplette/) si toutes les rencontres commencent ensemble.

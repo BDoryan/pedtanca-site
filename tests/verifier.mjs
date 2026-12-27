@@ -204,7 +204,7 @@ async function statistiques() {
   await bandeau.getByRole('button', { name: 'Refuser' }).click()
   const dateRefus = await page.evaluate(() => Date.now())
   await page.mouse.click(180, 90)
-  await page.goto(base + '/concors/'); await pause()
+  await page.goto(base + '/marca/'); await pause()
   verifier(replays.every((r) => r.properties.$snapshot_data.every((e) => e.timestamp <= dateRefus)), 'replay : une action postérieure au refus figure dans un enregistrement')
   verifier(vues.length === 2 && configurations === avantPagesPrivees && !(await bandeau.isVisible()), 'statistiques : un envoi part après le refus')
   verifier(await page.evaluate(() => !localStorage.getItem('pedtanca:analytics-id')), 'statistiques : l’identifiant survit au refus')
@@ -217,9 +217,9 @@ const tutoriels = async (page, nom) => {
   verifier(await page.getByRole('link', { name: /^Imprimer une feuille/ }).isVisible() && !(await page.getByRole('link', { name: 'Créer un concours', exact: true }).first().isVisible()), `${nom} : la recherche ne filtre pas`)
 }
 const pages = [
-  '/', '/concors/', '/concors/melee-tournante/', '/concors/telecharger/', '/concors/faq/', '/reglement/', '/reglement/boule-nulle/',
+  '/', '/marca/', '/marca/melee-tournante/', '/marca/telecharger/', '/marca/faq/', '/reglement/', '/reglement/boule-nulle/',
   '/reglement/nombre-de-boules-et-de-joueurs/', '/reglement/lexique/', '/guides/', '/guides/combien-de-terrains/', '/guides/feuille-de-concours-4-parties/',
-  '/tutoriels/', '/tutoriels/concors/sauvegarder-un-concours/', '/blog/', '/blog/comprendre-le-classement/', '/a-propos/', '/open-source/',
+  '/tutoriels/', '/tutoriels/marca/sauvegarder-un-concours/', '/blog/', '/blog/comprendre-le-classement/', '/a-propos/', '/open-source/',
   '/contact/', '/signaler/', '/newsletter/', '/connexion/', '/inscription/', '/mot-de-passe-oublie/', '/nouveau-mot-de-passe/', '/confidentialite/', '/adresse-inconnue/'
 ]
 const taches = [

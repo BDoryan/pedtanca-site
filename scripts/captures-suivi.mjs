@@ -1,6 +1,6 @@
 // Captures du suivi sur téléphone, du compte et des réglages des parties, avec des joueurs inventés.
-// node scripts/captures-suivi.mjs <copie de Concors compilée avec « npm run build:web »>
-// Rien ne sort de l'ordinateur : l'API est remplacée par celle des tests de Concors, et l'adresse du logiciel par la copie.
+// node scripts/captures-suivi.mjs <copie de Marca compilée avec « npm run build:web »>
+// Rien ne sort de l'ordinateur : l'API est remplacée par celle des tests de Marca, et l'adresse du logiciel par la copie.
 import { existsSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'

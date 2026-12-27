@@ -6,7 +6,7 @@ description: "Répartissez l’accueil, la saisie des scores et les terrains ent
 ordre: 8
 image: ../../assets/illustrations/benevoles.webp
 alt: "Deux bénévoles à la table de marque"
-voir: ["/guides/preparer-la-table-de-marque/", "/guides/organiser-un-concours-de-petanque/", "/concors/scores/"]
+voir: ["/guides/preparer-la-table-de-marque/", "/guides/organiser-un-concours-de-petanque/", "/marca/scores/"]
 ---
 
 Au moment où les scores commencent à arriver, une autre équipe peut chercher son terrain pendant que le téléphone sonne. En répartissant les tâches avant le tirage, vous éviterez que toutes les questions arrivent au même bénévole.

@@ -3,10 +3,10 @@ import { site } from './site'
 interface Fichier { name: string; browser_download_url: string; size: number }
 interface Version { tag_name: string; published_at: string; assets: Fichier[] }
 
-/** Dernière version publiée de Concors, lue sur GitHub à la construction du site. Sans réseau, les boutons mènent à la page des versions. */
+/** Dernière version publiée de Marca, lue sur GitHub à la construction du site. Sans réseau, les boutons mènent à la page des versions. */
 async function lire(): Promise<Version | null> {
   try {
-    const reponse = await fetch('https://api.github.com/repos/BDoryan/pedtanca-concors/releases/latest', {
+    const reponse = await fetch('https://api.github.com/repos/BDoryan/pedtanca-marca/releases/latest', {
       signal: AbortSignal.timeout(8000),
       // Dans la pipeline, GitHub limite vite les lectures anonymes.
       headers: process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
@@ -14,7 +14,7 @@ async function lire(): Promise<Version | null> {
     if (!reponse.ok) throw new Error(String(reponse.status))
     return await reponse.json()
   } catch (erreur) {
-    console.warn('Version de Concors non lue sur GitHub :', erreur)
+    console.warn('Version de Marca non lue sur GitHub :', erreur)
     return null
   }
 }

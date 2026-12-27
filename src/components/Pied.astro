@@ -2,10 +2,10 @@
 import logo from '../assets/marque/logo-horizontal-blanc.svg?url'
 import Newsletter from './Newsletter.astro'
 import { site } from '../data/site'
-import { concors, formules, decouvrir, guideConcours, apropos, contact, signaler, openSource, legales } from '../data/navigation'
+import { marca, formules, decouvrir, guideConcours, apropos, contact, signaler, openSource, legales } from '../data/navigation'
 
 const colonnes = [
-  { titre: 'Concors', liens: [{ ...concors, nom: 'Présentation' }, decouvrir[0], ...formules.liens.slice(0, 2), decouvrir.at(-1)!] },
+  { titre: 'Marca', liens: [{ ...marca, nom: 'Présentation' }, decouvrir[0], ...formules.liens.slice(0, 2), decouvrir.at(-1)!] },
   { titre: 'Pétanque', liens: [{ ...guideConcours, nom: 'Organiser un concours' }, { nom: 'Tous les guides', href: '/guides/' }, { nom: 'Tutoriels', href: '/tutoriels/' }, { nom: 'Blog', href: '/blog/' }, { nom: 'Flux RSS', href: '/rss.xml' }] },
   { titre: 'PedTanca', liens: [apropos, openSource, contact, signaler, { nom: 'Code source sur GitHub', href: site.codeSite }] }
 ]

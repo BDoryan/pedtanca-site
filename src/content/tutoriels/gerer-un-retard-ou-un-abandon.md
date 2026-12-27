@@ -1,13 +1,13 @@
 ---
 titre: "Ajouter une équipe en retard, ou signaler un abandon"
-titreGoogle: "Équipe en retard ou abandon : que faire dans Concors"
+titreGoogle: "Équipe en retard ou abandon : que faire dans Marca"
 nom: "Retard et abandon"
-description: "Inscrivez une équipe arrivée après le tirage ou signalez un abandon depuis la vue Participants de Concors."
+description: "Inscrivez une équipe arrivée après le tirage ou signalez un abandon depuis la vue Participants de Marca."
 etape: "Pendant le concours"
 ordre: 10
 image: ../../assets/captures/fiche-equipe.png
-alt: "Fiche d’une équipe dans Concors, avec le bouton « Abandon de l’équipe » et ses résultats"
-voir: ["/concors/retards-abandons-erreurs/", "/guides/nombre-impair-d-equipes/", "/tutoriels/concors/corriger-un-score/"]
+alt: "Fiche d’une équipe dans Marca, avec le bouton « Abandon de l’équipe » et ses résultats"
+voir: ["/marca/retards-abandons-erreurs/", "/guides/nombre-impair-d-equipes/", "/tutoriels/marca/corriger-un-score/"]
 ---
 
 ## Une équipe arrive en retard
@@ -25,7 +25,7 @@ Une fois le tirage des poules effectué, leur composition est fixée.
 1. En haut, cliquez sur **Participants**, puis choisissez l’équipe.
 2. Cliquez sur **Abandon de l’équipe** et confirmez.
 
-Si elle avait une partie en cours, son adversaire gagne d’office, au [score prévu par le réglage du concours](/concors/score-et-duree/). Vous pouvez ensuite corriger ce score si les joueurs s’étaient mis d’accord autrement.
+Si elle avait une partie en cours, son adversaire gagne d’office, au [score prévu par le réglage du concours](/marca/score-et-duree/). Vous pouvez ensuite corriger ce score si les joueurs s’étaient mis d’accord autrement.
 
 ## À la mêlée tournante
 

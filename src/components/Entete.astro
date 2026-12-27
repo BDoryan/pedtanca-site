@@ -1,16 +1,15 @@
 ---
 import { Picture } from 'astro:assets'
 import logo from '../assets/marque/logo-horizontal-graphite.svg?url'
-import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
-import capture from '../assets/captures/poules.png'
+import logoMarca from '../assets/marque/marca-logo-graphite.svg?url'
 import guide from '../assets/illustrations/concours.webp'
-import { compte, connexion, rubriques, partager, equipes, decouvrir, apropos, contact, concors, guideConcours } from '../data/navigation'
-import { fr } from '../data/site'
+import { compte, connexion, rubriques, apropos, contact, marca, guideConcours } from '../data/navigation'
+import { fr, site } from '../data/site'
 
 const ici = Astro.url.pathname
 const dans = (href: string) => ici.startsWith(href)
 const actives: Record<string, boolean> = {
-  logiciels: dans('/concors/'),
+  logiciels: dans('/marca/'),
   ressources: dans('/guides/') || dans('/tutoriels/') || dans('/blog/')
 }
 ---
@@ -31,11 +30,10 @@ const actives: Record<string, boolean> = {
             <div class:list={['panneau', rubrique.id]} id={`panneau-${rubrique.id}`}>
               <div class="grille">
                 {rubrique.id === 'logiciels' ? (
-                  <a class="carte" href={concors.href}>
-                    <img class="produit" src={logoConcors} alt="Concors, logiciel de concours de pétanque" width="240" height="42" />
-                    <Picture src={capture} formats={['avif', 'webp']} widths={[360, 720]} sizes="360px" alt="" loading="lazy" />
-                    <span class="mot">Gérez vos concours de pétanque avec un logiciel gratuit.</span>
-                    <span class="appel">Découvrir Concors</span>
+                  <a class="carte" href={marca.href}>
+                    <img class="produit" src={logoMarca} alt="Marca, logiciel de concours de pétanque" width="240" height="45" />
+                    <span class="mot">Organisez vos concours de pétanque, des inscriptions au classement.</span>
+                    <span class="appel">Découvrir Marca</span>
                   </a>
                 ) : (
                   <a class="carte" href={guideConcours.href}>
@@ -51,23 +49,21 @@ const actives: Record<string, boolean> = {
                       {colonne.liens.map((lien) => (
                         <li>
                           <a href={lien.href} aria-current={ici === lien.href ? 'page' : undefined}>
-                            <span><b>{fr(lien.nom)}</b>{lien.texte && <small>{fr(lien.texte)}</small>}</span>
+                            <span><b>{fr(lien.nom)}</b>{rubrique.id === 'ressources' && lien.texte && <small>{fr(lien.texte)}</small>}</span>
                           </a>
                         </li>
                       ))}
                     </ul>
-                    {colonne === partager && (
-                      <>
-                        <p class="titre second" id="taille-equipes">Taille des équipes</p>
-                        <ul class="ligne" aria-labelledby="taille-equipes">{equipes.map((l) => <li><a href={l.href}><b>{l.nom}</b></a></li>)}</ul>
-                      </>
-                    )}
                   </div>
                 ))}
               </div>
-              <ul class="bas">
-                {rubrique.id === 'logiciels' && decouvrir.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}
-              </ul>
+              {rubrique.id === 'logiciels' && (
+                <ul class="bas">
+                  <li><a href={site.appMarca}>Ouvrir Marca en ligne</a></li>
+                  <li><a href="/marca/telecharger/">Télécharger Marca</a></li>
+                  <li><a href="/marca/faq/">Questions fréquentes</a></li>
+                </ul>
+              )}
             </div>
           </li>
         ))}
@@ -121,6 +117,7 @@ const actives: Record<string, boolean> = {
       const etat = !ouvert(onglet)
       fermerPanneaux(onglet)
       onglet.ariaExpanded = String(etat)
+      if (etat && mobile.matches) onglet.scrollIntoView({ block: 'start' })
     })
   }
   document.addEventListener('keydown', (e) => {
@@ -161,27 +158,24 @@ const actives: Record<string, boolean> = {
   .connexion { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 2px solid var(--graphite); border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; transition: background-color .18s, color .18s; }
   .connexion:hover, .connexion[aria-current] { background: var(--graphite); color: var(--blanc); }
 
-  .panneau { display: none; }
+  .panneau { display: none; border-radius: 0; }
   .onglet[aria-expanded='true'] + .panneau { display: block; }
   :global(html:not(.js)) .rubrique:focus-within .panneau, :global(html:not(.js)) .rubrique:hover .panneau { display: block; }
   .grille { display: grid; gap: 28px clamp(24px, 3vw, 48px); }
-  .carte { display: grid; align-content: start; gap: 12px; padding: 18px; border-radius: var(--rayon); background: var(--perle); text-decoration: none; }
-  .carte :global(img) { width: 100%; border-radius: 8px; }
-  .carte .produit { width: 200px; border-radius: 0; margin-bottom: 4px; }
+  .carte { display: grid; align-content: start; gap: 12px; padding: 18px; background: var(--perle); text-decoration: none; }
+  .carte :global(img) { width: 100%; }
+  .carte .produit { width: 200px; margin-bottom: 4px; }
   .carte :global(picture img) { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
   .carte .mot { color: var(--texte); font-size: 16px; line-height: 1.45; }
   .carte .appel { font-weight: 700; font-size: 18px; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
   .carte:hover .appel { text-decoration-color: var(--menthe); }
   .titre { color: var(--texte); font-size: 16px; padding: 0 12px 8px; }
-  .colonne li a { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 7px 12px; border-radius: 10px; text-decoration: none; line-height: 1.3; }
+  .colonne li a { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 7px 12px; text-decoration: none; line-height: 1.3; }
   .colonne li a:hover { background: var(--perle-claire); }
   .colonne li a:hover b { text-decoration: underline; text-decoration-color: var(--menthe); }
   .colonne b { display: block; font-size: 17px; }
   .colonne small { display: block; margin-top: 2px; font-size: 15px; color: var(--texte); }
   .colonne :global(svg) { flex: none; width: 40px; height: 40px; }
-  .second { margin-top: 18px; padding-bottom: 0; }
-  .ligne { display: flex; flex-wrap: wrap; }
-  .bas:empty { display: none; }
   .bas { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--filet); }
   .bas a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; text-decoration: none; }
   .bas a:hover { text-decoration: underline; text-decoration-color: var(--menthe); }
@@ -196,7 +190,7 @@ const actives: Record<string, boolean> = {
   }
   @media (min-width: 1024px) {
     .panneau { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--entete)); overflow-y: auto; padding: 30px var(--marge) 18px; background: var(--blanc); border-block: 1px solid var(--filet); box-shadow: 0 30px 50px -30px rgb(27 29 33 / .4); }
-    .grille { grid-template-columns: 320px repeat(3, minmax(0, 1fr)); }
+    .logiciels .grille { grid-template-columns: minmax(220px, 280px) repeat(3, minmax(0, 1fr)); }
     .ressources .grille { grid-template-columns: 380px repeat(2, minmax(0, 1fr)); }
   }
 
@@ -225,7 +219,8 @@ const actives: Record<string, boolean> = {
     .panneau { padding: 4px 0 24px; }
     .colonne li a { padding-inline: 0; min-height: 52px; }
     .titre { padding-inline: 0; }
-    .ligne { gap: 0 28px; }
+    .logiciels .grille { row-gap: 16px; }
+    .logiciels .colonne li a { min-height: 44px; }
     .carte :global(picture img) { aspect-ratio: 16 / 8; }
   }
   @media (min-width: 640px) and (max-width: 1023px) {
