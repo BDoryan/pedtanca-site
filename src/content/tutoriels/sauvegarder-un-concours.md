@@ -2,7 +2,7 @@
 titre: "Sauvegarder un concours et le retrouver ailleurs"
 titreGoogle: "Sauvegarder et restaurer un concours dans Concors"
 nom: "Sauvegarder"
-description: "Garder une copie de votre concours, avec ou sans compte, le reprendre sur un autre ordinateur et éviter de le perdre en nettoyant son navigateur."
+description: "Gardez une copie de votre concours pour le retrouver sur un autre appareil ou le restaurer à partir d’un fichier de sauvegarde."
 etape: "Après le concours"
 ordre: 14
 image: ../../assets/captures/sauvegarde.png
@@ -10,15 +10,15 @@ alt: "Menu de Concors avec le bouton « Restaurer » et, à côté du concours, 
 voir: ["/concors/hors-ligne/", "/tutoriels/concors/imprimer/", "/confidentialite/"]
 ---
 
-Concors enregistre tout au fur et à mesure, sur votre appareil. Une sauvegarde est une copie de plus, à garder ailleurs.
+Vos modifications sont enregistrées au fil du concours sur l’appareil que vous utilisez. Une copie conservée ailleurs vous permettra de reprendre le travail sur un autre appareil si nécessaire.
 
 ## Le plus simple : se connecter à un compte
 
-1. En bas du menu, cliquez sur **Se connecter**. Pas encore de compte ? [Créez-le gratuitement](/inscription/).
+1. En bas du menu, cliquez sur **Se connecter**. Vous pouvez [créer un compte gratuit](/inscription/) si vous n’en avez pas encore.
 2. Saisissez votre adresse e-mail et votre mot de passe.
 3. Attendez la mention **Enregistré en ligne** à côté de votre concours.
 
-Connectez-vous ensuite avec le même compte sur l’autre appareil : vos concours y arrivent. La copie se fait toute seule à chaque changement. [Comment ça marche](/concors/compte-en-ligne/)
+Après avoir vérifié que la copie est en ligne, ouvrez le même compte sur l’autre appareil pour retrouver le concours. Consultez le [fonctionnement de la copie en ligne](/concors/compte-en-ligne/) si vous souhaitez savoir quand elle est actualisée.
 
 Sans compte, suivez les étapes ci-dessous.
 
@@ -26,9 +26,9 @@ Sans compte, suivez les étapes ci-dessous.
 
 1. Dans le menu, repérez votre concours sous **Vos concours**.
 2. Cliquez sur l'icône de téléchargement, à côté de son nom.
-3. Un fichier qui finit par `.pedtanca.json` arrive dans vos téléchargements. Copiez-le sur une clé USB ou envoyez-le-vous par mail.
+3. Repérez le fichier `.pedtanca.json` dans vos téléchargements et gardez-le sur une clé USB ou dans votre messagerie.
 
-La copie contient les équipes, les tirages et les scores saisis jusque-là. Refaites-en une après le dernier score.
+La copie reprend les équipes, les tirages et les scores saisis au moment de l’export. Refaites une sauvegarde après le dernier résultat si vous souhaitez garder le concours complet.
 
 ## Dans un navigateur : la restaurer
 
@@ -36,11 +36,11 @@ La copie contient les équipes, les tirages et les scores saisis jusque-là. Ref
 2. Cliquez sur **Restaurer**, à côté de **Vos concours**, et choisissez le fichier.
 3. Vérifiez le nombre d'équipes et le dernier score avant de continuer.
 
-Si le concours existe déjà, Concors en crée une copie. L'original n'est pas touché.
+Si un concours identique est déjà présent sur l’appareil, la restauration crée une copie et conserve l’original.
 
 ## Avec la version installée
 
-Elle n'a pas encore ces boutons. Fermez Concors, puis copiez le dossier `contests` :
+La version installée utilise un dossier local. Fermez Concors avant de copier le dossier `contests` à l’emplacement indiqué pour votre système.
 
 | Système | Où le trouver |
 | --- | --- |

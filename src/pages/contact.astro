@@ -4,8 +4,8 @@ import Formulaire from '../components/Formulaire.astro'
 import { contact } from '../data/navigation'
 import { site } from '../data/site'
 ---
-<Ecrire titre="Contacter PedTanca" description="Une question sur PedTanca ou sur Concors, une proposition de votre club ou de votre comité ? Écrivez-nous avec ce formulaire." fil={[contact]} h1="Écrivez-nous" merci="Nous vous répondrons à l’adresse e-mail que vous avez indiquée.">
-  <Fragment slot="chapo">Tout est lu. Pour un problème avec Concors ou une idée, passez plutôt par <a href="/signaler/">le signalement</a>.</Fragment>
+<Ecrire titre="Contacter PedTanca" description="Utilisez ce formulaire pour poser une question sur PedTanca ou Concors, ou pour nous transmettre une proposition de votre club." fil={[contact]} h1="Écrivez-nous" merci="Nous vous répondrons à l’adresse e-mail que vous avez indiquée.">
+  <Fragment slot="chapo">Vous pouvez nous écrire à propos de PedTanca ou d’un projet de club. Pour un problème dans Concors ou une suggestion d’amélioration, utilisez <a href="/signaler/">le formulaire de signalement</a>.</Fragment>
   <Formulaire nom="Contact" chemin="/messages/contact" bouton="Envoyer le message" merci="Merci, votre message est bien arrivé." secours={{ texte: 'Vous pouvez aussi écrire sur GitHub (nouvel onglet)', href: site.codeSite + '/issues' }}>
     <div class="gauche">
       <div class="champ"><label for="sujet">Sujet</label><input id="sujet" name="sujet" maxlength="200" required data-vide="Indiquez le sujet de votre message." aria-describedby="sujet-erreur" /><p class="erreur" id="sujet-erreur"></p></div>

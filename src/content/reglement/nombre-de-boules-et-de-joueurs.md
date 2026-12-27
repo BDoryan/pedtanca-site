@@ -2,7 +2,7 @@
 titre: "Combien de boules et de joueurs à la pétanque ?"
 titreGoogle: "Nombre de boules par joueur à la pétanque : la règle"
 nom: "Boules et joueurs"
-description: "3 boules en tête-à-tête et en doublette, 2 en triplette : les équipes possibles, l’ordre de jeu et les remplacements, expliqués simplement."
+description: "Le nombre de boules dépend de la formation. Retrouvez aussi l’ordre de jeu et les règles de remplacement d’un partenaire."
 ordre: 5
 dessin: "joueurs"
 voir: ["/reglement/points-et-mesure/", "/reglement/boules-homologuees/", "/concors/doublette/"]
@@ -10,7 +10,7 @@ voir: ["/reglement/points-et-mesure/", "/reglement/boules-homologuees/", "/conco
 
 ## Combien de boules chaque joueur a-t-il ?
 
-Trois boules en tête-à-tête et en doublette, deux boules en triplette.
+Chaque joueur dispose de trois boules en tête-à-tête et en doublette, et de deux boules en triplette.
 
 | Formation | Joueurs par équipe | Boules par joueur | Boules par équipe |
 | --- | --- | --- | --- |
@@ -22,9 +22,9 @@ Trois boules en tête-à-tête et en doublette, deux boules en triplette.
 
 ## Peut-on jouer à 2 contre 3 ?
 
-Pas en compétition officielle : le règlement n’autorise aucune autre formation que ces trois-là.
+En compétition officielle, seules les trois formations du tableau sont autorisées.
 
-En amical, c’est très courant. L’équipe de trois joue 2 boules chacun, celle de deux en joue 3 : chaque camp a ainsi 6 boules.
+Dans un concours amical qui oppose ces deux formations, les trois joueurs d’une triplette peuvent jouer deux boules chacun et ceux de la doublette trois. Chaque équipe joue alors six boules.
 
 *Article 1*
 
@@ -38,7 +38,7 @@ Le joueur qui a lancé le but n’est pas obligé de jouer cette première boule
 
 ## À qui est-ce de jouer ensuite ?
 
-À l’équipe qui n’a pas le point. Elle joue jusqu’à le reprendre, ou jusqu’à ne plus avoir de boules.
+L’équipe qui n’a pas le point joue jusqu’à le reprendre ou jusqu’à ce qu’elle ait épuisé ses boules.
 
 *Article 16*
 
@@ -56,7 +56,7 @@ Si cela se reproduit dans la même partie, votre boule est annulée.
 
 ## Peut-on remplacer un joueur ?
 
-Seulement avant l’annonce officielle du début de la compétition. Le remplaçant ne doit pas déjà être inscrit dans une autre équipe.
+Un remplacement est possible avant l’annonce officielle du début de la compétition si le remplaçant n’est pas déjà inscrit dans une autre équipe.
 
 On peut remplacer un joueur en doublette, et un ou deux en triplette.
 

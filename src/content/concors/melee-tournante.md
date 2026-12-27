@@ -2,25 +2,23 @@
 titre: "La mêlée tournante : de nouveaux partenaires à chaque tour"
 titreGoogle: "Mêlée tournante à la pétanque : logiciel gratuit | Concors"
 nom: "Mêlée tournante"
-description: "Les équipes changent à chaque tour et le classement se fait par joueur. Concors évite de remettre ensemble les mêmes partenaires."
+description: "Concors renouvelle les équipes à chaque tour et garde les résultats de chaque joueur pour établir le classement individuel."
 image: ../../assets/captures/melee-tournante.png
 alt: "Mêlée tournante dans Concors : quatre parties terminées au premier tour, puis de nouvelles équipes au deuxième"
 voir: ["/concors/melee/", "/guides/melee-ou-melee-tournante/", "/tutoriels/concors/lancer-une-melee/"]
 ---
 
-À la mêlée tournante, on ne gagne pas avec un bon partenaire : on gagne en jouant bien avec tout le monde. En fin de journée, chacun a parlé à la moitié du club.
+La mêlée tournante permet aux joueurs de faire équipe avec plusieurs partenaires au cours de la journée. Chacun retrouve ses propres résultats à la fin, quelle que soit la composition de ses équipes successives.
 
 ## Ce qui change à chaque tour
 
-Concors forme de nouvelles équipes à chaque tirage. Il évite de remettre ensemble les mêmes partenaires et, si possible, de vous faire retrouver les mêmes adversaires.
-
-Sur le papier, c’est un casse-tête dès le troisième tour. Ici, c’est un clic.
+Lors de chaque tirage, Concors cherche de nouvelles combinaisons pour éviter de réunir les mêmes partenaires et, dans la mesure du possible, de faire rejouer les mêmes adversaires.
 
 ## Un classement par joueur
 
 Chaque joueur garde les résultats des équipes où il est passé. S’il gagne 13 à 8 avec Paul, puis perd 9 à 13 avec Lina, il a une victoire et une différence de +1.
 
-Le vainqueur est une personne, pas une équipe. Pensez-y pour les récompenses.
+Puisque le classement est individuel, prévoyez les récompenses par joueur.
 
 ## Les imprévus se gèrent mieux
 
@@ -29,4 +27,4 @@ Le vainqueur est une personne, pas une équipe. Pensez-y pour les récompenses.
 
 ## Pour qui ?
 
-C’est la formule idéale des vendredis au club, des journées d’accueil et des rencontres d’entreprise. Il faut au moins 8 joueurs. Elle n’est pas compatible avec les poules, qui ont besoin d’équipes fixes.
+Cette formule convient aux rencontres où vous souhaitez faire jouer ensemble des personnes qui se connaissent peu. Il faut au moins huit inscrits. Les poules demandent des équipes fixes, ce qui exclut de changer les partenaires à chaque tour.

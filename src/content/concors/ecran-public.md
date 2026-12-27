@@ -2,13 +2,13 @@
 titre: "Un écran pour les joueurs, à la buvette"
 titreGoogle: "Afficher un concours de pétanque sur un écran | Concors"
 nom: "Écran public"
-description: "Affichez les parties en cours ou le classement en grand sur une télévision. Les joueurs se renseignent seuls, vous restez à votre table."
+description: "Affichez les rencontres ou le classement sur un deuxième écran pour que les joueurs retrouvent leur partie sans passer par la table de marque."
 image: ../../assets/captures/ecran-public.png
 alt: "Écran public de Concors : les parties en cours en grands caractères, avec les numéros d’équipe et les noms"
 voir: ["/concors/suivi-sur-telephone/", "/tutoriels/concors/afficher-sur-un-ecran/", "/concors/impression/"]
 ---
 
-Au début d’un tour, dix personnes viennent poser la même question. Un écran bien placé y répond à votre place.
+Lorsque le tirage est prêt, les joueurs peuvent retrouver leur adversaire et leur terrain sur un écran près de la buvette. Les bénévoles gardent ainsi leur tableau de travail disponible pour les inscriptions et les scores.
 
 ## Deux affichages, au choix
 
@@ -21,15 +21,15 @@ Vous choisissez aussi **par équipe** ou **par joueur**. Par joueur, chacun cher
 
 ## Votre écran de travail reste privé
 
-L’écran public est une fenêtre à part. Vous la glissez sur la télévision, et vous gardez le tableau de gestion devant vous. Les joueurs ne voient ni vos clics, ni vos hésitations.
+L’affichage s’ouvre dans une fenêtre séparée que vous pouvez déplacer sur la télévision. Pendant que les joueurs la consultent, vous continuez à travailler sur le tableau de Concors.
 
 ## Le matériel nécessaire
 
-Une télévision ou un vidéoprojecteur, et le câble pour le brancher à l’ordinateur. Il n’y a besoin ni d’internet, ni de Wi-Fi : tout se passe sur votre appareil.
+Une télévision ou un vidéoprojecteur relié à l’ordinateur par un câble suffit. Comme l’affichage fonctionne sur votre appareil, vous pouvez l’utiliser même sans connexion internet.
 
 ## Et sur leur téléphone
 
-Les joueurs peuvent aussi suivre le concours sans regarder la télévision. Affichez le QR code du [suivi sur téléphone](/concors/suivi-sur-telephone/) : chacun choisit son équipe et voit où il joue. Pour cela, il faut internet.
+Avec une connexion internet, vous pouvez proposer en plus le [suivi sur téléphone](/concors/suivi-sur-telephone/). Les joueurs scannent le QR code et sélectionnent leur équipe pour retrouver leur terrain et leur rencontre.
 
 ## Pas de télévision ?
 

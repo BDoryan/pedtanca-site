@@ -1,7 +1,7 @@
 ---
 titre: "Lancer une mêlée ou une mêlée tournante"
 nom: "Lancer une mêlée"
-description: "Inscrire les joueurs un par un, comprendre les équipes annoncées et choisir entre partenaires fixes et partenaires qui changent."
+description: "Inscrivez les joueurs individuellement et laissez Concors tirer les équipes, une seule fois ou au début de chaque tour."
 etape: "Avant le concours"
 ordre: 5
 image: ../../assets/captures/inscriptions-melee.png
@@ -16,23 +16,23 @@ voir: ["/guides/melee-ou-melee-tournante/", "/concors/melee/", "/tutoriels/conco
 3. Pour changer de partenaires à chaque tour, activez **Changer les équipes à chaque tour**.
 4. Choisissez **Doublette** ou **Triplette**, puis créez le concours.
 
-L’option pour changer d’équipe n’apparaît pas avec les poules.
+Les poules demandent des équipes fixes, c’est pourquoi l’option de renouvellement des partenaires y est indisponible.
 
 ## Inscrire les joueurs
 
 1. Tapez un nom dans **Nom du joueur**.
-2. Appuyez sur **Entrée**. Le champ se vide, prêt pour le suivant.
+2. Validez avec **Entrée** pour vider le champ et saisir le joueur suivant.
 
 ## Lire l’annonce des équipes
 
-Dès 8 joueurs, Concors indique ce que formera le tirage. Avec 17 joueurs en doublette, vous lirez 7 doublettes et 1 triplette. Le nombre d’équipes est toujours pair, donc personne n’attend au premier tour.
+À partir de huit inscrits, Concors annonce les équipes que le tirage pourra former. Avec dix-sept joueurs en doublette, par exemple, il indique sept doublettes et une triplette pour que toutes les équipes aient un adversaire au premier tour.
 
 ## Démarrer
 
 1. Cliquez sur **Démarrer le concours**.
-2. Imprimez aussitôt la feuille des rencontres : les joueurs y sont classés par ordre alphabétique.
+2. Imprimez la feuille des rencontres pour que chacun retrouve son équipe en cherchant son nom dans l’ordre alphabétique.
 3. Laissez-leur quelques minutes pour trouver leurs partenaires.
 
 ## Pendant une mêlée tournante
 
-Le bouton **Joueur en retard** ajoute quelqu’un au prochain tirage. Pour un départ, ouvrez la vue **Participants**, choisissez la personne, puis **Abandon du joueur**. Il doit rester au moins quatre joueurs.
+Pour inscrire une personne au prochain tirage, utilisez **Joueur en retard**. Pour un départ, sélectionnez la personne dans **Participants**, puis choisissez **Abandon du joueur**. Il doit rester au moins quatre joueurs.

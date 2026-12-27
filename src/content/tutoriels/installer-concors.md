@@ -2,7 +2,7 @@
 titre: "Installer Concors sur un ordinateur ou une tablette"
 titreGoogle: "Installer Concors sur Windows, Mac, Linux ou tablette"
 nom: "Installer Concors"
-description: "Choisissez entre la version en ligne et la version à installer, puis vérifiez que Concors s’ouvre bien avant le jour du concours."
+description: "Ouvrez Concors dans votre navigateur ou installez-le sur Windows, macOS, Linux ou tablette en suivant les étapes adaptées à votre appareil."
 etape: "Avant le concours"
 ordre: 1
 image: ../../assets/illustrations/essai.webp
@@ -12,10 +12,10 @@ voir: ["/tutoriels/concors/faire-un-concours-d-essai/", "/concors/telecharger/",
 
 ## Choisir sa version
 
-- **En ligne** : rien à installer. Idéal pour découvrir Concors ou pour une tablette.
-- **Installée** : elle s’ouvre toujours sans internet. Idéale pour l’ordinateur du club.
+- **En ligne**, vous pouvez ouvrir Concors directement dans le navigateur, notamment pour l’essayer ou pour l’utiliser sur tablette.
+- **Installée sur ordinateur**, l’application s’ouvre même si le réseau est indisponible au moment du concours.
 
-Les deux font la même chose. Sans compte, leurs concours sont séparés : choisissez-en une et gardez-la. Avec un [compte gratuit](/concors/compte-en-ligne/), vous retrouvez les mêmes concours dans les deux.
+Les deux versions proposent les mêmes fonctions et gardent leurs concours dans leur propre espace. Si vous souhaitez retrouver les mêmes données d’une version à l’autre, connectez le même [compte gratuit](/concors/compte-en-ligne/).
 
 ## Sur Windows
 
@@ -27,7 +27,7 @@ Windows peut afficher un avertissement, car l’installeur n’est pas encore si
 
 ## Sur Mac
 
-1. Repérez votre puce dans le menu Pomme, « À propos de ce Mac » : Apple (M1, M2…) ou Intel.
+1. Dans le menu Pomme, ouvrez « À propos de ce Mac » pour vérifier si votre ordinateur est équipé d’une puce Apple ou d’un processeur Intel.
 2. Téléchargez le fichier qui correspond et ouvrez-le.
 3. Glissez Concors dans le dossier Applications, puis lancez-le depuis ce dossier.
 
@@ -47,4 +47,4 @@ Si macOS bloque l’ouverture, utilisez la version en ligne ou autorisez l’app
 
 ## La première ouverture
 
-Cliquez sur **Commencer**. Un bandeau vous demande si vous acceptez de partager des statistiques. Acceptez ou refusez : Concors fonctionne exactement pareil. Il vous propose aussi de vous connecter à un compte : vous pouvez le faire plus tard, ou jamais.
+Après avoir cliqué sur **Commencer**, vous pourrez accepter ou refuser les statistiques d’utilisation. Lorsque Concors vous propose de vous connecter, vous pouvez créer un compte à ce moment-là ou poursuivre et y revenir plus tard.

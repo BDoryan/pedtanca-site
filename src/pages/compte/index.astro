@@ -29,7 +29,7 @@ const rubriques = [
           <p>Qui vous êtes, et où nous vous écrivons.</p>
           <div class="cartes">
           <section class="carte" aria-labelledby="t-profil">
-          <div><h3 id="t-profil">Identité</h3><p>Votre prénom et votre nom.</p></div>
+          <div><h3 id="t-profil">Identité</h3><p>Modifiez le prénom et le nom associés à votre compte.</p></div>
           <Formulaire id="f-profil" nom="Profil" chemin="/auth/update-user" bouton="Enregistrer" merci="C’est enregistré.">
             <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="80" required data-vide="Indiquez votre prénom." aria-describedby="prenom-erreur" /><p class="erreur" id="prenom-erreur"></p></div>
             <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" maxlength="80" required data-vide="Indiquez votre nom." aria-describedby="nom-erreur" /><p class="erreur" id="nom-erreur"></p></div>
@@ -66,7 +66,7 @@ const rubriques = [
           <p>Elles sont à vous&nbsp;: emportez-les ou effacez-les.</p>
           <div class="cartes">
           <section class="carte" aria-labelledby="t-donnees">
-          <div><h3 id="t-donnees">Emporter mes données</h3><p>Un fichier avec tout ce que votre compte contient. <a href="/confidentialite/#compte">En savoir plus</a></p></div>
+          <div><h3 id="t-donnees">Emporter mes données</h3><p>Téléchargez une copie des données enregistrées dans votre compte. <a href="/confidentialite/#compte">En savoir plus</a></p></div>
           <div><button class="bouton contour" type="button" id="telecharger">Télécharger mes données</button><p id="telecharger-retour" role="status"></p></div>
           </section>
           <section class="carte" aria-labelledby="t-supprimer">

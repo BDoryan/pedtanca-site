@@ -2,7 +2,7 @@
 titre: "Le cercle de lancer à la pétanque"
 titreGoogle: "Cercle de pétanque : diamètre et position des pieds en 2027"
 nom: "Cercle de lancer"
-description: "50 cm de diamètre, les deux pieds dedans, et on ne décolle pas trop tôt : les règles du cercle à la pétanque, avec les exceptions."
+description: "Retrouvez les dimensions du cercle de lancer, les règles de placement des pieds et les adaptations lorsque le joueur est en situation de handicap."
 ordre: 3
 dessin: "cercle"
 voir: ["/reglement/distance-du-but/", "/reglement/cartons-et-sanctions/", "/reglement/nouveautes-2027/"]
@@ -10,7 +10,7 @@ voir: ["/reglement/distance-du-but/", "/reglement/cartons-et-sanctions/", "/regl
 
 ## Quel est le diamètre du cercle à la pétanque ?
 
-50 cm à l’intérieur, qu’il soit tracé au sol ou posé.
+Que le cercle soit tracé au sol ou posé, son diamètre intérieur doit mesurer 50 cm.
 
 Pour un cercle rigide, 2 mm d’écart sont tolérés. Avant 2027, un cercle tracé pouvait mesurer de 35 à 50 cm.
 
@@ -18,7 +18,7 @@ Pour un cercle rigide, 2 mm d’écart sont tolérés. Avant 2027, un cercle tra
 
 ## Faut-il avoir les deux pieds dans le cercle ?
 
-Oui, entièrement. Ils ne doivent ni mordre le bord, ni dépasser au-dessus.
+Pendant le lancer, les deux pieds doivent rester entièrement dans le cercle, sans mordre le bord ni dépasser au-dessus.
 
 Aucune autre partie du corps ne doit toucher le sol en dehors du cercle.
 
@@ -26,7 +26,7 @@ Aucune autre partie du corps ne doit toucher le sol en dehors du cercle.
 
 ## Quand peut-on sortir du cercle ?
 
-Quand la boule a touché le sol. Avant, les pieds ne doivent ni sortir du cercle, ni être entièrement décollés du sol.
+Attendez que la boule touche le sol avant de sortir du cercle ou de décoller complètement les pieds.
 
 La règle est la même pour le lancer du but.
 
@@ -34,7 +34,7 @@ La règle est la même pour le lancer du but.
 
 ## Quelle est la règle pour un joueur en fauteuil roulant ?
 
-Au moins une roue doit être dans le cercle : celle du côté du bras qui lance.
+Pour un joueur en fauteuil roulant, au moins la roue du côté du bras qui lance doit se trouver dans le cercle.
 
 Un joueur handicapé d’une jambe peut ne mettre qu’un pied dans le cercle. L’autre pied ne doit pas être devant.
 
@@ -42,7 +42,7 @@ Un joueur handicapé d’une jambe peut ne mettre qu’un pied dans le cercle. L
 
 ## Où placer le cercle ?
 
-À 50 cm au moins de tout obstacle, et à 1,50 mètre d’un autre cercle utilisé ou du but d’une autre partie.
+Placez le cercle à au moins 50 cm de tout obstacle et à 1,50 mètre du cercle utilisé ou du but d’une autre partie.
 
 Après la première mène, il se place autour de l’endroit où se trouvait le but.
 

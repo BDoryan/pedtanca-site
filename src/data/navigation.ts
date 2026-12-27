@@ -27,33 +27,33 @@ export const concors: Lien = {
 export const organiser: Colonne = {
   titre: 'Pendant le concours',
   liens: [
-    { nom: 'Inscriptions', href: '/concors/inscriptions/', texte: 'Par équipe ou joueur par joueur.' },
-    { nom: 'Tirage au sort', href: '/concors/tirage-au-sort/', texte: 'Des équipes de même niveau.' },
-    { nom: 'Tableau des rencontres', href: '/concors/tableau-des-rencontres/', texte: 'Tous les tours d’un coup d’œil.' },
-    { nom: 'Saisie des scores', href: '/concors/scores/', texte: 'Le gagnant, puis les points du perdant.' },
-    { nom: 'Retards et abandons', href: '/concors/retards-abandons-erreurs/', texte: 'Corriger sans tout reprendre.' },
+    { nom: 'Inscriptions', href: '/concors/inscriptions/', texte: 'Inscrivez un joueur seul ou une équipe complète.' },
+    { nom: 'Tirage au sort', href: '/concors/tirage-au-sort/', texte: 'Le tirage rapproche les équipes aux résultats voisins.' },
+    { nom: 'Tableau des rencontres', href: '/concors/tableau-des-rencontres/', texte: 'Retrouvez les rencontres de chaque tour.' },
+    { nom: 'Saisie des scores', href: '/concors/scores/', texte: 'Saisissez les résultats depuis le tableau.' },
+    { nom: 'Retards et abandons', href: '/concors/retards-abandons-erreurs/', texte: 'Gérez une arrivée tardive ou un départ en cours de concours.' },
     { nom: 'Terrains', href: '/concors/terrains/', texte: 'Chaque partie reçoit le sien.' }
   ]
 }
 export const partager: Colonne = {
   titre: 'Afficher et garder',
   liens: [
-    { nom: 'Suivi sur téléphone', href: '/concors/suivi-sur-telephone/', texte: 'Un QR code, et chacun suit sa partie.' },
-    { nom: 'Classement', href: '/concors/classement/', texte: 'Par équipe ou par joueur.' },
-    { nom: 'Écran public', href: '/concors/ecran-public/', texte: 'Les parties en grand, à la buvette.' },
-    { nom: 'Impression et PDF', href: '/concors/impression/', texte: 'Les feuilles prêtes à afficher.' },
-    { nom: 'Hors ligne', href: '/concors/hors-ligne/', texte: 'Sans internet et sans compte.' },
-    { nom: 'Compte et copie en ligne', href: '/concors/compte-en-ligne/', texte: 'Vos concours sur tous vos appareils.' }
+    { nom: 'Suivi sur téléphone', href: '/concors/suivi-sur-telephone/', texte: 'Les joueurs retrouvent leur partie grâce au QR code.' },
+    { nom: 'Classement', href: '/concors/classement/', texte: 'Consultez les résultats par équipe ou par joueur.' },
+    { nom: 'Écran public', href: '/concors/ecran-public/', texte: 'Affichez les rencontres sur une télévision.' },
+    { nom: 'Impression et PDF', href: '/concors/impression/', texte: 'Imprimez les rencontres ou le classement.' },
+    { nom: 'Hors ligne', href: '/concors/hors-ligne/', texte: 'Continuez le concours sans connexion.' },
+    { nom: 'Compte et copie en ligne', href: '/concors/compte-en-ligne/', texte: 'Retrouvez vos concours sur un autre appareil.' }
   ]
 }
 export const formules: Colonne = {
   titre: 'Formules de concours',
   liens: [
     { nom: 'Concours en 4 parties', href: '/concors/concours-en-4-parties/', texte: 'Tout le monde joue à chaque tour.' },
-    { nom: 'Poules et phase finale', href: '/concors/poules-et-phase-finale/', texte: 'Barrages, cadrage, puis finale.' },
-    { nom: 'Concours B', href: '/concors/concours-b/', texte: 'Une seconde chance après les poules.' },
+    { nom: 'Poules et phase finale', href: '/concors/poules-et-phase-finale/', texte: 'Les qualifiés poursuivent jusqu’en finale.' },
+    { nom: 'Concours B', href: '/concors/concours-b/', texte: 'Les équipes éliminées poursuivent dans leur propre tableau.' },
     { nom: 'Mêlée', href: '/concors/melee/', texte: 'Chacun s’inscrit seul.' },
-    { nom: 'Mêlée tournante', href: '/concors/melee-tournante/', texte: 'De nouveaux partenaires à chaque tour.' }
+    { nom: 'Mêlée tournante', href: '/concors/melee-tournante/', texte: 'Les partenaires changent à chaque tour.' }
   ]
 }
 export const equipes: Lien[] = [
@@ -92,13 +92,13 @@ export const lexique: Lien = { nom: 'Lexique de la pétanque', href: '/reglement
 export const guideConcours: Lien = {
   nom: 'Organiser un concours de pétanque de A à Z',
   href: '/guides/organiser-un-concours-de-petanque/',
-  texte: 'La préparation, le jour J et la remise des prix.'
+  texte: 'Préparez votre concours et suivez la journée jusqu’à la remise des prix.'
 }
 const ressources: Colonne[] = [
   {
     titre: 'Apprendre Concors',
     liens: [
-      { nom: 'Tous les tutoriels', href: '/tutoriels/', texte: 'Un geste à la fois, avec des images.' },
+      { nom: 'Tous les tutoriels', href: '/tutoriels/', texte: 'Prenez en main Concors avec des étapes illustrées.' },
       { nom: 'Créer un concours', href: '/tutoriels/concors/creer-un-concours/' },
       { nom: 'Lancer une mêlée', href: '/tutoriels/concors/lancer-une-melee/' },
       { nom: 'Corriger un score', href: '/tutoriels/concors/corriger-un-score/' }
@@ -107,11 +107,11 @@ const ressources: Colonne[] = [
   {
     titre: 'Organiser et s’informer',
     liens: [
-      { nom: 'Tous les guides', href: '/guides/', texte: 'Des conseils utiles avec ou sans logiciel.' },
+      { nom: 'Tous les guides', href: '/guides/', texte: 'Préparez votre concours avec les guides du club.' },
       { nom: 'Quelle formule choisir ?', href: '/guides/choisir-une-formule-de-concours/' },
       { nom: 'Combien de terrains prévoir ?', href: '/guides/combien-de-terrains/' },
       { nom: 'Feuille de concours à imprimer', href: '/guides/feuille-de-concours-4-parties/' },
-      { nom: 'Le blog', href: '/blog/', texte: 'Les nouveautés et la vie de la pétanque.' }
+      { nom: 'Le blog', href: '/blog/', texte: 'Retrouvez les annonces de Concors et les conseils aux clubs.' }
     ]
   }
 ]

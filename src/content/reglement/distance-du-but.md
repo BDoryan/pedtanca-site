@@ -2,7 +2,7 @@
 titre: "À quelle distance lancer le but à la pétanque ?"
 titreGoogle: "Distance du but (cochonnet) à la pétanque : de 6 à 10 m"
 nom: "Distance du but"
-description: "Entre 6 et 10 mètres du cercle, à 50 cm des obstacles, et bien visible : tout ce qu’il faut pour que le lancer du but soit valable."
+description: "Vérifiez que le but est à la bonne distance du cercle et suffisamment éloigné des obstacles avant de jouer la première boule."
 ordre: 1
 dessin: "distance"
 voir: ["/reglement/cochonnet-sorti-ou-deplace/", "/reglement/cercle-de-lancer/", "/reglement/temps-de-jeu/"]
@@ -10,7 +10,7 @@ voir: ["/reglement/cochonnet-sorti-ou-deplace/", "/reglement/cercle-de-lancer/",
 
 ## Quelle est la distance réglementaire du but ?
 
-Entre 6 et 10 mètres, pour les juniors et les seniors. On mesure depuis le bord intérieur du cercle.
+Pour les juniors et les seniors, le but doit se trouver entre 6 et 10 mètres du bord intérieur du cercle.
 
 Pour les plus jeunes, l’organisateur peut appliquer des distances plus courtes.
 
@@ -18,7 +18,7 @@ Pour les plus jeunes, l’organisateur peut appliquer des distances plus courtes
 
 ## À quelle distance d’un obstacle doit être le but ?
 
-À 50 cm au moins de tout obstacle et de la ligne de fond du jeu. Il faut aussi 1,50 mètre avec le but ou le cercle d’une autre partie.
+Le but doit rester à au moins 50 cm de tout obstacle et de la ligne de fond. Prévoyez aussi 1,50 mètre par rapport au but ou au cercle d’une autre partie.
 
 Un arbre, un banc, un lampadaire sont des obstacles s’ils peuvent arrêter ou dévier une boule, quelle que soit leur hauteur. Aucune distance n’est demandée avec les lignes sur les côtés du terrain, s’il n’y a pas d’obstacle à moins de 50 cm.
 
@@ -26,7 +26,7 @@ Un arbre, un banc, un lampadaire sont des obstacles s’ils peuvent arrêter ou 
 
 ## Le but doit-il être visible ?
 
-Oui. Un joueur debout, bien droit dans le cercle, doit le voir, même les pieds placés tout au bord.
+Un joueur debout dans le cercle doit pouvoir voir le but, même s’il se tient droit avec les pieds au bord du cercle.
 
 En cas de désaccord, l’arbitre tranche et sa décision est définitive.
 
@@ -42,7 +42,7 @@ Chaque équipe n’a donc qu’un seul essai. Celle qui place le but doit le met
 
 ## Qui joue la première boule après un mauvais lancer ?
 
-L’équipe qui avait gagné le droit de lancer le but, même si c’est l’adversaire qui l’a finalement lancé ou placé.
+La première boule revient à l’équipe qui avait gagné le droit de lancer le but, même si l’adversaire a finalement effectué le lancer ou le placement.
 
 *Article 7*
 
@@ -64,7 +64,7 @@ Si c’est un partenaire du lanceur, il est donné à l’adversaire, qui le lan
 
 ## Jusqu’à quand peut-on contester la distance ?
 
-Tant que les deux équipes n’ont pas joué une boule chacune. Ensuite, le but est définitivement valable.
+Chaque équipe peut contester la distance tant qu’elles n’ont pas toutes deux joué une boule. Une fois ce seuil atteint, le but est valable pour la mène.
 
 *Article 8*
 

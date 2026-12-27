@@ -2,14 +2,14 @@
 titre: "Combien de terrains prévoir pour un concours ?"
 titreGoogle: "Combien de terrains de pétanque pour un concours ?"
 nom: "Combien de terrains"
-description: "Un terrain pour deux équipes : le calcul est simple, avec un tableau selon le nombre de joueurs, et des solutions quand la place manque."
+description: "Calculez combien de terrains il faut selon la taille des équipes et préparez l’ordre des rencontres si certaines doivent attendre."
 ordre: 3
 image: ../../assets/illustrations/terrains.webp
 alt: "Plusieurs terrains de pétanque numérotés"
 voir: ["/concors/terrains/", "/guides/nombre-impair-d-equipes/", "/tutoriels/concors/regler-les-terrains/"]
 ---
 
-Il faut **un terrain pour deux équipes**. Comptez vos équipes, divisez par deux, et vous avez la réponse.
+Pour faire jouer un tour en même temps, comptez **un terrain pour deux équipes**. Partez du nombre d’équipes inscrites plutôt que du nombre total de joueurs.
 
 ## Le calcul selon la formation
 
@@ -20,7 +20,7 @@ Il faut **un terrain pour deux équipes**. Comptez vos équipes, divisez par deu
 | 48 | 24 terrains | 12 terrains | 8 terrains |
 | 72 | 36 terrains | 18 terrains | 12 terrains |
 
-Avec un nombre impair d’équipes, arrondissez en dessous : une équipe ne joue pas à ce tour.
+Si le nombre d’équipes est impair et que vous jouez par tours avec exemption, retenez la partie entière du résultat. L’équipe exemptée ne prend pas de terrain.
 
 ## Quelle taille pour un terrain ?
 
@@ -30,7 +30,7 @@ En amical, les parties se jouent souvent sans traçage. Laissez assez d’espace
 
 ## Il manque des terrains : que faire ?
 
-Avec 16 équipes et 6 terrains, 8 parties sont à jouer et 2 attendent. Vous avez trois solutions.
+Si vous avez six terrains pour seize équipes, vous pouvez lancer six rencontres et en garder deux en attente. Si vous souhaitez éviter ce décalage, vous pouvez aussi agir sur la formation ou le nombre d’inscriptions.
 
 1. **Faire attendre.** Dès qu’un terrain se libère, la partie suivante commence. Le tour dure plus longtemps, mais personne n’est perdu si l’ordre est affiché.
 2. **Passer en triplette.** Le même nombre de joueurs occupe un tiers de terrains en moins.
@@ -40,4 +40,4 @@ Dans tous les cas, évitez que ce soit toujours les mêmes équipes qui attenden
 
 ## Attente ou exemption ?
 
-Une équipe qui attend un terrain jouera sa partie un peu plus tard. Une équipe [exemptée](/guides/nombre-impair-d-equipes/) n’a pas d’adversaire à ce tour. Expliquez la différence au micro, car les joueurs les confondent souvent.
+Expliquez dès le tirage à quelles équipes un terrain sera attribué plus tard. Elles ont bien un adversaire, alors qu’une équipe [exemptée](/guides/nombre-impair-d-equipes/) ne joue pas ce tour.

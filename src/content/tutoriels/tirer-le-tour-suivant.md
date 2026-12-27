@@ -1,7 +1,7 @@
 ---
 titre: "Enchaîner les tours et terminer le concours"
 nom: "Enchaîner les tours"
-description: "Lancer le tour suivant au bon moment, faire une pause, reprendre le lendemain et clore le concours pour obtenir le classement final."
+description: "Vérifiez les scores du tour, choisissez quand lancer les prochaines rencontres et terminez le concours après le dernier résultat."
 etape: "Pendant le concours"
 ordre: 11
 image: ../../assets/captures/quatre-parties.png
@@ -11,14 +11,14 @@ voir: ["/tutoriels/concors/imprimer/", "/tutoriels/concors/sauvegarder-un-concou
 
 ## Tirer le tour suivant
 
-1. Saisissez tous les scores du tour. Le compteur au-dessus des parties indique combien il en reste.
-2. Le panneau **Tour numéro 1 terminé** apparaît.
+1. Vérifiez le compteur au-dessus des rencontres et complétez les résultats manquants.
+2. Une fois tous les scores saisis, le panneau **Tour numéro 1 terminé** s’affiche.
 3. Attendez que tout le monde soit prêt, puis cliquez sur **Tirer le tour n°2**.
 4. Annoncez les parties, ou imprimez la feuille.
 
 ## Faire une pause
 
-Laissez simplement le panneau ouvert. Vous pouvez même fermer Concors : le concours est enregistré. À votre retour, cliquez sur **Continuer le concours** sur le tableau de bord.
+Vous pouvez laisser le panneau ouvert pendant la pause ou fermer Concors, puisque les résultats sont déjà enregistrés. Pour reprendre après fermeture, ouvrez **Continuer le concours** depuis le tableau de bord.
 
 ## Terminer le concours
 
@@ -27,8 +27,8 @@ Laissez simplement le panneau ouvert. Vous pouvez même fermer Concors : le conc
 
 ## Vous avez tiré un tour de trop
 
-- **Aucun score n’est saisi** : ouvrez la vue **Participants** et terminez le concours. Le tour non joué est retiré.
-- **Un score est déjà saisi** : terminez toutes les parties de ce tour, pour que chaque équipe ait joué autant que les autres.
+- Si vous n’avez encore saisi aucun score, ouvrez **Participants** et terminez le concours pour retirer le tour qui n’a pas été joué.
+- Si vous avez déjà entré un résultat, terminez les rencontres de ce tour pour que toutes les équipes aient joué autant de parties.
 
 ## Vous avez terminé trop tôt
 

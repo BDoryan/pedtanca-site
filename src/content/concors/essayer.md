@@ -2,13 +2,13 @@
 titre: "Faites un essai avant le vrai concours"
 titreGoogle: "Essayer un logiciel de concours de pétanque | Concors"
 nom: "Faire un essai"
-description: "Concors peut inscrire des équipes fictives : vous répétez un concours entier chez vous, tranquillement, avant le jour J."
+description: "Utilisez les équipes fictives de Concors pour répéter un tirage, saisir des scores et préparer votre premier concours dans le calme."
 image: ../../assets/captures/simulation.png
 alt: "Fenêtre de simulation de Concors, qui demande combien d’équipes fictives générer"
 voir: ["/tutoriels/concors/faire-un-concours-d-essai/", "/blog/premier-concours/", "/blog/concors-premiere-version/"]
 ---
 
-La meilleure façon d’être à l’aise samedi, c’est de se tromper vendredi. Prévoyez une dizaine de minutes et créez un concours réservé à l’essai. Vous pourrez le supprimer ensuite.
+Avant votre premier concours, prenez une dizaine de minutes pour dérouler un tour avec des équipes fictives. Vous pourrez essayer les mêmes gestes que le jour J et supprimer ensuite ce concours d’entraînement.
 
 [Ouvrir Concors en ligne](https://concors.pedtanca.fr/)
 
@@ -22,12 +22,12 @@ La meilleure façon d’être à l’aise samedi, c’est de se tromper vendredi
 
 ## Des essais qui valent la peine
 
-Créez un concours avec 5 équipes, pour voir comment se passe une exemption. Puis un autre avec 12 équipes en poules, pour découvrir le cadrage. Vous saurez répondre quand on vous posera la question.
+Pour voir comment Concors gère un nombre impair d’équipes, essayez un tirage avec cinq inscrits. Vous pouvez ensuite créer un concours distinct avec douze équipes en poules et suivre le passage jusqu’au cadrage.
 
 ## Un seul piège
 
-La simulation ajoute ses équipes à celles qui sont déjà inscrites. Donnez à votre essai un nom sans ambiguïté, comme « Essai du vendredi », et créez un nouveau concours pour le vrai.
+Comme la simulation ajoute les équipes fictives à la liste existante, donnez à votre essai un nom facile à reconnaître et ouvrez un concours distinct pour les vraies inscriptions.
 
 ## À faire à deux
 
-Installez quelqu’un devant l’écran et jouez le rôle du joueur pressé : « On a gagné 13 à 7, on était la 4 ou la 5, je ne sais plus. » C’est le meilleur entraînement possible.
+Si vous tenez la table de marque à deux, entraînez-vous à partir d’une annonce incomplète. Quand un joueur dit qu’il a gagné 13 à 7 sans se souvenir de son numéro, essayez de retrouver sa rencontre avant de valider le score.

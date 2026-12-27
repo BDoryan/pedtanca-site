@@ -2,33 +2,33 @@
 titre: "Inscrire les équipes d’un concours de pétanque"
 titreGoogle: "Inscriptions à un concours de pétanque, sans file | Concors"
 nom: "Inscriptions"
-description: "Tapez les noms, appuyez sur Entrée, donnez son numéro à l’équipe. Concors tient la liste à jour et retrouve n’importe quel joueur."
+description: "Saisissez les noms au clavier et retrouvez ensuite chaque joueur ou chaque équipe dans la liste des participants."
 image: ../../assets/captures/joueurs-deja-venus.png
 alt: "Écran d’inscription de Concors : en tapant « na », deux joueuses déjà venues sont proposées"
 voir: ["/tutoriels/concors/inscrire-les-equipes/", "/concors/melee/", "/concors/tirage-au-sort/"]
 ---
 
-La file s’allonge, une équipe change d’avis, une autre a oublié son partenaire. À ce moment-là, il faut un écran qui ne demande que l’essentiel : des noms.
+Quand plusieurs équipes arrivent en même temps, vous pouvez saisir les noms à la suite et donner à chacune son numéro dès la validation.
 
 ## Une équipe en quelques secondes
 
-Concors affiche un champ par joueur : un en tête-à-tête, deux en doublette, trois en triplette. Vous passez d’un champ à l’autre au clavier, puis vous validez avec Entrée. L’équipe reçoit son numéro, et le formulaire est prêt pour la suivante.
+Le formulaire affiche autant de champs que de joueurs dans l’équipe. Passez d’un champ à l’autre au clavier, puis validez avec Entrée pour attribuer un numéro à l’équipe et passer à la suivante.
 
-Ce numéro est le meilleur ami de la table de marque. C’est lui qu’on annonce au micro, qu’on lit sur la feuille et qu’on donne avec le score.
+Rappelez aux joueurs leur numéro d’équipe, puisqu’ils le retrouveront sur la feuille des rencontres et pourront le donner en rapportant leur score.
 
 ## Joueurs seuls ou équipes complètes
 
-Si votre concours se joue [à la mêlée](/concors/melee/), chacun s’inscrit seul. Vous tapez un nom, puis le suivant. Concors annonce au fur et à mesure combien d’équipes sortiront du tirage.
+Si vous organisez une [mêlée](/concors/melee/), saisissez chaque joueur individuellement. À mesure que les inscriptions avancent, Concors vous indique combien d’équipes il pourra former.
 
 ## Les habitués, en deux lettres
 
-Tapez « na », et Concors propose Nadia et Nathalie, déjà inscrites à un autre de vos concours. Un clic remplit le nom, sans faute de frappe. Les accents et les majuscules ne comptent pas.
+Lorsque vous commencez à taper un nom, Concors propose les joueurs déjà inscrits à vos autres concours. Avec « na », vous pouvez par exemple retrouver Nadia ou Nathalie, quelles que soient les majuscules ou les accents saisis.
 
 Ces noms viennent des concours enregistrés sur votre appareil. Rien n’est envoyé pour les retrouver.
 
 ## Retrouver quelqu’un tout de suite
 
-La recherche accepte un bout de nom ou un numéro d’équipe. Elle marche avant le concours, pour vérifier une inscription, et pendant, pour savoir contre qui joue Nadia et sur quel terrain.
+Pour vérifier une inscription ou retrouver un terrain pendant le concours, cherchez un participant par son numéro d’équipe ou par une partie de son nom.
 
 ## Les erreurs courantes sont évitées
 

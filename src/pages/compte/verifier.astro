@@ -2,9 +2,9 @@
 import Compte from '../../layouts/Compte.astro'
 import Jeton from '../../components/Jeton.astro'
 ---
-<Compte titre="Confirmer votre adresse" h1="Confirmation en cours…" phrase="Dernier lancer." nom="Confirmation" href="/compte/verifier/" description="Confirmation de l’adresse e-mail de votre compte PedTanca, avec le lien reçu par mail.">
+<Compte titre="Confirmer votre adresse" h1="Confirmation en cours…" phrase="Confirmez votre adresse pour terminer la création du compte." nom="Confirmation" href="/compte/verifier/" description="Confirmation de l’adresse e-mail de votre compte PedTanca, avec le lien reçu par mail.">
   <Jeton />
-  <p class="chapo" id="suite">Un instant, nous vérifions votre lien.</p>
+  <p class="chapo" id="suite">Nous vérifions le lien reçu par e-mail.</p>
   <p class="boutons" id="boutons" hidden><a class="bouton" id="principal" href="/compte/">Voir mon compte</a><a class="bouton contour" href="/concors/">Découvrir Concors</a></p>
   <noscript><p>Cette page a besoin de JavaScript, qui est désactivé dans votre navigateur.</p></noscript>
 </Compte>

@@ -2,13 +2,13 @@
 titre: "Concors sur tablette, au bord des terrains"
 titreGoogle: "Application de pétanque sur tablette et iPad, gratuite | Concors"
 nom: "Tablette"
-description: "Installez Concors sur votre tablette ou votre iPad depuis le navigateur, et gérez le concours sans rester assis derrière un ordinateur."
+description: "Installez Concors depuis le navigateur de votre tablette et gardez le tableau des rencontres à portée de main pendant le concours."
 image: ../../assets/captures/poules.png
 alt: "Concors affiché en grand à l’horizontale, avec le menu à gauche et les parties à droite"
 voir: ["/concors/hors-ligne/", "/tutoriels/concors/installer-concors/", "/tutoriels/concors/sauvegarder-un-concours/"]
 ---
 
-Une tablette se pose sur la buvette, se prête à un collègue et tient toute la journée sur sa batterie. Concors s’y utilise comme sur un ordinateur, avec le doigt.
+Vous pouvez tenir la table de marque depuis une tablette et retrouver les mêmes fonctions que sur ordinateur, notamment le tirage, la saisie des scores et le classement.
 
 ## L’installer en une minute
 
@@ -16,11 +16,11 @@ Une tablette se pose sur la buvette, se prête à un collègue et tient toute la
 
 **Sur une tablette Android**, ouvrez-le dans Chrome. Touchez « Installer l’application » dans le menu de Concors si le bouton apparaît, ou dans le menu du navigateur.
 
-Une icône s’ajoute à l’écran d’accueil. Concors s’ouvre ensuite en plein écran, et [sans internet](/concors/hors-ligne/).
+L’icône ajoutée à l’écran d’accueil vous permet de rouvrir Concors en plein écran. Après une première ouverture complète avec internet, vous pouvez aussi [l’utiliser hors ligne](/concors/hors-ligne/).
 
 ## Tenez-la à l’horizontale
 
-Le tableau a besoin de largeur. Vous pouvez replier le menu de gauche pour gagner de la place.
+En tournant la tablette à l’horizontale, vous verrez davantage de rencontres à la fois. Repliez le menu de gauche si vous avez besoin de place supplémentaire.
 
 ## Trois précautions
 
@@ -30,4 +30,4 @@ Le tableau a besoin de largeur. Vous pouvez replier le menu de gauche pour gagne
 
 ## Une seule personne à la fois
 
-Avec un compte, le même concours s’ouvre sur deux tablettes. Mais pendant les parties, saisissez les scores sur une seule : si les deux changent en même temps, Concors vous demandera quelle version garder.
+Si vous retrouvez le même concours sur deux tablettes grâce à votre compte, choisissez un seul appareil pour saisir les scores. En cas de modifications sur les deux, Concors vous demandera quelle version garder.

@@ -2,13 +2,13 @@
 titre: "Un concours de pétanque en tête-à-tête"
 titreGoogle: "Concours de pétanque en tête-à-tête : l’organiser | Concors"
 nom: "Tête-à-tête"
-description: "Un joueur contre un joueur, trois boules chacun. Ce qu’il faut prévoir pour un concours individuel, et comment le gérer dans Concors."
+description: "En tête-à-tête, chaque joueur dispose de trois boules. Voici comment prévoir les terrains et organiser les inscriptions dans Concors."
 image: ../../assets/illustrations/tete-a-tete.webp
 alt: "Deux joueurs de pétanque s’affrontent en tête-à-tête"
 voir: ["/guides/combien-de-terrains/", "/concors/doublette/", "/concors/triplette/"]
 ---
 
-Pas de partenaire pour rattraper une boule ratée : le tête-à-tête est la formule la plus exigeante pour les joueurs, et la plus simple pour les inscriptions.
+En tête-à-tête, chaque joueur s’inscrit seul et reçoit son propre numéro. Pour l’organisateur, ce sont surtout les terrains à prévoir qui différencient cette formule de la doublette ou de la triplette.
 
 ## Ce qui change pour l’organisateur
 
@@ -18,13 +18,13 @@ Pas de partenaire pour rattraper une boule ratée : le tête-à-tête est la for
 
 ## Dans Concors
 
-Choisissez « Tête-à-tête » à la création. Un seul champ s’affiche à l’inscription : tapez le prénom et le nom, puis Entrée.
+Après avoir choisi « Tête-à-tête » à la création, vous aurez un seul champ par inscription. Saisissez le prénom et le nom du joueur, puis validez avec Entrée.
 
 Le classement des équipes et celui des joueurs sont alors identiques. Imprimez celui que vous préférez pour la remise des prix.
 
 ## Un conseil pour les noms
 
-Deux « Michel » dans la même liste, c’est l’erreur de score assurée. Demandez le nom de famille dès la première inscription.
+Demandez le nom de famille dès l’inscription pour pouvoir distinguer deux joueurs qui portent le même prénom lorsque leurs scores arrivent.
 
 ## La règle à rappeler
 

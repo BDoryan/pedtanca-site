@@ -2,7 +2,7 @@
 titre: "Compter les points et mesurer à la pétanque"
 titreGoogle: "Compter les points à la pétanque et mesurer : les règles"
 nom: "Points et mesure"
-description: "Comment compter les points d’une mène, qui doit mesurer, et que faire quand deux boules sont exactement à la même distance du but."
+description: "Comptez les points à la fin d’une mène et retrouvez la procédure à suivre lorsque deux boules semblent à égale distance du but."
 ordre: 6
 dessin: "mesure"
 voir: ["/reglement/boule-nulle/", "/reglement/temps-de-jeu/", "/blog/comprendre-le-classement/"]
@@ -16,13 +16,13 @@ Si vos deux meilleures boules sont devant la première boule de l’adversaire, 
 
 ## En combien de points se joue une partie ?
 
-En 13 points. Les parties de poules et de cadrage peuvent se jouer en 11 points, si l’organisateur le décide.
+Une partie se joue normalement en treize points. L’organisateur peut fixer le score à onze points pour les parties de poules et de cadrage.
 
 *Article 5*
 
 ## Qui doit mesurer le point ?
 
-Le joueur qui a joué en dernier, ou l’un de ses partenaires. Les adversaires peuvent toujours mesurer après lui.
+Le dernier joueur à avoir joué, ou l’un de ses partenaires, effectue la mesure. L’équipe adverse peut ensuite procéder à sa propre mesure.
 
 Chaque équipe doit avoir de quoi mesurer. Mesurer avec les pieds est interdit.
 
@@ -30,7 +30,7 @@ Chaque équipe doit avoir de quoi mesurer. Mesurer avec les pieds est interdit.
 
 ## Peut-on appeler l’arbitre pour une mesure ?
 
-Oui, à tout moment de la mène. Sa décision est définitive. Restez à 2 mètres de lui pendant qu’il mesure.
+Vous pouvez appeler l’arbitre à tout moment de la mène. Restez à deux mètres pendant qu’il mesure, puis appliquez sa décision.
 
 *Article 27*
 
@@ -48,7 +48,7 @@ Oui, après avoir marqué sa place. On la remet ensuite au même endroit.
 
 ## Deux boules sont à égale distance : qui a le point ?
 
-Personne pour l’instant. La suite dépend des boules qui restent :
+Aucune équipe ne tient encore le point. La manière de reprendre le jeu dépend des boules qu’il reste à jouer.
 
 - **Les deux équipes en ont** : celle qui vient de jouer rejoue, puis l’autre, chacune à son tour, jusqu’à ce que l’une prenne le point.
 - **Une seule équipe en a** : elle les joue et marque ses boules mieux placées que celle de l’adversaire.

@@ -2,18 +2,18 @@
 titre: "Un nombre impair d’équipes : comment faire ?"
 titreGoogle: "Concours de pétanque avec un nombre impair d’équipes"
 nom: "Nombre impair d’équipes"
-description: "Sept, neuf ou treize équipes inscrites ? Voici comment gérer l’exemption, la rendre juste, et l’expliquer simplement aux joueurs."
+description: "Apprenez à répartir les exemptions, à fixer le score d’office et à expliquer la règle aux joueurs avant le premier tirage."
 ordre: 4
 image: ../../assets/illustrations/boules.webp
 alt: "Des boules de pétanque autour du cochonnet"
 voir: ["/concors/tirage-au-sort/", "/guides/combien-de-terrains/", "/concors/retards-abandons-erreurs/"]
 ---
 
-Les inscriptions ferment, vous comptez : treize équipes. Rien de grave. À chaque tour, l’une d’elles n’aura pas d’adversaire. On dit qu’elle est **exemptée**.
+Si treize équipes se présentent pour un concours par tours, l’une d’elles reste sans adversaire à chaque tirage. On dit qu’elle est **exemptée** pour ce tour.
 
 ## Ce que gagne l’équipe exemptée
 
-Elle ne doit pas être punie pour un hasard du tirage. L’usage est de lui compter une victoire, avec un score fixé d’avance. Dans Concors, ce score dépend du [nombre de points à atteindre](/concors/score-et-duree/). Pour des parties en 13 points, le résultat est de 13 à 6. En 11 points, il devient 11 à 5.
+L’exemption compte généralement comme une victoire, avec un score annoncé avant le premier tour. Dans Concors, ce résultat dépend du [nombre de points à atteindre](/concors/score-et-duree/). Il est de 13 à 6 quand les parties se jouent en treize points et de 11 à 5 quand elles se jouent en onze points.
 
 ## Comment rester juste
 
@@ -21,18 +21,18 @@ Elle ne doit pas être punie pour un hasard du tirage. L’usage est de lui comp
 - **Décidez du score avant** le premier tirage, et annoncez-le.
 - **Pas de choix à la main.** Un tirage au sort évite toutes les discussions.
 
-Avec 7 équipes et 3 tours, trois équipes différentes seront exemptées, et quatre ne le seront jamais. C’est inévitable : dites-le au départ.
+Sur trois tours avec sept équipes, trois équipes différentes peuvent être exemptées pendant que les quatre autres jouent tous les tours. Présentez cette répartition avant le premier tirage pour que chacun sache à quoi s’attendre.
 
 ## Une annonce pour un concours en 13 points
 
-> Nous sommes treize équipes. À chaque tour, une équipe tirée au sort ne joue pas et gagne 13 à 6. Ce ne sera pas deux fois la même.
+> Comme nous sommes treize équipes, l’une d’elles sera exemptée à chaque tour et gagnera 13 à 6. Le tirage choisira d’abord parmi celles qui ont été le moins souvent exemptées.
 
 ## Trois façons d’éviter l’exemption
 
-1. **Trouver une équipe de plus.** Deux spectateurs et une paire de boules font l’affaire dans un concours amical.
-2. **Jouer à la mêlée.** Concors mélange doublettes et triplettes pour former un [nombre pair d’équipes](/concors/melee/).
-3. **Jouer en poules.** Avec des poules de quatre et de trois, un nombre impair ne pose pas de problème.
+1. Cherchez une équipe de plus parmi les joueurs présents qui n’ont pas encore de partenaire.
+2. Si vous faites les inscriptions à la mêlée, Concors peut varier la taille des équipes pour former un [nombre pair d’équipes](/concors/melee/).
+3. Si votre formule prévoit des poules, combinez des poules de quatre et de trois selon le nombre d’inscrits.
 
 ## Une équipe arrive juste après le tirage
 
-C’est même une bonne nouvelle : elle peut jouer contre l’équipe exemptée, et tout le monde est occupé. Concors [vous le propose](/concors/retards-abandons-erreurs/) au moment de l’inscrire.
+Lorsqu’une nouvelle équipe arrive juste après le tirage, elle peut parfois prendre la rencontre de l’équipe exemptée. Concors [vous propose de les faire jouer ensemble](/concors/retards-abandons-erreurs/) au moment de l’inscription.

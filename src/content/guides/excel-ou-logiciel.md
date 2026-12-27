@@ -2,26 +2,26 @@
 titre: "Excel, papier ou logiciel pour votre concours ?"
 titreGoogle: "Tableau Excel ou logiciel de concours de pétanque ?"
 nom: "Excel ou logiciel"
-description: "Tableau Excel, feuille papier ou logiciel spécialisé : les forces et les limites de chacun pour gérer un concours de pétanque."
+description: "Comparez la feuille papier, le tableur et le logiciel pour choisir un outil que les bénévoles pourront utiliser ensemble."
 ordre: 9
 image: ../../assets/illustrations/papier.webp
 alt: "Un organisateur compare son tableau de concours sur papier et son ordinateur"
 voir: ["/guides/feuille-de-concours-4-parties/", "/blog/du-papier-au-numerique/", "/concors/"]
 ---
 
-Nous éditons un logiciel gratuit, vous vous doutez donc de notre préférence. Mais pour certains concours, un crayon suffit. Voici une comparaison honnête.
+Le bon outil dépend du nombre d’équipes, de la fréquence de vos concours et des personnes qui tiennent la table de marque. Une feuille déjà connue du club peut suffire pour un petit concours, tandis qu’un outil spécialisé prend en charge les tirages et les classements que vous refaites régulièrement.
 
 ## Le papier
 
-**Il est parfait pour** un petit concours, jusqu’à une dizaine d’équipes, avec une personne qui a l’habitude.
+Avec une dizaine d’équipes et un bénévole habitué à la formule, une feuille suffit souvent pour suivre les rencontres.
 
-**Ses limites** : on fait le tirage à la main, on calcule les différences de points à la fin, et une rature mal lue change un classement.
+Cette méthode demande de tirer les rencontres et de calculer les différences de points à la main. Relisez les scores ensemble si des ratures rendent un résultat difficile à lire.
 
 Vous pouvez imprimer notre [feuille de concours en 4 parties](/guides/feuille-de-concours-4-parties/).
 
 ## Le tableau Excel
 
-**Il est parfait pour** quelqu’un qui aime les tableurs, et un concours qui se ressemble d’une année sur l’autre. Les additions sont justes, et on peut l’adapter à ses habitudes.
+Si le même concours revient chaque année, un tableur peut faire les calculs et conserver une présentation que vous adaptez aux habitudes du club.
 
 **Ses limites** :
 
@@ -32,12 +32,12 @@ Vous pouvez imprimer notre [feuille de concours en 4 parties](/guides/feuille-de
 
 ## Le logiciel spécialisé
 
-**Il est parfait pour** les concours réguliers, les poules, les mêlées, et les clubs où plusieurs bénévoles se relaient.
+Pour des concours réguliers, des poules ou des mêlées, un logiciel spécialisé permet de répartir plus facilement la saisie entre plusieurs bénévoles.
 
-**Ses limites** : il faut un ordinateur ou une tablette sur place, une prise pas trop loin, et un essai avant le jour J. Il ne connaît pas non plus vos règles maison.
+Prévoyez un ordinateur ou une tablette sur place, ainsi qu’un essai pour vérifier que vos règles et votre matériel correspondent à ce que le logiciel permet.
 
 ## Comment décider ?
 
-Posez-vous une seule question : si la personne qui gère d’habitude est absente samedi, quelqu’un d’autre peut-il prendre sa place ?
+Pour décider, demandez-vous comment le concours se passerait si la personne qui le gère habituellement était absente.
 
-Si la réponse est non, c’est le moment de changer d’outil. [Concors](/concors/) est gratuit et s’essaie sans rien installer. Et gardez une feuille vierge dans la sacoche : c’est le meilleur plan de secours du monde.
+Si personne ne peut reprendre le tableau, profitez d’un petit concours pour essayer une autre méthode à deux. Vous pouvez ouvrir [Concors](/concors/) gratuitement et garder une feuille vierge à portée de main pendant l’essai.

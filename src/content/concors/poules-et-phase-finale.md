@@ -2,33 +2,33 @@
 titre: "Un concours de pétanque par poules, jusqu’à la finale"
 titreGoogle: "Concours de pétanque par poules : tirage et tableau | Concors"
 nom: "Poules et phase finale"
-description: "Poules de 3 ou 4, barrages, cadrage, quarts, demies et finale : Concors tire les parties et qualifie les équipes à votre place."
+description: "Concors répartit les équipes en poules de trois ou quatre et suit les qualifications jusqu’au tableau de la phase finale."
 image: ../../assets/captures/phase-finale.png
 alt: "Phase finale dans Concors : les quarts de finale du concours A, et ceux du concours B en dessous"
 voir: ["/guides/concours-par-poules/", "/concors/concours-b/", "/tutoriels/concors/organiser-des-poules/"]
 ---
 
-Les poules donnent une deuxième chance, la phase finale donne un vainqueur. C’est la formule des challenges de club, et la plus difficile à tenir à la main.
+Une équipe peut se qualifier après avoir perdu une partie en poule. Le tableau final prend ensuite le relais, avec une place en finale à gagner pour les équipes encore en jeu.
 
 ## Les poules
 
-Concors répartit les équipes par tirage au sort, en poules de 4, complétées par des poules de 3. Dans une poule de 4 :
+Concors tire les équipes au sort et forme des poules de quatre, complétées si nécessaire par des poules de trois. Voici comment se déroule une poule de quatre.
 
-1. Deux premières parties.
+1. Les quatre équipes se rencontrent deux par deux pour lancer la poule.
 2. Les gagnants se rencontrent, et les perdants aussi.
 3. Le barrage oppose les deux équipes qui ont une victoire et une défaite.
 
-Deux victoires qualifient, deux défaites éliminent. Deux équipes sortent de chaque poule.
+Dans chaque poule, deux victoires permettent de se qualifier et deux défaites éliminent. Au total, deux équipes accèdent à la phase suivante.
 
 ## La phase finale
 
 Les équipes qualifiées sont tirées au sort. Concors évite, si possible, de remettre ensemble deux équipes de la même poule.
 
-S’il n’y a pas 2, 4, 8 ou 16 équipes qualifiées, un **cadrage** élimine juste ce qu’il faut. Avec 12 équipes, par exemple, 6 se qualifient : deux parties de cadrage donnent les 4 demi-finalistes.
+Quand le nombre de qualifiés ne correspond pas à un tableau de 2, 4, 8 ou 16 équipes, un **cadrage** permet de rejoindre le bon effectif. Avec douze inscrits et six qualifiés, deux parties de cadrage ramènent le tableau à quatre demi-finalistes.
 
 ## Combien d’équipes
 
-Il en faut au moins 6, et un nombre impair est accepté. Avec 16 équipes, comptez 4 poules, puis des quarts de finale : l’équipe gagnante joue 5 ou 6 parties.
+Vous pouvez lancer des poules à partir de six équipes, même si le nombre d’inscrits est impair. Avec seize équipes, vous aurez quatre poules puis des quarts de finale, ce qui représente cinq à six parties pour le vainqueur.
 
 ## Ce que Concors vous évite
 

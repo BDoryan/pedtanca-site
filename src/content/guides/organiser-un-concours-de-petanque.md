@@ -2,14 +2,14 @@
 titre: "Organiser un concours de pétanque de A à Z"
 titreGoogle: "Comment organiser un concours de pétanque : le guide complet"
 nom: "Organiser un concours"
-description: "Autorisations, formule, affiche, inscriptions, tirage, remise des prix : toutes les étapes, dans l’ordre, pour un concours réussi."
+description: "Préparez vos terrains, choisissez la formule et organisez les inscriptions avant de dérouler la journée jusqu’à la remise des prix."
 ordre: 1
 image: ../../assets/illustrations/concours.webp
 alt: "Un concours de pétanque sur la place d’un village"
 voir: ["/guides/choisir-une-formule-de-concours/", "/guides/preparer-la-table-de-marque/", "/guides/feuille-de-concours-4-parties/"]
 ---
 
-Un concours réussi se joue surtout avant le premier lancer. Suivez ces étapes dans l’ordre, et il ne vous restera, le jour même, qu’à accueillir les joueurs.
+La journée se déroule plus facilement lorsque les terrains, la formule et les rôles sont définis avant l’arrivée des joueurs. Une fois ces décisions prises, les bénévoles peuvent se concentrer sur l’accueil et le déroulement des parties.
 
 ## Quelques semaines avant
 
@@ -20,17 +20,17 @@ Un concours réussi se joue surtout avant le premier lancer. Suivez ces étapes 
 
 ## Choisir la formule
 
-Trois questions suffisent :
+Pour choisir la formule, commencez par répondre à ces trois questions.
 
 - Combien d’équipes attendez-vous ?
 - Combien de [terrains](/guides/combien-de-terrains/) avez-vous ?
 - À quelle heure voulez-vous remettre les prix ?
 
-Pour une première fois, choisissez [4 parties en doublette](/concors/concours-en-4-parties/) : tout le monde joue du début à la fin, et il n’y a pas de tableau à dessiner. Notre guide compare [toutes les formules](/guides/choisir-une-formule-de-concours/).
+Pour un premier concours amical, [quatre parties en doublette](/concors/concours-en-4-parties/) donnent à chacun plusieurs rencontres à jouer et vous évitent de préparer un tableau de phase finale. Si vous souhaitez une finale ou des équipes tirées au sort, comparez [les autres formules](/guides/choisir-une-formule-de-concours/).
 
 ## Préparer l’affiche
 
-Un joueur doit y trouver, en dix secondes :
+Prévoyez une affiche où les joueurs trouvent rapidement les informations nécessaires pour s’inscrire et arriver à l’heure.
 
 - la date, le lieu et l’heure de fin des inscriptions ;
 - la formation : tête-à-tête, doublette ou triplette ;
@@ -48,9 +48,9 @@ Un joueur doit y trouver, en dix secondes :
 
 ## Le jour J : les inscriptions
 
-Ouvrez-les une heure avant le début. Notez chaque équipe, donnez-lui un numéro, encaissez.
+Prévoyez d’ouvrir les inscriptions une heure avant le début du concours pour avoir le temps de vérifier les noms, d’attribuer les numéros et d’encaisser les paiements.
 
-Annoncez la fermeture dix minutes avant, puis fermez vraiment. Attendre « encore cinq minutes » une équipe au téléphone fait attendre toutes les autres.
+Rappelez l’heure de clôture dix minutes avant le tirage prévu. En respectant l’heure annoncée, vous laissez le temps à la table de marque de vérifier les inscrits avant de lancer les rencontres.
 
 ## Le jour J : les parties
 
@@ -62,10 +62,10 @@ Annoncez la fermeture dix minutes avant, puis fermez vraiment. Attendre « encor
 
 ## La remise des prix
 
-Relisez les derniers scores avant d’annoncer quoi que ce soit. Commencez par les équipes les moins bien classées, finissez par les gagnants, et remerciez les bénévoles et la mairie.
+Avant d’annoncer les résultats, relisez les dernières feuilles de score. Vous pourrez ensuite appeler les équipes dans l’ordre prévu, terminer par les gagnants et remercier les personnes qui ont aidé à organiser la journée.
 
-Affichez ensuite le classement complet : tout le monde veut connaître sa place, même la quinzième.
+Laissez le classement complet à disposition après la remise des prix, afin que chacun puisse retrouver sa place à son rythme.
 
 ## Le lendemain
 
-Rangez une copie des résultats, et notez à chaud ce qui a coincé : la file aux inscriptions, une rallonge oubliée, un tour trop long. L’an prochain, cette petite liste vaudra de l’or.
+Archivez une copie des résultats et profitez du lendemain pour noter ce que vous souhaitez ajuster. Une file trop longue aux inscriptions ou une rallonge manquante est plus facile à prévoir quand on s’en souvient pour la prochaine édition.

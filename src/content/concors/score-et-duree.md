@@ -2,34 +2,34 @@
 titre: "Des parties en 11 points, ou en une heure"
 titreGoogle: "Concours de pétanque au temps, en 11 ou 13 points | Concors"
 nom: "Score et durée"
-description: "Choisissez le score à atteindre et la durée limite des parties. Concors affiche le temps qui reste et adapte les victoires d’office."
+description: "Choisissez le nombre de points à atteindre et, si nécessaire, fixez une durée que Concors affiche sur les rencontres."
 image: ../../assets/captures/creation-parties.png
 alt: "Création d’un concours dans Concors : le score à atteindre est réglé sur 11 points et la durée limite sur une heure"
 voir: ["/tutoriels/concors/creer-un-concours/", "/concors/concours-en-4-parties/", "/concors/ecran-public/"]
 ---
 
-Une partie en 13 points peut durer vingt minutes, ou deux heures. Quand la salle ferme à 19 heures, il vaut mieux l’avoir prévu.
+Lorsque vos terrains ou votre salle doivent être libérés à une heure précise, vous pouvez régler le score à atteindre et prévoir une limite de temps pour les rencontres.
 
 ## Le score à atteindre
 
-Concors propose 13, 11, 9 ou 7 points. Vous pouvez aussi écrire le vôtre, de 5 à 21. Si vous ne touchez à rien, on joue en 13.
+Par défaut, les parties se jouent en treize points. Vous pouvez opter pour onze, neuf ou sept points, ou saisir une valeur de cinq à vingt et un au moment de créer le concours.
 
-Les victoires d’office suivent votre choix : 13 à 6 en temps normal, 11 à 5 si vous jouez en 11 points. Le résultat d’office compte dans le classement, comme les scores saisis.
+Concors adapte les victoires d’office au réglage retenu. Le résultat est par exemple de 13 à 6 dans un concours en treize points ou de 11 à 5 dans un concours en onze points, et il entre dans le classement.
 
 Le score se choisit à la création du concours et ne change plus ensuite.
 
 ## La durée limite
 
-Vous avez le choix entre 45 minutes, 1 heure, 1 h 15, 1 h 30, ou une durée à vous, de 5 à 240 minutes. Le temps part au tirage, ou quand la partie reçoit son terrain.
+Fixez une durée parmi les valeurs proposées, de 45 minutes à 1 h 30, ou indiquez votre propre limite entre 5 et 240 minutes. Le décompte démarre au tirage ou à l’attribution d’un terrain.
 
-Le temps qui reste s’affiche sur chaque partie, et sur l’[écran public](/concors/ecran-public/). Personne n’a besoin de garder l’œil sur sa montre.
+Vous retrouvez le temps restant sur la fiche de la rencontre et sur l’[écran public](/concors/ecran-public/) lorsque celui-ci affiche les parties par équipe.
 
 ## Quand le temps est écoulé
 
-L’équipe en tête gagne avec les points qu’elle a marqués. Vous saisissez alors les deux scores, par exemple 9 à 6. En cas d’égalité, on joue une mène de plus.
+Une fois le temps écoulé, l’équipe en tête gagne avec les points qu’elle a marqués. Vous pouvez donc saisir un résultat comme 9 à 6. En cas d’égalité, faites jouer une mène de départage.
 
 Annoncez cette règle au micro avant le premier tour : c’est le meilleur moyen d’éviter les discussions.
 
 ## La journée prend du retard ?
 
-La durée limite peut être ajoutée, changée ou retirée pendant le concours. Il pleut à 16 heures, et il reste deux tours ? Si vous raccourcissez la durée des parties, annoncez le nouveau réglage à toutes les équipes.
+Si la météo ou le programme vous oblige à revoir l’horaire, vous pouvez ajouter, modifier ou retirer la limite de temps pendant le concours. Prévenez les équipes avant d’appliquer le nouveau réglage.

@@ -3,7 +3,7 @@ import Compte from '../layouts/Compte.astro'
 import Formulaire from '../components/Formulaire.astro'
 import MotDePasse from '../components/MotDePasse.astro'
 ---
-<Compte titre="Créer un compte" h1="Créez votre compte" phrase="Entrez dans la partie." points={['Vos concours sur tous vos appareils', 'Le suivi sur téléphone pour vos joueurs', 'Gratuit, sans publicité', 'Vos données, supprimées quand vous voulez']} onglets nom="Créer un compte" href="/inscription/" description="Créez votre compte PedTanca gratuit. Un prénom, un nom, une adresse e-mail et un mot de passe suffisent.">
+<Compte titre="Créer un compte" h1="Créez votre compte" phrase="Retrouvez vos concours au club comme chez vous." points={['Vos concours sur tous vos appareils', 'Le suivi sur téléphone pour vos joueurs', 'Gratuit, sans publicité', 'Vos données, supprimées quand vous voulez']} onglets nom="Créer un compte" href="/inscription/" description="Créez votre compte PedTanca gratuit. Un prénom, un nom, une adresse e-mail et un mot de passe suffisent.">
   <div id="saisie">
     <Formulaire id="inscription" nom="Création de compte" chemin="/auth/sign-up/email" bouton="Créer mon compte">
       <div class="deux">
@@ -14,10 +14,10 @@ import MotDePasse from '../components/MotDePasse.astro'
       <MotDePasse id="motdepasse" name="password" label="Un mot de passe" nouveau />
       <MotDePasse id="motdepasse2" label="Confirmez le mot de passe" egal="motdepasse" />
       </Formulaire>
-    <p class="info">Le compte est réservé aux personnes de 15 ans et plus. Sans utilisation pendant deux ans, le compte est effacé. Nous vous prévenons avant. <a href="/confidentialite/#compte">Vos données</a></p>
+    <p class="info">Le compte est réservé aux personnes de 15 ans et plus. Si vous ne l’utilisez pas pendant deux ans, nous vous préviendrons avant de le supprimer. <a href="/confidentialite/#compte">Vos données</a></p>
   </div>
   <div id="envoye" hidden>
-    <p class="chapo">Nous avons écrit à <strong id="adresse"></strong>. Cliquez sur le lien du mail pour terminer. Il est valable 24 heures.</p>
+    <p class="chapo">Pour terminer votre inscription, ouvrez le lien envoyé à <strong id="adresse"></strong> dans les vingt-quatre heures.</p>
     <p>Rien reçu&nbsp;? Regardez dans vos courriers indésirables, ou demandez un autre mail.</p>
     <p><button class="bouton contour" type="button" id="renvoyer">Renvoyer le mail</button></p>
     <p id="renvoi-retour" role="status"></p>

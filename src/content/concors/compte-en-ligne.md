@@ -2,38 +2,38 @@
 titre: "Vos concours vous suivent partout"
 titreGoogle: "Retrouver ses concours sur tous ses appareils | Concors"
 nom: "Compte et copie en ligne"
-description: "Avec un compte gratuit, Concors garde une copie de vos concours en ligne. Vous les retrouvez sur un autre appareil, même après une panne."
+description: "Un compte PedTanca gratuit permet de garder une copie de vos concours en ligne et de les retrouver sur un autre appareil."
 image: ../../assets/captures/compte.png
 alt: "Paramètres de Concors : le compte est connecté, et chaque concours du menu porte la mention « Enregistré en ligne »"
 voir: ["/tutoriels/concors/sauvegarder-un-concours/", "/concors/suivi-sur-telephone/", "/concors/hors-ligne/"]
 ---
 
-Un ordinateur tombe toujours en panne la veille du concours, jamais le lendemain. Avec un compte PedTanca, vos inscriptions ne partent pas avec lui.
+Si vous préparez les inscriptions chez vous, vous pourrez retrouver le même concours sur l’ordinateur du club. Il suffit de vous connecter au même compte PedTanca sur les deux appareils.
 
 ## Une copie qui se fait toute seule
 
-Vous vous connectez une fois. Ensuite, chaque équipe inscrite, chaque tirage et chaque score est enregistré sur votre appareil, puis copié en ligne. Vous n’avez aucun bouton à cliquer.
+Une fois le compte connecté, Concors enregistre les inscriptions, les tirages et les scores sur votre appareil, puis en envoie une copie en ligne.
 
-Dans le menu, chaque concours indique où il en est : « Enregistré en ligne », en cours d’envoi, ou pas encore en ligne.
+Le menu indique pour chaque concours si l’envoi est en cours ou si le concours porte la mention « Enregistré en ligne ».
 
 ## Préparer à la maison, jouer au club
 
-Connectez-vous avec le même compte sur un autre appareil, et vos concours y arrivent. Vous inscrivez les équipes sur votre ordinateur le vendredi, et vous ouvrez le concours sur celui du club le samedi.
+Vous pouvez par exemple ouvrir les inscriptions le vendredi sur votre ordinateur, puis continuer le samedi depuis celui du club lorsque la copie en ligne est prête.
 
 Pendant le concours, saisissez les scores sur un seul appareil. Si le même concours a quand même changé à deux endroits, Concors vous montre où en est chaque version et vous laisse choisir. Vous pouvez aussi garder les deux.
 
 ## Et sans internet ?
 
-Rien ne s’arrête. Vos concours sont toujours enregistrés sur l’appareil, et un bandeau rouge vous prévient que la copie en ligne attend. Les changements partent dès que la connexion revient.
+Si la connexion coupe pendant une partie, vous pouvez continuer à saisir les résultats. Concors les conserve sur votre appareil et affiche un bandeau rouge jusqu’à ce qu’il puisse reprendre l’envoi.
 
 ## Le compte reste facultatif
 
-Sans compte, Concors marche [comme avant](/concors/hors-ligne/) : tout reste sur votre appareil, et rien n’est envoyé.
+Vous pouvez également [utiliser Concors sans compte](/concors/hors-ligne/). Dans ce cas, les concours restent sur l’appareil où vous les avez créés.
 
-Avec un compte, les noms des joueurs et les scores sont copiés chez un hébergeur français. Ils ne sont pas publiés. Supprimer un concours l’efface aussi de votre compte, et la page [Confidentialité](/confidentialite/#compte) explique le reste.
+La copie privée de vos concours, qui contient notamment les noms des joueurs et les scores, est stockée chez un hébergeur français. Lorsque vous supprimez un concours, il est aussi retiré de votre compte. La page [Confidentialité](/confidentialite/#compte) détaille les données enregistrées.
 
 ## Ce que le compte débloque aussi
 
-C’est lui qui permet le [suivi sur téléphone](/concors/suivi-sur-telephone/) : vos joueurs scannent un QR code et suivent leurs parties. Eux n’ont pas besoin de compte.
+Le compte vous permet également d’activer le [suivi sur téléphone](/concors/suivi-sur-telephone/). Une fois le QR code affiché, les joueurs peuvent suivre leurs parties sans avoir à créer de compte.
 
 [Créer un compte gratuit](/inscription/)

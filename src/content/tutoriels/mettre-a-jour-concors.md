@@ -1,7 +1,7 @@
 ---
 titre: "Mettre Concors à jour"
 nom: "Mettre à jour"
-description: "Savoir quelle version vous utilisez, installer la nouvelle sur Windows, Mac, Linux ou tablette, et choisir le bon moment."
+description: "Vérifiez la version de Concors et installez la mise à jour en suivant la procédure adaptée à votre appareil."
 etape: "Avant le concours"
 ordre: 15
 image: ../../assets/illustrations/table.webp
@@ -11,7 +11,7 @@ voir: ["/blog/", "/tutoriels/concors/faire-un-concours-d-essai/", "/signaler/"]
 
 ## Connaître sa version
 
-Le numéro est écrit tout en bas du menu, à gauche.
+Pour retrouver la version installée, regardez le numéro affiché en bas du menu de gauche.
 
 ## Chercher une nouvelle version
 
@@ -19,7 +19,7 @@ Le numéro est écrit tout en bas du menu, à gauche.
 2. Ouvrez **Paramètres**, en bas du menu.
 3. Cliquez sur **Vérifier les mises à jour**.
 
-Concors vérifie aussi tout seul de temps en temps.
+Concors peut également vous signaler une mise à jour lorsqu’il effectue sa vérification automatique.
 
 ## Installer la mise à jour
 
@@ -27,10 +27,10 @@ Concors vérifie aussi tout seul de temps en temps.
 - **Mac** : cliquez sur **Télécharger**, puis remplacez l’application dans le dossier Applications.
 - **En ligne et sur tablette** : la nouvelle version s’installe à la prochaine ouverture.
 
-Vos concours sont conservés.
+Après la mise à jour, les concours enregistrés restent disponibles.
 
 ## Le bon moment
 
-Jamais le matin du concours. Faites la mise à jour quelques jours avant, puis un petit [essai](/tutoriels/concors/faire-un-concours-d-essai/) avec votre imprimante et votre écran.
+Préférez faire la mise à jour quelques jours avant le concours, afin de garder le temps de vérifier votre écran et votre imprimante avec un [essai](/tutoriels/concors/faire-un-concours-d-essai/).
 
-« Vérification impossible » veut simplement dire qu’il n’y a pas de réseau. Vous pouvez utiliser Concors normalement.
+Si le message « Vérification impossible » s’affiche, contrôlez votre connexion et réessayez plus tard. Vous pouvez continuer à utiliser votre version de Concors.

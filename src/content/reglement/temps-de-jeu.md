@@ -2,7 +2,7 @@
 titre: "Temps de jeu et retards à la pétanque"
 titreGoogle: "Temps pour jouer une boule à la pétanque : 1 minute"
 nom: "Temps de jeu"
-description: "Une minute pour jouer, deux minutes pour chercher une boule, un quart d’heure de retard toléré : toutes les durées à connaître."
+description: "Retrouvez les délais prévus pour lancer une boule, chercher le but, arriver après le début d’une partie ou demander un temps mort."
 ordre: 7
 dessin: "temps"
 voir: ["/reglement/cartons-et-sanctions/", "/reglement/nouveautes-2027/", "/concors/retards-abandons-erreurs/"]
@@ -10,19 +10,19 @@ voir: ["/reglement/cartons-et-sanctions/", "/reglement/nouveautes-2027/", "/conc
 
 ## Combien de temps a-t-on pour jouer une boule ?
 
-Une minute. Elle démarre quand le but ou la boule précédente s’arrête, ou quand la mesure est terminée.
+Vous avez une minute après l’arrêt du but ou de la boule précédente, ou à partir de la fin de la mesure s’il a fallu mesurer.
 
 *Article 21*
 
 ## Combien de temps a-t-on pour lancer le but ?
 
-Une minute aussi, pour le lancer ou pour le placer.
+Le délai est également d’une minute pour lancer le but ou le placer.
 
 *Article 7*
 
 ## Que risque-t-on si on dépasse le temps ?
 
-Un carton jaune pour toute l’équipe.
+Le dépassement du temps entraîne un carton jaune pour toute l’équipe.
 
 Si un joueur de l’équipe avait déjà un carton jaune ou orange, il perd une boule. En cas de nouveau dépassement, c’est le joueur dans le cercle qui est sanctionné, selon les cartons qu’il a déjà.
 
@@ -30,7 +30,7 @@ Si un joueur de l’équipe avait déjà un carton jaune ou orange, il perd une 
 
 ## Combien de temps peut-on chercher une boule ou un but ?
 
-Deux minutes. Après, le but perdu est nul, et la boule perdue est remplacée.
+La recherche dure au maximum deux minutes. Passé ce délai, un but perdu est déclaré nul et une boule perdue est remplacée.
 
 *Articles 9 et 11*
 
@@ -52,7 +52,7 @@ Si ses partenaires gagnent, il joue la suivante. Dans une poule, il peut jouer l
 
 ## Peut-on quitter le terrain pendant une partie ?
 
-Seulement avec l’accord de l’arbitre. La partie continue, et vos partenaires gardent une minute pour jouer chaque boule.
+Vous pouvez quitter le terrain avec l’autorisation de l’arbitre. Pendant votre absence, vos partenaires disposent toujours d’une minute par lancer.
 
 Si vous n’êtes pas revenu au moment de jouer, vous perdez une boule par minute.
 
@@ -68,7 +68,7 @@ Dans les parties en temps limité, le joueur a droit à la même pause, mais le 
 
 ## Peut-on demander un temps mort ?
 
-Seulement si l’organisateur l’a prévu, avec l’accord de la fédération. Il dure 2 minutes, et le coach le demande à l’arbitre avant la fin de la mène.
+Si l’organisateur a prévu les temps morts avec l’accord de la fédération, le coach peut demander une pause de deux minutes à l’arbitre avant la fin de la mène.
 
 Il n’y en a jamais dans les parties en temps limité.
 

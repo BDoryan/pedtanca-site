@@ -53,6 +53,13 @@ const flux = await readFile(new URL('rss.xml', dist), 'utf8')
 for (const [, lien] of flux.matchAll(/<link>https:\/\/www\.pedtanca\.fr(\/blog\/[^<]+)<\/link>/g)) verifier(adresses.has(lien), `rss.xml : lien cassé vers ${lien}`)
 verifier(flux.includes('<item>'), 'rss.xml : aucun article')
 
+const indexIA = await readFile(new URL('llms.txt', dist), 'utf8')
+const adressesIA = [...indexIA.matchAll(/\]\((https:\/\/www\.pedtanca\.fr[^)]+)\)/g)].map((lien) => lien[1])
+verifier(adressesIA.length > 0, 'llms.txt : aucune page du site recommandée')
+for (const adresse of adressesIA) {
+  verifier(plan.includes(`<loc>${adresse}</loc>`), `llms.txt : page absente du plan de site ${adresse}`)
+}
+
 // 2. Accessibilité (axe, WCAG 2.2 AA) et utilisation au clavier
 const navigateur = await chromium.launch({ channel: 'chrome' })
 const ecrans = { ordinateur: { width: 1440, height: 900 }, telephone: { width: 360, height: 740 } }

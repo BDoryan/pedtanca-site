@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro'
 import Newsletter from '../../components/Newsletter.astro'
 ---
-<Base titre="La newsletter de PedTanca" description="Une fois par mois, les nouveautés des logiciels PedTanca et des conseils pour vos concours de pétanque. Désinscription en un clic." fil={[{ nom: 'Newsletter', href: '/newsletter/' }]} nonReferencee>
+<Base titre="La newsletter de PedTanca" description="Recevez les nouveautés de PedTanca et des conseils pour vos concours de pétanque. Chaque message contient un lien de désinscription." fil={[{ nom: 'Newsletter', href: '/newsletter/' }]} nonReferencee>
   <div class="page">
     <div class="pile">
       <h1>Les nouvelles de PedTanca</h1>
-      <p class="chapo">Un mail par mois, pas plus.</p>
+      <p class="chapo">Chaque mois, nous vous écrivons pour partager les nouveautés de Concors et un conseil pour vos concours.</p>
       <ul class="liste">
         <li>Les nouveautés de Concors, expliquées simplement</li>
         <li>Un conseil pour organiser vos concours</li>
@@ -14,8 +14,8 @@ import Newsletter from '../../components/Newsletter.astro'
     </div>
     <div class="inscription">
       <Newsletter id="lettre-page" />
-      <p>Nous vous enverrons d’abord un mail de confirmation. Sans clic de votre part, votre adresse est effacée après 7 jours.</p>
-      <p>Votre adresse ne sert qu’à cet envoi. Chaque mail contient un lien pour vous désinscrire. <a href="/confidentialite/">Confidentialité</a></p>
+      <p>Pour confirmer votre inscription, cliquez sur le lien que nous vous envoyons par e-mail. Si vous ne le faites pas, l’adresse est effacée après sept jours.</p>
+      <p>Nous utilisons votre adresse pour cette newsletter et vous pouvez vous désinscrire depuis chacun de nos messages. <a href="/confidentialite/">Confidentialité</a></p>
     </div>
   </div>
 </Base>

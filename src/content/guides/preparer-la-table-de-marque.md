@@ -2,14 +2,14 @@
 titre: "Préparer la table de marque"
 titreGoogle: "Table de marque d’un concours de pétanque : la préparer"
 nom: "Table de marque"
-description: "Le matériel à emporter, les essais à faire la veille et la bonne disposition de la table pour ne pas être débordé le jour du concours."
+description: "Organisez la table de marque pour que les bénévoles puissent accueillir les équipes, saisir les scores et afficher le tirage simplement."
 ordre: 7
 image: ../../assets/illustrations/essai.webp
 alt: "Un essai du logiciel sur un ordinateur portable, la veille du concours"
 voir: ["/guides/repartir-les-roles/", "/guides/organiser-un-concours-de-petanque/", "/concors/hors-ligne/"]
 ---
 
-La table de marque est prête quand un bénévole peut inscrire une équipe, retrouver une partie et noter un score sans se lever.
+Installez la table de marque de façon à pouvoir inscrire une équipe, retrouver sa rencontre et noter son score sans quitter votre place.
 
 ## La liste du matériel
 
@@ -32,18 +32,18 @@ La table de marque est prête quand un bénévole peut inscrire une équipe, ret
 
 ## La disposition
 
-Séparez les inscriptions et les questions. Une personne accueille à un bout de la table, une autre saisit les noms à l’autre bout, avec de la place autour du clavier.
+Si deux bénévoles partagent la table, laissez à l’un assez de place pour accueillir et répondre aux joueurs pendant que l’autre saisit les noms et les scores.
 
-Tournez l’écran pour que les joueurs ne le lisent pas par-dessus votre épaule. Ils auront [le leur](/concors/ecran-public/), ou une feuille affichée un peu plus loin. L’attroupement se fera là-bas.
+Gardez l’ordinateur orienté vers les bénévoles et mettez à disposition [un écran public](/concors/ecran-public/) ou une feuille un peu plus loin. Les équipes pourront y chercher leur prochain terrain sans s’arrêter à la table.
 
-Ajoutez le [QR code du concours](/concors/suivi-sur-telephone/) à la buvette : ceux qui le scannent n’auront plus besoin de se lever.
+Si vous utilisez le [suivi sur téléphone](/concors/suivi-sur-telephone/), affichez aussi le QR code à la buvette pour que les joueurs puissent le scanner pendant la pause.
 
 ## Juste avant le tirage
 
 - Comptez les équipes présentes et comparez avec votre liste.
-- Vérifiez que vous êtes bien dans le vrai concours, et pas dans l’essai de la veille.
+- Vérifiez le nom et la date du concours affiché avant de lancer les rencontres.
 - Demandez une dernière fois si quelqu’un attend pour s’inscrire.
 
 ## Avant de tout ranger
 
-Faites relire les derniers scores par quelqu’un d’autre. Gardez le classement en PDF et une [sauvegarde du concours](/tutoriels/concors/sauvegarder-un-concours/) pour les archives du club.
+Avant de débrancher le matériel, demandez à un autre bénévole de relire les derniers scores. Conservez ensuite le classement en PDF et une [sauvegarde du concours](/tutoriels/concors/sauvegarder-un-concours/) pour les archives.

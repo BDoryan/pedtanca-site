@@ -2,7 +2,7 @@
 titre: "Ajouter une équipe en retard, ou signaler un abandon"
 titreGoogle: "Équipe en retard ou abandon : que faire dans Concors"
 nom: "Retard et abandon"
-description: "Faire entrer une équipe après le début du concours, ou retirer celle qui s’en va, sans fausser les résultats des autres."
+description: "Inscrivez une équipe arrivée après le tirage ou signalez un abandon depuis la vue Participants de Concors."
 etape: "Pendant le concours"
 ordre: 10
 image: ../../assets/captures/fiche-equipe.png
@@ -14,11 +14,11 @@ voir: ["/concors/retards-abandons-erreurs/", "/guides/nombre-impair-d-equipes/",
 
 1. En haut, cliquez sur **Participants**.
 2. Sous la recherche, cliquez sur **Équipe en retard** et tapez les noms.
-3. Si une équipe est exemptée, choisissez **Jouer tout de suite** ou **Au tour suivant**. Sinon, cliquez sur **Ajouter cette équipe** : elle entre au prochain tirage.
+3. Si une équipe est exemptée, indiquez si les deux équipes peuvent **Jouer tout de suite** ou si la nouvelle doit entrer **Au tour suivant**. En l’absence d’exemption, cliquez sur **Ajouter cette équipe** pour l’inscrire au prochain tirage.
 
-Chaque tour manqué compte comme une défaite d’office, 6 à 13 pour un concours en 13 points. Prévenez l’équipe avant de l’inscrire.
+Avant de valider, indiquez à l’équipe que les tours manqués compteront comme des défaites d’office, 6 à 13 pour un concours en treize points.
 
-Ce bouton n’existe pas avec des poules, car leur composition est fixée.
+Une fois le tirage des poules effectué, leur composition est fixée.
 
 ## Une équipe abandonne
 
@@ -29,7 +29,7 @@ Si elle avait une partie en cours, son adversaire gagne d’office, au [score pr
 
 ## À la mêlée tournante
 
-Les boutons s’appellent **Joueur en retard** et **Abandon du joueur**. La partie en cours continue pour ses partenaires : saisissez son score normalement.
+En mêlée tournante, utilisez **Joueur en retard** ou **Abandon du joueur**. Si les partenaires du joueur parti sont déjà sur le terrain, laissez-les terminer la rencontre et saisissez son résultat comme prévu.
 
 ## Une erreur ?
 

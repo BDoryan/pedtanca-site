@@ -15,7 +15,7 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
   <header class="tete graphite">
     <div class="pile">
       <h1>Un logiciel de concours de pétanque né dans un club</h1>
-      <p class="chapo">Je m’appelle Doryan Bessiere, et je suis membre d’un club de pétanque.</p>
+      <p class="chapo">Je m’appelle Doryan Bessiere. C’est en aidant à organiser les concours de mon club que j’ai eu l’idée de Concors.</p>
       <a class="suite" href="#histoire">Lire l’histoire de PedTanca <span aria-hidden="true">↓</span></a>
     </div>
     <div class="image"><Picture src={concours} formats={['avif', 'webp']} widths={[480, 766]} sizes="(max-width: 860px) 92vw, 52vw" alt="Un concours de pétanque sur la place d’un village, devant les platanes et l’église" loading="eager" fetchpriority="high" /></div>
@@ -25,8 +25,8 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
     <div class="recit pile">
       <h2 id="histoire">Tout a commencé à la table de marque</h2>
       <div class="texte">
-        <p>Un jour de concours, il y a ceux qui jouent, et ceux qui font jouer les autres. À la table de marque, des bénévoles inscrivent les équipes, tirent les parties au sort, notent les scores et refont le classement. Tout repose sur eux, et ils n’ont pas toujours le temps de sortir leurs boules.</p>
-        <p>En regardant comment s’organisaient les concours, je me suis dit qu’un outil simple pouvait leur rendre une partie de leur journée.</p>
+        <p>Au club, j’ai vu les bénévoles enchaîner les inscriptions, les tirages et les résultats avant de refaire le classement à la main. Le temps de préparer le prochain tour, certains n’avaient même pas l’occasion de jouer.</p>
+        <p>Je me suis demandé comment leur faire gagner du temps tout en gardant les habitudes qui fonctionnaient déjà à la table de marque.</p>
       </div>
     </div>
 
@@ -34,15 +34,15 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
       <li data-apparition>
         <div class="texte">
           <h3>Un premier logiciel pour mon club</h3>
-          <p>Je l’ai appelé PetanqueManager. Il faisait le tirage, gardait les scores et donnait le classement. Il était fait pour mon club. Puis les années ont passé, et je ne le maintenais plus.</p>
+          <p>J’ai appelé ce premier logiciel PetanqueManager. Je l’avais créé pour mon club, afin de lui permettre de tirer les rencontres, de garder les scores et d’établir le classement au même endroit. Avec les années, j’ai arrêté de le maintenir, mais l’idée m’est restée.</p>
         </div>
         <div class="image"><Picture src={papier} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 83vw, 45vw" alt="Un organisateur compare son tableau de concours sur papier et son ordinateur" loading="lazy" /></div>
       </li>
       <li data-apparition>
         <div class="texte">
           <h3>Tout reprendre, pour tous les clubs</h3>
-          <p>J’ai fini par rouvrir ce projet étudiant, et j’ai tout réécrit. J’ai gardé les repères des habitués, avec les équipes par numéro, les parties par tour et les scores saisis depuis le tableau.</p>
-          <p>Ce logiciel s’appelle aujourd’hui <a href="/concors/">Concors</a>. Il gère les concours en 4 parties, les poules et la mêlée. Il fonctionne sans internet au bord des terrains, et il est gratuit pour tout le monde.</p>
+          <p>Quand j’ai repris ce projet étudiant, j’ai réécrit le logiciel en conservant ce qui nous aidait à la table de marque. Les équipes gardent leur numéro, les parties restent regroupées par tour et les résultats se saisissent depuis le tableau.</p>
+          <p>Ce travail a donné <a href="/concors/">Concors</a>, un logiciel gratuit pour les concours en quatre parties, en poules ou à la mêlée. Je tenais à ce qu’il puisse aussi servir au bord des terrains, où une connexion internet n’est pas toujours disponible.</p>
           <p><a class="suite" href="/blog/concors-premiere-version/">Lire mon annonce de lancement</a></p>
         </div>
         <div class="capture"><Picture src={tableau} formats={['avif', 'webp']} widths={[400, 766, 1100]} sizes="(max-width: 860px) 83vw, 45vw" alt="Le tableau de Concors affiche les équipes et les scores d’un concours en quatre parties" loading="lazy" /></div>
@@ -50,8 +50,8 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
       <li data-apparition>
         <div class="texte">
           <h3>PedTanca, pour la suite</h3>
-          <p>Un club, ce n’est pas seulement un concours. PedTanca est le nom de la suite de logiciels que je construis autour de cette idée, avec des outils simples pour celles et ceux qui font vivre la pétanque. Concors en est le premier.</p>
-          <p>Son nom rappelle l’origine du mot pétanque. En provençal, <span lang="oc">pè tanca</span> désigne le pied planté au sol.</p>
+          <p>J’ai appelé PedTanca le projet qui réunit ces outils pour les clubs. Concors en est le premier logiciel et j’aimerais construire la suite de la même façon, en partant des tâches que les bénévoles accomplissent au quotidien.</p>
+          <p>Le nom PedTanca reprend l’image du pied planté au sol, que l’on retrouve dans le provençal <span lang="oc">pè tanca</span> et dans l’origine du mot pétanque.</p>
         </div>
         <div class="signature" aria-hidden="true"><img src={marque} alt="" width="284" height="70" loading="lazy" /></div>
       </li>
@@ -63,7 +63,7 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
     <ul>
       <li><h3>Des mots de tous les jours</h3><p>Si un bénévole doit demander ce que veut dire un bouton, c’est le bouton qu’il faut changer.</p></li>
       <li><h3>Gratuit et libre</h3><p>Le code de Concors est public. Un club peut s’en servir sans rien payer, et sans dépendre de moi.</p></li>
-      <li><h3>Vos concours vous appartiennent</h3><p>Ils restent sur votre appareil, sauf si vous choisissez d’en garder une copie en ligne. Concors fonctionne sans compte et sans connexion.</p></li>
+      <li><h3>Vos concours vous appartiennent</h3><p>Vos concours sont enregistrés sur votre appareil. Vous pouvez les gérer sans compte ni connexion, puis décider si vous souhaitez en garder une copie en ligne.</p></li>
     </ul>
     <div class="boutons">
       <a class="bouton" href="/contact/">M’écrire</a>

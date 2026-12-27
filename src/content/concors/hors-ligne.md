@@ -2,26 +2,26 @@
 titre: "Un logiciel de pétanque qui marche sans internet"
 titreGoogle: "Logiciel de pétanque sans internet et sans compte | Concors"
 nom: "Hors ligne"
-description: "Pas de réseau au boulodrome ? Concors fonctionne hors ligne, sans compte, et garde vos concours sur votre appareil."
+description: "Vous pouvez gérer un concours sans réseau ni compte. Concors conserve les inscriptions, les tirages et les scores sur votre appareil."
 image: ../../assets/captures/sauvegarde.png
 alt: "Tableau de bord de Concors, avec un concours en cours et les boutons pour le sauvegarder ou en restaurer un"
 voir: ["/tutoriels/concors/sauvegarder-un-concours/", "/concors/telecharger/", "/guides/preparer-la-table-de-marque/"]
 ---
 
-Beaucoup de terrains sont loin d’une bonne connexion. Concors a été pensé pour eux : le tirage, les scores, le classement, l’impression et l’écran public n’ont pas besoin de réseau.
+Même si le réseau passe mal au boulodrome, vous pouvez tirer les rencontres, noter les scores et afficher le classement. L’impression et l’écran public restent également disponibles sur votre appareil.
 
 ## Installé, ou dans le navigateur
 
 - **Installé sur un ordinateur**, Concors s’ouvre sans internet. C’est la solution la plus sûre pour l’ordinateur du club.
 - **Dans un navigateur**, il fonctionne aussi hors ligne, à condition de l’avoir ouvert une première fois en entier avec internet, sur le même appareil et dans le même navigateur.
 
-Faites l’essai la veille : coupez le Wi-Fi, fermez Concors, puis rouvrez-le. S’il s’affiche, vous êtes prêt.
+Pour vérifier que votre appareil est prêt, ouvrez Concors la veille avec internet, puis coupez le Wi-Fi et rouvrez le logiciel dans le même navigateur si vous utilisez la version web.
 
 ## Vos concours restent chez vous
 
-Chaque inscription et chaque score sont enregistrés tout de suite sur l’appareil. Si l’ordinateur s’éteint, vous reprenez où vous en étiez.
+Concors enregistre chaque inscription et chaque score à mesure que vous les saisissez. Si votre appareil s’éteint, vous reprenez le concours là où il a été enregistré.
 
-Vous voulez les retrouver sur un autre appareil ? Un [compte gratuit](/concors/compte-en-ligne/) en garde une copie en ligne. Quand le réseau manque, Concors continue et envoie les changements plus tard.
+Si vous souhaitez rouvrir le concours sur un autre appareil, vous pouvez en garder une copie en ligne avec un [compte gratuit](/concors/compte-en-ligne/). Les changements saisis hors ligne sont envoyés lorsque la connexion revient.
 
 ## Pensez à la sauvegarde
 
@@ -29,4 +29,4 @@ Sans compte, dans un navigateur, effacer l’historique et les données des site
 
 ## Ce qui demande une connexion
 
-Télécharger Concors, le mettre à jour, copier vos concours en ligne et le [suivi sur téléphone](/concors/suivi-sur-telephone/). Si le réseau tombe, le concours continue : seuls les téléphones des joueurs attendent son retour.
+Il vous faut internet pour télécharger ou mettre à jour Concors, envoyer une copie en ligne et publier le [suivi sur téléphone](/concors/suivi-sur-telephone/). Si la connexion coupe, les joueurs verront le dernier état envoyé pendant que vous continuez à gérer le concours.

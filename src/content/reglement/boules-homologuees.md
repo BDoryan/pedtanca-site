@@ -2,7 +2,7 @@
 titre: "Quelles boules de pétanque sont autorisées ?"
 titreGoogle: "Boules de pétanque homologuées : poids et diamètre"
 nom: "Boules homologuées"
-description: "Poids, diamètre, marquage : comment savoir si vos boules sont acceptées en compétition, et ce que vous risquez si elles ne le sont pas."
+description: "Vérifiez les dimensions, le poids et le marquage exigés pour vos boules de compétition, ainsi que les règles en cas d’usure."
 ordre: 9
 dessin: "boule"
 voir: ["/reglement/nombre-de-boules-et-de-joueurs/", "/reglement/cartons-et-sanctions/", "/reglement/lexique/"]
@@ -10,7 +10,7 @@ voir: ["/reglement/nombre-de-boules-et-de-joueurs/", "/reglement/cartons-et-sanc
 
 ## Quels sont le poids et le diamètre d’une boule de pétanque ?
 
-De 650 à 800 grammes, et de 7,05 à 8 cm de diamètre.
+Une boule réglementaire pèse entre 650 et 800 grammes et mesure entre 7,05 et 8 cm de diamètre.
 
 La boule doit aussi être en métal, creuse, et d’un modèle agréé par la fédération internationale.
 
@@ -18,7 +18,7 @@ La boule doit aussi être en métal, creuse, et d’un modèle agréé par la f�
 
 ## Comment reconnaître une boule de compétition ?
 
-La marque du fabricant et le poids sont gravés dessus, et on peut encore les lire.
+La marque du fabricant et le poids doivent être gravés sur la boule et rester lisibles.
 
 Votre nom ou vos initiales peuvent être gravés aussi.
 
@@ -34,7 +34,7 @@ Elles doivent venir d’un fabricant agréé.
 
 ## Peut-on jouer avec des boules de loisir ?
 
-Entre amis, bien sûr. En compétition, non : elles ne sont pas homologuées.
+Les boules de loisir conviennent pour jouer entre amis. Pour la compétition, il faut des boules homologuées.
 
 Pour un concours amical, c’est l’organisateur qui décide. Dites-le sur l’affiche, pour éviter une dispute à la table de marque.
 
@@ -42,7 +42,7 @@ Pour un concours amical, c’est l’organisateur qui décide. Dites-le sur l’
 
 ## Que risque-t-on avec une boule truquée ?
 
-L’exclusion immédiate de la compétition, pour le joueur et pour ses partenaires.
+Le joueur et ses partenaires sont immédiatement exclus de la compétition.
 
 Une boule truquée contient du plomb, du sable ou du mercure, par exemple, ou a été modifiée après sa fabrication. Il est aussi interdit de la recuire pour changer sa dureté.
 
@@ -72,7 +72,7 @@ C’est le plus gros morceau qui compte pour la mène. Vous la remplacez aussit�
 
 ## Quelles sont les dimensions du but ?
 
-30 mm de diamètre, à 1 mm près, et entre 10 et 18 grammes. Il est en bois ou en matière synthétique, et peut être peint.
+Le but mesure 30 mm de diamètre, à 1 mm près, et pèse entre 10 et 18 grammes. Il peut être en bois ou en matière synthétique et être peint.
 
 Un aimant ne doit pas pouvoir le ramasser.
 

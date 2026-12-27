@@ -2,7 +2,7 @@
 titre: "Cartons et sanctions à la pétanque"
 titreGoogle: "Cartons à la pétanque : jaune, orange, rouge et noir"
 nom: "Cartons et sanctions"
-description: "Jaune, orange, rouge, noir : ce que chaque carton change pour le joueur, et les comportements interdits sur le terrain."
+description: "Retrouvez les effets de chaque carton et les règles de conduite qui s’appliquent aux joueurs pendant une partie de pétanque."
 ordre: 8
 dessin: "cartons"
 voir: ["/reglement/temps-de-jeu/", "/reglement/boules-homologuees/", "/reglement/nouveautes-2027/"]
@@ -10,7 +10,7 @@ voir: ["/reglement/temps-de-jeu/", "/reglement/boules-homologuees/", "/reglement
 
 ## Que veut dire chaque carton à la pétanque ?
 
-Le jaune avertit, l’orange annule une boule, le rouge fait manquer une mène, le noir exclut.
+Le carton jaune signale un avertissement. Les sanctions suivantes peuvent annuler une boule, faire manquer une mène ou entraîner une exclusion.
 
 - **Jaune**, première faute : un avertissement officiel.
 - **Orange**, deuxième faute : la boule jouée, ou à jouer, est annulée.
@@ -33,19 +33,19 @@ Non. Un avertissement n’est donné qu’après une faute constatée.
 
 ## A-t-on le droit d’utiliser son téléphone ?
 
-Non, pas pendant les parties. L’interdiction vaut pour tout appareil connecté.
+Les téléphones et les autres appareils connectés sont interdits pendant la partie.
 
 *Article 40*
 
 ## Peut-on boire de l’alcool ou fumer sur le terrain ?
 
-Non, ni l’un ni l’autre, et la cigarette électronique est interdite aussi.
+L’alcool, la cigarette et la cigarette électronique sont interdits sur le terrain.
 
 *Article 40*
 
 ## Quelle tenue faut-il porter ?
 
-Des chaussures entièrement fermées, qui protègent les orteils et les talons. Il est interdit de jouer torse nu.
+Les joueurs doivent porter des chaussures entièrement fermées qui couvrent les orteils et les talons. Ils doivent aussi garder le haut du corps couvert.
 
 Après un premier avertissement, un joueur qui ne respecte pas ces règles peut être exclu d’une mène, puis de la compétition.
 
@@ -53,7 +53,7 @@ Après un premier avertissement, un joueur qui ne respecte pas ces règles peut 
 
 ## Où doivent se placer les adversaires pendant un lancer ?
 
-Derrière le joueur ou au-delà du but, sur le côté, et à 2 mètres au moins.
+Les adversaires se placent sur le côté, derrière le joueur ou au-delà du but, à une distance d’au moins deux mètres.
 
 Ils ne marchent pas, ne font pas de gestes et restent silencieux. Seuls les partenaires peuvent se tenir entre le cercle et le but.
 

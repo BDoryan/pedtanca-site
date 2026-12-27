@@ -1,7 +1,7 @@
 ---
 titre: "Corriger un score"
 nom: "Corriger un score"
-description: "Changer les points ou l’équipe gagnante d’une partie terminée, même plusieurs tours après, sans refaire le concours."
+description: "Rouvrez une rencontre pour corriger les points ou le vainqueur et retrouver un classement à jour sans reprendre tout le concours."
 etape: "Pendant le concours"
 ordre: 9
 image: ../../assets/captures/correction.png
@@ -12,19 +12,19 @@ voir: ["/concors/retards-abandons-erreurs/", "/concors/classement/", "/tutoriels
 ## Changer le résultat
 
 1. Trouvez la partie dans le **Tableau**, ou dans la fiche de l’équipe.
-2. Cliquez sur le résultat, ou sur le petit crayon. La fenêtre **Corriger le résultat** s’ouvre.
+2. Cliquez sur le résultat ou sur le crayon pour ouvrir la fenêtre **Corriger le résultat**.
 3. Si le gagnant est faux, cliquez sur la bonne équipe, sous **Qui a gagné ?**
 4. Cliquez sur les bons points de l’équipe perdante.
 
-Le classement est recalculé tout de suite.
+Dès que vous validez la correction, Concors actualise le classement.
 
 ## Ce qui ne change pas
 
-Les parties déjà tirées gardent leurs adversaires, même si le classement a bougé. Seul le prochain tirage en tient compte.
+La correction sera prise en compte au prochain tirage. Les rencontres déjà tirées conservent leurs adversaires.
 
 ## Avec des poules
 
-Une fois le tour suivant tiré, vous pouvez corriger les points, mais plus le gagnant : une autre équipe a déjà pris la suite. Cliquez sur **Annuler** jusqu’à revenir avant ce tirage, puis corrigez.
+Lorsque le tour suivant est déjà tiré, vous pouvez rectifier les points. Pour changer le vainqueur en poules, cliquez d’abord sur **Annuler** jusqu’à revenir avant le tirage qui dépend de ce résultat.
 
 ## Annuler ou corriger ?
 

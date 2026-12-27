@@ -2,14 +2,14 @@
 titre: "Organiser un concours de pétanque par poules"
 titreGoogle: "Concours de pétanque par poules : comment ça marche ?"
 nom: "Concours par poules"
-description: "Combien de poules, qui rencontre qui, à quoi servent le barrage et le cadrage : le concours par poules expliqué avec des exemples."
+description: "Suivez la progression des équipes dans une poule et calculez le nombre de qualifiés avant de préparer le tableau final."
 ordre: 5
 image: ../../assets/illustrations/table.webp
 alt: "Une table de marque pendant un concours de pétanque"
 voir: ["/concors/poules-et-phase-finale/", "/concors/concours-b/", "/tutoriels/concors/organiser-des-poules/"]
 ---
 
-Une poule est un petit groupe d’équipes. Il faut y gagner deux fois pour se qualifier, et perdre deux fois pour sortir. Chacun a donc droit à une erreur.
+Une poule regroupe un petit nombre d’équipes qui jouent leur qualification. Dans cette formule, une première défaite laisse encore une chance d’accéder à la phase finale.
 
 ## Une poule de quatre, partie par partie
 
@@ -24,7 +24,7 @@ Une équipe joue donc deux ou trois parties, et deux équipes sortent de chaque 
 
 ## Et une poule de trois ?
 
-Deux équipes jouent, la troisième attend. Elle rencontre ensuite la gagnante. Si elle gagne aussi, elle est qualifiée. On complète par un barrage pour désigner la seconde équipe.
+Dans une poule de trois, deux équipes jouent pendant que la troisième attend. Celle-ci entre ensuite en jeu contre la gagnante. Si elle remporte la partie, elle se qualifie et les deux autres disputent le barrage.
 
 ## Combien de poules faut-il ?
 
@@ -41,14 +41,14 @@ On fait des poules de quatre, et quelques poules de trois quand le compte ne tom
 
 ## À quoi sert le cadrage ?
 
-Un tableau final a besoin de 2, 4, 8 ou 16 équipes. Avec 6 qualifiées, il y en a deux de trop.
+Le cadrage permet de passer du nombre réel de qualifiés à un tableau de 2, 4, 8 ou 16 équipes. Avec six qualifiés, il faut ramener le tableau à quatre demi-finalistes.
 
-On tire donc deux parties au sort. Les deux gagnantes rejoignent les deux équipes qui n’ont pas joué ce tour : cela fait 4, et les demi-finales peuvent commencer.
+Dans cet exemple, quatre équipes sont tirées au sort pour jouer deux parties de cadrage. Les gagnantes rejoignent en demi-finale les deux équipes dispensées de ce tour.
 
 ## Combien de temps ça dure ?
 
-Avec 16 équipes, les finalistes jouent 5 ou 6 parties. C’est une vraie journée. Pour gagner du temps, le règlement permet de jouer les poules et le cadrage [en 11 points](/reglement/points-et-mesure/).
+Avec seize équipes, les finalistes jouent cinq ou six parties, ce qui peut occuper une journée. Pour estimer votre horaire, tenez compte du fait que les poules et le cadrage peuvent se jouer [en 11 points](/reglement/points-et-mesure/).
 
 ## Que faire des équipes éliminées ?
 
-Proposez-leur un [concours B](/concors/concours-b/). Il leur donne une seconde chance, et la buvette vous remerciera.
+En prévoyant un [concours B](/concors/concours-b/), vous permettez aux équipes éliminées de poursuivre dans un tableau séparé jusqu’à leur propre finale.

@@ -4,12 +4,12 @@ import Base from '../layouts/Base.astro'
 <Base titre="Confidentialité et données personnelles | PedTanca" description="Quelles données PedTanca et Concors utilisent, pourquoi, pendant combien de temps, et comment demander leur suppression. En langage simple." fil={[{ nom: 'Confidentialité', href: '/confidentialite/' }]} nonReferencee>
   <div class="page texte">
     <h1>Vos données, en clair</h1>
-    <p class="chapo">Le responsable de ces données est Doryan Bessiere, créateur de PedTanca. Voici tout ce qui est utilisé, et rien d’autre.</p>
+    <p class="chapo">Doryan Bessiere, créateur de PedTanca, est responsable des données décrites sur cette page.</p>
     <h2>Quand vous visitez ce site</h2>
-    <p>Ce site n’affiche aucune publicité. Il ne dépose aucun cookie, sauf si vous vous connectez à un compte&nbsp;: un seul cookie sert alors à vous garder connecté.</p>
+    <p>Le site n’affiche aucune publicité et utilise un seul cookie lorsque vous vous connectez à un compte, pour maintenir votre session.</p>
     <p>Les pages sont hébergées par GitHub, une entreprise américaine. Pour la sécurité, GitHub enregistre l’adresse IP des visiteurs. Nous n’y avons pas accès. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub</a></p>
-    <p>À votre première visite, nous vous demandons si vous acceptez de partager des statistiques. <strong>Sans votre accord, rien n’est envoyé.</strong> Si vous acceptez, nous recevons l’adresse des pages consultées, le site d’où vous venez et votre système (Windows, Android…). PostHog enregistre également votre navigation sur les pages publiques, notamment vos clics et vos défilements, pour nous aider à améliorer le site.</p>
-    <p>Les formulaires et les pages de connexion et de compte sont exclus de l’enregistrement. Les textes saisis et les recherches sont masqués. Les paramètres et codes ajoutés à l’adresse de la page sont retirés avant l’envoi. La console et le contenu des requêtes réseau ne sont pas enregistrés.</p>
+    <p>Lors de votre première visite, nous vous demandons si vous acceptez que PostHog collecte des statistiques et un enregistrement de votre navigation sur les pages publiques. Si vous donnez votre accord, nous pouvons consulter les adresses des pages visitées, le site d’origine, votre système et les interactions avec les pages, comme les clics et les défilements. <strong>Ces données sont envoyées uniquement avec votre accord.</strong></p>
+    <p>L’enregistrement exclut les formulaires et les pages de connexion et de compte. Les saisies et les recherches sont masquées, et nous retirons les paramètres et codes de l’adresse avant l’envoi. Le replay exclut aussi la console et le contenu des requêtes réseau.</p>
     <p><button class="bouton contour" type="button" data-statistiques hidden>Modifier mon choix</button></p>
     <p>Les boutons de partage sont de simples liens. WhatsApp et Facebook ne reçoivent rien tant que vous ne cliquez pas dessus.</p>
     <h2>Quand vous utilisez Concors</h2>
@@ -23,7 +23,7 @@ import Base from '../layouts/Base.astro'
     </ul>
     <h2>Où vont les statistiques</h2>
     <p>Elles sont traitées par PostHog, sur des serveurs en Europe. Un identifiant tiré au hasard est enregistré sur votre appareil pour relier vos visites entre elles. Comme tout service en ligne, PostHog reçoit aussi votre adresse IP au moment de l’envoi.</p>
-    <p>Vous pouvez changer d’avis à tout moment&nbsp;: pour ce site, avec «&nbsp;Gérer les cookies&nbsp;» en bas de chaque page&nbsp;; pour Concors, dans ses <strong>Paramètres</strong>. Les envois s’arrêtent et l’identifiant est supprimé.</p>
+    <p>Pour changer d’avis sur ce site, utilisez «&nbsp;Gérer les cookies&nbsp;» en bas de page. Dans Concors, vous pouvez modifier séparément votre choix depuis les <strong>Paramètres</strong>. Si vous retirez votre accord, la collecte correspondante s’arrête et son identifiant est supprimé.</p>
     <h2 id="compte">Quand vous créez un compte</h2>
     <p>Le compte est facultatif et réservé aux personnes de 15 ans et plus. Nous enregistrons, pour le faire fonctionner&nbsp;:</p>
     <ul>
@@ -32,7 +32,7 @@ import Base from '../layouts/Base.astro'
       <li>vos appareils connectés, sous une forme courte comme «&nbsp;Firefox, Windows&nbsp;», et la date de votre dernière visite&nbsp;;</li>
       <li>si vous vous connectez dans Concors, une copie de vos concours&nbsp;: leur nom, leurs réglages, les noms des joueurs et les scores.</li>
     </ul>
-    <p>Cette copie sert à retrouver vos concours sur vos autres appareils, ou après une panne. Elle n’est pas publiée, sauf si vous activez vous-même le <a href="#suivi">suivi sur téléphone</a>. Si vous vous déconnectez de Concors, elle reste dans votre compte, mais les changements suivants ne nous sont plus envoyés.</p>
+    <p>Cette copie sert à retrouver vos concours sur vos autres appareils, ou après une panne. Elle n’est pas publiée, sauf si vous activez vous-même le <a href="#suivi">suivi sur téléphone</a>. Si vous vous déconnectez de Concors, la copie déjà enregistrée reste dans votre compte. Les changements effectués après la déconnexion restent sur votre appareil.</p>
     <p>Votre adresse IP sert à bloquer les essais répétés de mots de passe. Elle n’est pas enregistrée avec votre compte. Ces données sont stockées chez OVHcloud, et personne d’autre ne les utilise.</p>
     <p>Dans <a href="/compte/">Mon compte</a>, vous pouvez tout corriger, tout télécharger et tout supprimer vous-même. Sinon, voici quand nous effaçons&nbsp;:</p>
     <ul>
@@ -55,7 +55,7 @@ import Base from '../layouts/Base.astro'
     <h2>Les sauvegardes</h2>
     <p>Pour ne rien perdre en cas de panne, nous sauvegardons les comptes, les concours enregistrés en ligne et leur suivi, les messages et les inscriptions chaque nuit. Une donnée effacée disparaît des sauvegardes au bout de 14 jours.</p>
     <h2>Vos droits</h2>
-    <p>Vous pouvez demander à voir vos données, à les corriger, à les recevoir ou à les faire supprimer. Écrivez-nous avec le <a href="/contact/">formulaire de contact</a>&nbsp;: nous répondons sous un mois. Si la réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+    <p>Pour consulter, corriger, recevoir ou faire supprimer vos données, écrivez-nous depuis le <a href="/contact/">formulaire de contact</a>. Nous vous répondrons sous un mois. Si la réponse ne vous convient pas, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
     <p>Dernière mise à jour&nbsp;: 27 décembre 2026.</p>
   </div>
 </Base>

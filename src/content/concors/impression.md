@@ -2,13 +2,13 @@
 titre: "Imprimer les rencontres et le classement"
 titreGoogle: "Imprimer une feuille de concours de pétanque | Concors"
 nom: "Impression et PDF"
-description: "Des feuilles prêtes à afficher : les rencontres du tour, le classement des équipes ou celui des joueurs. Sur papier ou en PDF."
+description: "Imprimez les rencontres et le classement ou enregistrez-les en PDF pour les afficher, les partager ou les archiver au club."
 image: ../../assets/captures/impression.png
 alt: "Aperçu avant impression du classement par équipes dans Concors"
 voir: ["/tutoriels/concors/imprimer/", "/guides/feuille-de-concours-4-parties/", "/concors/classement/"]
 ---
 
-Un écran, c’est pratique. Une feuille scotchée sur un platane, c’est imbattable.
+Une feuille affichée près des terrains permet aux joueurs de retrouver leur prochaine partie, même lorsqu’ils passent loin de l’écran public. Concors prépare aussi les classements que vous souhaitez conserver après la remise des prix.
 
 ## Quatre documents
 
@@ -19,10 +19,10 @@ Un écran, c’est pratique. Une feuille scotchée sur un platane, c’est imbat
 
 ## Le bon moment pour imprimer
 
-Imprimez les rencontres juste après le tirage. La feuille ne montre que les parties encore en cours : si vous attendez, celles qui sont terminées n’y seront plus.
+Le meilleur moment pour imprimer est juste après le tirage, car la feuille reprend les rencontres encore en cours. Si vous attendez les premiers résultats, les parties déjà terminées disparaîtront de la feuille.
 
 ## Garder une trace en PDF
 
-La même fenêtre permet d’enregistrer un PDF. C’est idéal pour l’envoyer aux joueurs, le mettre sur le site du club ou le garder dans les archives.
+Depuis la fenêtre d’impression, vous pouvez aussi enregistrer un PDF pour l’envoyer aux joueurs, le publier sur le site du club ou l’ajouter aux archives.
 
-Un PDF se lit, mais il ne permet pas de reprendre le concours. Pour cela, faites aussi une [sauvegarde](/tutoriels/concors/sauvegarder-un-concours/).
+Pour reprendre un concours plus tard, gardez aussi une [sauvegarde](/tutoriels/concors/sauvegarder-un-concours/) que Concors pourra rouvrir. Le PDF sert à consulter les résultats.

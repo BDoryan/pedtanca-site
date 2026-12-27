@@ -18,7 +18,7 @@ const total = themes.reduce((n, t) => n + t.questions.length, 0)
 <Base titre="Règlement de la pétanque 2027 : questions et réponses | PedTanca" description="Distance du but, cochonnet sorti, boule nulle, cartons, temps de jeu : le règlement de la pétanque 2027 expliqué simplement, article par article." fil={[{ nom: 'Règlement', href: '/reglement/' }]}>
   <header class="tete pile">
     <h1>Le règlement de la pétanque, en questions simples</h1>
-    <p class="chapo">Une hésitation pendant une partie&nbsp;? Cherchez un mot, ou choisissez un thème.</p>
+    <p class="chapo">Si vous hésitez sur une règle pendant une partie, recherchez un mot ou parcourez les thèmes ci-dessous.</p>
     <Recherche label={`Chercher parmi les ${total} questions`} exemple="cochonnet, minute, carton…" groupes=".themes section" un="question" plusieurs="questions" />
     <p class="liens"><a href={nouveautes2027.href}>Ce qui change en 2027</a> <a href={lexique.href}>Lexique de la pétanque</a></p>
   </header>

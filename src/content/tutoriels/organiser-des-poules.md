@@ -1,7 +1,7 @@
 ---
 titre: "Organiser des poules et une phase finale"
 nom: "Organiser des poules"
-description: "Du tirage des poules à la finale : barrages, cadrage, concours B, et les points à connaître avant de démarrer."
+description: "Préparez les poules, suivez les barrages et lancez la phase finale dans Concors, avec un concours B si vous l’avez prévu."
 etape: "Pendant le concours"
 ordre: 6
 image: ../../assets/captures/poules-terminees.png
@@ -15,15 +15,15 @@ voir: ["/concors/poules-et-phase-finale/", "/guides/concours-par-poules/", "/tut
 2. Activez **Ajouter un concours B** si vous voulez faire rejouer les équipes éliminées.
 3. Inscrivez au moins 6 équipes, puis démarrez.
 
-> Vérifiez bien la liste : on ne peut plus ajouter d’équipe une fois les poules tirées.
+> Relisez la liste des inscrits avant le premier tirage, car il fixe la composition des poules.
 
 ## Jouer les poules
 
 1. Saisissez les scores du premier tour.
-2. Tirez le tour suivant : les gagnants se rencontrent, les perdants aussi. Dans une poule de trois, l’équipe qui attendait rencontre le gagnant.
+2. Tirez le tour suivant pour faire se rencontrer les gagnants entre eux et les perdants entre eux. Dans une poule de trois, l’équipe qui attendait retrouve le premier gagnant.
 3. Saisissez ces scores, puis tirez les **barrages**.
 
-En haut du tableau, chaque poule montre ses équipes qualifiées au fur et à mesure.
+Vous pouvez suivre les qualifications dans la composition des poules, en haut du tableau, à mesure que vous saisissez les résultats.
 
 ## Tirer la phase finale
 
@@ -31,12 +31,12 @@ En haut du tableau, chaque poule montre ses équipes qualifiées au fur et à me
 2. S’il y a un **cadrage**, il se joue en premier.
 3. Continuez tour par tour jusqu’à la finale.
 
-Avec un concours B, les deux tableaux avancent ensemble. Il faut donc finir les parties du A et du B avant de tirer la suite.
+Si vous avez activé le concours B, attendez que les rencontres du A et du B soient terminées avant de tirer la suite, puisque les deux tableaux avancent ensemble.
 
 ## Corriger une partie
 
-Tant que le tour suivant n’est pas tiré, vous pouvez tout changer. Ensuite, seuls les points peuvent être corrigés. Pour changer le gagnant, cliquez d’abord sur **Annuler** jusqu’à revenir avant le tirage.
+Corrigez les points ou le vainqueur avant de lancer le tour suivant. Une fois qu’il est tiré, choisissez **Annuler** jusqu’à revenir avant ce tirage si vous devez changer le vainqueur.
 
 ## Une équipe s’en va
 
-Signalez son abandon : ses prochains adversaires gagnent d’office au [score prévu par le réglage du concours](/concors/score-et-duree/), et le tableau continue.
+Lorsque vous signalez l’abandon d’une équipe, ses prochains adversaires gagnent d’office au [score prévu par le réglage du concours](/concors/score-et-duree/) et vous pouvez continuer le tableau.

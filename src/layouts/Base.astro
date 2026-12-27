@@ -63,6 +63,7 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {!nonReferencee && <link rel="describedby" href="/llms.txt" />}
     <link rel="alternate" type="application/rss+xml" title="Le blog de PedTanca" href="/rss.xml" />
     <link rel="preload" href={bold} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />

@@ -2,13 +2,13 @@
 titre: "Un logiciel simple pour vos concours amicaux"
 titreGoogle: "Logiciel gratuit pour concours de pétanque amical | Concors"
 nom: "Concours amical"
-description: "Vendredi au club, fête de village, tournoi entre collègues : la formule qui convient, et ce que Concors fait pour vous."
+description: "Trouvez une formule adaptée à votre concours amical, que vous organisiez une rencontre au club, une fête de village ou un tournoi entre collègues."
 image: ../../assets/illustrations/concours.webp
 alt: "Un concours de pétanque sur la place d’un village, avec des spectateurs aux terrasses"
 voir: ["/guides/choisir-une-formule-de-concours/", "/concors/melee-tournante/", "/concors/essayer/"]
 ---
 
-Un concours amical n’a pas besoin d’un arbitre ni d’un règlement de dix pages. Il a besoin de parties qui s’enchaînent, et d’un gagnant à applaudir.
+Commencez par imaginer comment les joueurs vont passer la journée. Des habitués auront peut-être envie de changer de partenaires, tandis que des familles venues ensemble préféreront conserver leurs équipes.
 
 ## Quelle formule pour quelle journée ?
 
@@ -19,12 +19,12 @@ Un concours amical n’a pas besoin d’un arbitre ni d’un règlement de dix p
 
 ## Des joueurs qui n’ont jamais joué
 
-Prenez deux minutes avant la première partie. Expliquez où se placer, combien de boules chacun joue, et comment on compte les points. Notre [lexique](/reglement/lexique/) peut servir d’aide-mémoire.
+Si des débutants participent, prenez quelques minutes pour leur montrer où se placer et leur expliquer comment compter les points. Vous pouvez vous appuyer sur notre [lexique de la pétanque](/reglement/lexique/) au moment de présenter le jeu.
 
 ## Et pour un concours officiel ?
 
-Les compétitions fédérales ont leurs propres obligations : licences, arbitre, résultats à transmettre. Demandez à votre comité quel logiciel utiliser. Concors est fait pour les concours amicaux et les concours internes du club.
+Concors est conçu pour les rencontres amicales et les concours internes. Pour une compétition fédérale, votre comité pourra vous préciser les obligations concernant les licences, l’arbitrage, les résultats et le logiciel à utiliser.
 
 ## Une journée réussie tient à peu de chose
 
-Des équipes inscrites à l’heure, un [QR code](/concors/suivi-sur-telephone/) à la buvette, un micro qui marche. Le reste est dans notre guide pour [organiser un concours de A à Z](/guides/organiser-un-concours-de-petanque/).
+En prévoyant une heure de clôture des inscriptions et un moyen d’annoncer les rencontres, vous faciliterez le premier tirage. Un micro ou le [suivi par QR code](/concors/suivi-sur-telephone/) peut vous aider. Notre guide pour [organiser un concours de A à Z](/guides/organiser-un-concours-de-petanque/) reprend les autres étapes.

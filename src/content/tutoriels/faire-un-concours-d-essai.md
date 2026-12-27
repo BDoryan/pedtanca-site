@@ -1,7 +1,7 @@
 ---
 titre: "Faire un concours d’essai"
 nom: "Faire un essai"
-description: "Un concours complet de 8 équipes fictives et 2 tours, pour découvrir Concors en dix minutes sans risquer de se tromper devant les joueurs."
+description: "Simulez huit doublettes et jouez deux tours pour prendre en main le tirage, la saisie des scores et le classement avant votre premier concours."
 etape: "Avant le concours"
 ordre: 2
 image: ../../assets/captures/simulation.png
@@ -12,7 +12,7 @@ voir: ["/tutoriels/concors/creer-un-concours/", "/tutoriels/concors/saisir-les-s
 ## Créer l’essai
 
 1. Cliquez sur **Créer un concours** et appelez-le « Essai ».
-2. Choisissez **Nombre de parties au choix**, puis **Équipes déjà formées**, puis **Doublette**. Cliquez sur **Suivant** à chaque étape.
+2. Sélectionnez **Nombre de parties au choix**, puis **Équipes déjà formées** et **Doublette**, en cliquant sur **Suivant** entre les étapes.
 3. Gardez le réglage par défaut de 13 points, sans limite de temps. Vérifiez le résumé et cliquez sur **Créer le concours**.
 
 ## Inscrire des équipes fictives
@@ -20,11 +20,11 @@ voir: ["/tutoriels/concors/creer-un-concours/", "/tutoriels/concors/saisir-les-s
 1. En haut, cliquez sur **Simulation**.
 2. Tapez **8**, puis cliquez sur **Continuer**.
 
-Huit doublettes aux noms inventés apparaissent dans la liste.
+Après validation, huit doublettes aux noms fictifs apparaissent dans la liste des inscrits.
 
 ## Jouer deux tours
 
-1. Cliquez sur **Démarrer le concours**. Quatre parties s’affichent.
+1. Cliquez sur **Démarrer le concours** pour tirer les quatre rencontres du premier tour.
 2. Dans chaque partie, cliquez sur une équipe, puis sur les points de son adversaire.
 3. Quand les quatre scores sont saisis, cliquez sur **Tirer le tour n°2**.
 4. Saisissez les quatre nouveaux scores.
@@ -32,8 +32,8 @@ Huit doublettes aux noms inventés apparaissent dans la liste.
 
 ## Regarder le résultat
 
-Le classement final s’affiche sous le tableau. Essayez aussi **Écran public** et **Imprimer**, en haut.
+Vous retrouverez le classement final sous le tableau. Pour voir ce que les joueurs pourront consulter, ouvrez aussi **Écran public** ou l’aperçu avec **Imprimer**.
 
 ## Aller plus loin
 
-Recommencez avec 5 équipes pour voir une exemption, puis avec 12 équipes en poules. Quand vous avez fini, supprimez vos essais avec la corbeille, à côté de leur nom.
+Vous pouvez refaire l’essai avec cinq équipes pour observer une exemption, puis avec douze équipes en poules. Pour supprimer chaque essai après l’exercice, utilisez la corbeille à côté de son nom.

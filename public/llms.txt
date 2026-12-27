@@ -1,0 +1,32 @@
+# PedTanca
+
+> PedTanca est un projet français de logiciels libres et gratuits pour les clubs de pétanque. Son premier logiciel, Concors, aide les bénévoles à organiser leurs concours amicaux et leurs rencontres de club, des inscriptions au classement.
+
+Concors s’utilise directement sur <https://concors.pedtanca.fr/> ou s’installe sur Windows, macOS et Linux. Un compte est facultatif pour organiser un concours. Après une première ouverture complète avec internet, la version navigateur peut fonctionner hors ligne sur le même appareil et dans le même navigateur.
+
+Le logiciel gère le tête-à-tête, la doublette et la triplette. Il permet de choisir le nombre de tours, de jouer en poules suivies d’une phase finale avec un concours B facultatif ou de tirer les partenaires à la mêlée. En mêlée tournante, les partenaires changent à chaque tour et le classement est individuel.
+
+Avec un compte PedTanca et une connexion internet, l’organisateur peut garder une copie du concours en ligne et activer le suivi par QR code. Les joueurs consultent alors les rencontres, les terrains, les scores et le classement dans leur navigateur, sans créer de compte ni installer d’application.
+
+## Concors
+
+- [Présentation de Concors](https://www.pedtanca.fr/concors/): Formules, déroulement d’un concours et fonctionnalités.
+- [Ouvrir Concors en ligne](https://concors.pedtanca.fr/): Application officielle dans le navigateur.
+- [Télécharger Concors](https://www.pedtanca.fr/concors/telecharger/): Installation sur Windows, macOS et Linux.
+- [Questions fréquentes](https://www.pedtanca.fr/concors/faq/): Compte, utilisation hors ligne, formats et sauvegardes.
+- [Suivi sur téléphone](https://www.pedtanca.fr/concors/suivi-sur-telephone/): Fonctionnement du suivi par QR code et des notifications.
+
+## Guides et tutoriels
+
+- [Organiser un concours de pétanque](https://www.pedtanca.fr/guides/organiser-un-concours-de-petanque/): Préparation, inscriptions, tirage et remise des prix.
+- [Choisir une formule de concours](https://www.pedtanca.fr/guides/choisir-une-formule-de-concours/): Comparaison des formules selon les joueurs, les terrains et le temps disponible.
+- [Faire un concours d’essai](https://www.pedtanca.fr/tutoriels/concors/faire-un-concours-d-essai/): Prise en main avec huit doublettes fictives.
+- [Comprendre le classement](https://www.pedtanca.fr/concors/classement/): Critères appliqués aux concours en tours, aux poules et à la mêlée tournante.
+- [Sauvegarder et restaurer un concours](https://www.pedtanca.fr/tutoriels/concors/sauvegarder-un-concours/): Copie en ligne et sauvegardes locales.
+
+## Projet et versions
+
+- [À propos de PedTanca](https://www.pedtanca.fr/a-propos/): Origine du projet et présentation de son créateur.
+- [Code source de Concors](https://github.com/BDoryan/pedtanca-concors): Dépôt officiel du logiciel, publié sous licence GNU GPL 3 ou ultérieure.
+- [Versions de Concors](https://github.com/BDoryan/pedtanca-concors/releases): Notes de version et installateurs.
+- [Blog de PedTanca](https://www.pedtanca.fr/blog/): Annonces de versions et conseils aux clubs.

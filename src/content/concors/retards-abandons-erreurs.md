@@ -2,13 +2,13 @@
 titre: "Retards, abandons et erreurs : gardez la main"
 titreGoogle: "Équipe en retard, abandon, score faux à la pétanque | Concors"
 nom: "Retards et abandons"
-description: "Une équipe arrive en retard, une autre s’en va, un score est faux : Concors s’adapte et vous n’avez rien à recommencer."
+description: "Vous pouvez inscrire une équipe en retard, signaler un abandon ou corriger un résultat pendant que le concours avance."
 image: ../../assets/captures/retard.png
 alt: "Fenêtre d’inscription d’une équipe en retard, avec le choix entre jouer tout de suite et attendre le tour suivant"
 voir: ["/tutoriels/concors/gerer-un-retard-ou-un-abandon/", "/tutoriels/concors/corriger-un-score/", "/guides/repartir-les-roles/"]
 ---
 
-Aucun concours ne se déroule comme prévu. L’important est de pouvoir répondre calmement aux joueurs qui attendent devant la table.
+Même après le premier tirage, la table de marque doit parfois gérer une arrivée, un départ ou un résultat mal saisi. Concors vous permet de reprendre chacune de ces situations depuis le concours en cours.
 
 ## Une équipe arrive en retard
 
@@ -17,11 +17,11 @@ Inscrivez-la pendant le concours avec le bouton « Équipe en retard ».
 - Si une équipe est exemptée à ce tour, les deux peuvent jouer ensemble tout de suite.
 - Sinon, l’équipe entre au prochain tirage.
 
-Chaque tour manqué compte comme une défaite d’office, 6 à 13 pour un concours en 13 points. Annoncez-le avant qu’elle accepte de jouer. Cette possibilité n’existe pas avec des poules, car leur composition est fixée au tirage.
+Avant d’inscrire l’équipe, expliquez-lui que chaque tour manqué compte comme une défaite d’office, 6 à 13 pour un concours en 13 points. Une fois les poules tirées, leur composition est fixée.
 
 ## Une équipe abandonne
 
-Signalez son départ sur sa fiche. Son adversaire gagne d’office la partie en cours, au [score prévu par le réglage du concours](/concors/score-et-duree/). L’équipe garde ses anciens résultats, mais elle n’est plus tirée.
+Lorsque vous signalez un abandon sur la fiche de l’équipe, Concors conserve ses résultats passés et la retire des prochains tirages. Son adversaire gagne d’office la partie en cours, au [score prévu par le réglage du concours](/concors/score-et-duree/).
 
 À la mêlée tournante, c’est un joueur seul qui part. Ses partenaires du moment finissent leur partie normalement.
 
@@ -29,8 +29,8 @@ Avec des poules, les prochains adversaires de l’équipe partie gagnent égalem
 
 ## Le score est faux
 
-Un clic sur le résultat suffit pour changer les points, ou même l’équipe gagnante. Avec des poules, le gagnant ne peut plus changer une fois le tour suivant tiré. Il faut alors annuler ce tirage d’abord.
+Pour modifier les points ou le vainqueur, rouvrez le résultat depuis le tableau. Dans des poules, si le tour suivant est déjà tiré, revenez d’abord avant ce tirage pour pouvoir changer le vainqueur.
 
 ## Vous avez cliqué trop vite
 
-Annuler revient sur la dernière action : une inscription, un score, un tirage, et même la fin du concours. Vous pouvez remonter plusieurs actions en arrière. Rétablir fait le chemin inverse, et un tirage rétabli reste identique au premier.
+Le bouton Annuler permet de revenir sur la dernière inscription, un score, un tirage ou même la fin du concours. Vous pouvez remonter plusieurs actions et les remettre en place avec Rétablir, qui reprend les mêmes rencontres.

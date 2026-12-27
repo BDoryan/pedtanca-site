@@ -2,13 +2,13 @@
 titre: "Un concours de pétanque en triplette"
 titreGoogle: "Concours de pétanque en triplette : bien l’organiser | Concors"
 nom: "Triplette"
-description: "Trois joueurs par équipe, deux boules chacun. Moins de terrains à trouver, mais plus de noms à gérer : les points à surveiller."
+description: "En triplette, chaque équipe compte trois joueurs et mobilise moins de terrains à effectif égal. Voici comment préparer les inscriptions."
 image: ../../assets/illustrations/triplette.webp
 alt: "Une équipe de trois joueurs de pétanque sur le terrain"
 voir: ["/concors/doublette/", "/guides/nombre-impair-d-equipes/", "/concors/ecran-public/"]
 ---
 
-Pointeur, milieu, tireur : la triplette est la formation reine de la pétanque. C’est aussi la plus économe en terrains.
+En triplette, trois partenaires jouent ensemble avec deux boules chacun. Comme une rencontre réunit six joueurs, cette formation permet de faire jouer davantage de monde sur les mêmes terrains.
 
 ## Beaucoup de monde sur peu de place
 
@@ -16,11 +16,11 @@ Une partie en triplette réunit 6 joueurs sur un seul terrain. Avec 48 participa
 
 ## Trois noms à vérifier
 
-Une équipe peut être validée avec un nom manquant. Relisez la liste avant de démarrer, surtout si vous récompensez les joueurs un par un : celui qui n’est pas inscrit n’apparaîtra pas au classement.
+Concors accepte une équipe dont un nom manque encore. Pensez à compléter la liste avant le tirage, surtout si les récompenses sont individuelles, puisque chaque joueur doit être inscrit pour figurer au classement.
 
 ## Des annonces plus courtes
 
-Lire 27 noms au micro prend du temps, et personne n’écoute jusqu’au bout. Annoncez les numéros d’équipe et un seul nom de chaque côté. Laissez le détail à l’[écran public](/concors/ecran-public/) ou à la feuille affichée.
+Au micro, annoncez les numéros d’équipe et, si nécessaire, un seul nom de chaque côté. Les joueurs pourront retrouver tous leurs partenaires sur l’[écran public](/concors/ecran-public/) ou sur la feuille affichée.
 
 ## Quand il manque un joueur
 

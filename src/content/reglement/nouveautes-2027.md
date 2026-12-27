@@ -2,22 +2,22 @@
 titre: "Règlement de la pétanque 2027 : ce qui change"
 titreGoogle: "Nouveau règlement de la pétanque 2027 : ce qui change"
 nom: "Nouveautés 2027"
-description: "Cercle de 50 cm, 2 minutes pour chercher une boule, téléphone interdit, cartons : les changements du 1er janvier 2027 en clair."
+description: "Découvrez les dispositions du règlement de la pétanque 2027 sur le cercle, le but, le temps de recherche et les sanctions."
 ordre: 0
 voir: ["/reglement/cercle-de-lancer/", "/reglement/cartons-et-sanctions/", "/reglement/temps-de-jeu/"]
 ---
 
-La fédération internationale a validé un nouveau règlement le 21 novembre 2026. Il s’applique à partir du **1er janvier 2027**. Voici ce qui change vraiment pour les joueurs et les organisateurs.
+Le règlement adopté par la fédération internationale le 21 novembre 2026 s’applique à partir du **1er janvier 2027**. Il modifie notamment les dimensions du cercle, le temps de recherche et plusieurs règles à rappeler avant le début d’un concours.
 
 ## Le cercle mesure toujours 50 cm
 
-Tracé ou posé, le cercle doit faire 50 cm de diamètre intérieur. La fourchette de 35 à 50 cm disparaît.
+Le cercle, qu’il soit tracé au sol ou posé, doit désormais avoir un diamètre intérieur de 50 cm.
 
 Les pieds doivent être entièrement à l’intérieur, sans mordre le bord ni passer au-dessus. *Article 6*
 
 ## Marquer le but n’est plus obligatoire
 
-Marquer le but et les boules devient une recommandation. Mais sans marque, vous ne pourrez toujours rien réclamer s’ils bougent.
+Le marquage du but et des boules est recommandé. Il demeure nécessaire si vous souhaitez pouvoir demander leur remise en place après un déplacement.
 
 Gardez donc l’habitude de faire un trait. *Articles 6 et 8*
 
@@ -35,11 +35,11 @@ Un but passé en terrain interdit est nul, même s’il revient. Pour une boule 
 
 ## Le téléphone reste dans la poche
 
-Les téléphones et tous les appareils connectés sont interdits pendant les parties. Comme l’alcool, la cigarette et la cigarette électronique. *Article 40*
+Pendant les parties, l’interdiction concerne les appareils connectés et les téléphones, ainsi que l’alcool, la cigarette et la cigarette électronique. *Article 40*
 
 ## Les cartons sont mieux expliqués
 
-Jaune, orange, rouge, noir : le texte décrit ce que chaque carton entraîne. Dépasser le temps vaut un carton jaune à toute l’équipe.
+Le texte précise les sanctions associées aux cartons jaune, orange, rouge et noir. En cas de dépassement du temps, le carton jaune s’applique à toute l’équipe.
 
 Le détail est sur la page [Cartons et sanctions](/reglement/cartons-et-sanctions/). *Article 36*
 

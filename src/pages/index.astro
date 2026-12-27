@@ -25,7 +25,7 @@ const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
   <section class="hero graphite">
     <div class="pile">
       <h1>Des logiciels libres et gratuits pour les clubs de pétanque</h1>
-      <p class="chapo">PedTanca aide les bénévoles à organiser leurs concours de pétanque, des inscriptions à la remise des prix.</p>
+      <p class="chapo">PedTanca crée des outils pour les bénévoles qui organisent les concours de pétanque, de l’accueil des équipes à la remise des prix.</p>
       <div class="boutons">
         <a class="bouton" href="#logiciels">Découvrir nos logiciels</a>
         <a class="bouton contour" href="/guides/">Lire nos guides</a>
@@ -37,7 +37,7 @@ const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
   <section class="bande" id="logiciels" aria-labelledby="titre-logiciels">
     <div class="intro">
       <h2 id="titre-logiciels">Concors, notre premier logiciel</h2>
-      <p class="chapo">Il s’occupe des inscriptions, du tirage, des scores et du classement. Vous vous occupez des joueurs.</p>
+      <p class="chapo">Avec Concors, vous inscrivez les équipes, lancez le tirage et enregistrez les résultats au même endroit. Le classement se met à jour au fil des parties.</p>
     </div>
     <div class="produit">
       <a class="capture" href="/concors/" tabindex="-1" aria-hidden="true">
@@ -69,7 +69,7 @@ const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
     <div class="image"><Picture src={benevoles} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 92vw, 580px" alt="Deux bénévoles accueillent un joueur à la table d’inscription d’un concours" loading="lazy" /></div>
     <div class="pile">
       <h2>Pensé pour ceux qui tiennent la table de marque</h2>
-      <p class="chapo">Dans un club, l’informatique tombe souvent sur la personne la plus disponible, pas sur la plus à l’aise. Concors permet de retrouver une équipe, de corriger un score et d’annuler une action récente depuis le tableau.</p>
+      <p class="chapo">Quand les joueurs rapportent les scores en même temps que d’autres cherchent leur terrain, il faut pouvoir retrouver rapidement la bonne rencontre. Le tableau de Concors vous permet de le faire et de revenir sur une erreur sans quitter le concours.</p>
       <a class="suite" href={guideConcours.href}>Organiser un concours de A à Z</a>
     </div>
   </section>

@@ -2,7 +2,7 @@
 titre: "Votre premier concours avec Concors"
 titreGoogle: "Gérer son premier concours de pétanque avec Concors"
 nom: "Premier concours"
-description: "Vous tenez la table de marque pour la première fois samedi ? Voici un plan simple, de la veille au soir jusqu’à la remise des prix."
+description: "Préparez votre première journée à la table de marque, de l’essai avec des équipes fictives à la vérification du classement final."
 date: 2026-12-19
 rubrique: "Conseils"
 image: ../../assets/illustrations/essai.webp
@@ -10,13 +10,13 @@ alt: "Un essai du logiciel sur un ordinateur portable"
 voir: ["/tutoriels/concors/faire-un-concours-d-essai/", "/guides/preparer-la-table-de-marque/", "/concors/retards-abandons-erreurs/"]
 ---
 
-Samedi, vous tiendrez la table de marque pour la première fois. Votre préparation tient en deux temps. La veille, déroulez un concours avec des équipes fictives. Le jour même, décidez qui inscrit les joueurs, qui reçoit les scores et où les équipes vont lire le prochain tirage.
+Si vous prenez la table de marque pour la première fois samedi, un concours fictif vous permettra de prendre vos repères la veille. Le jour venu, répartissez les inscriptions et la saisie des scores, puis indiquez aux équipes où elles retrouveront le tirage.
 
 ## La veille, répétez les gestes que vous ferez à la table
 
-Suivez le [concours d’essai](/tutoriels/concors/faire-un-concours-d-essai/) avec huit doublettes fictives. Lancez quatre rencontres, saisissez les scores et corrigez volontairement un vainqueur. Une fois le deuxième tour ouvert, passez sur **Écran public**. Si vous utilisez la télévision ou l’imprimante du club, vérifiez qu’elles fonctionnent avec l’ordinateur que vous apporterez.
+Le [concours d’essai](/tutoriels/concors/faire-un-concours-d-essai/) vous fait répéter le premier tirage avec huit doublettes fictives. Après avoir saisi les quatre scores, corrigez volontairement un vainqueur et lancez le deuxième tour pour voir ce qui change. Profitez-en pour ouvrir **Écran public** et vérifier la télévision ou l’imprimante que vous utiliserez.
 
-Créez un nouveau concours pour le samedi et donnez-lui un nom daté. Vous le distinguerez de l’essai dans le menu. Vérifiez la formule, la taille des équipes et, si vous avez décidé de jouer au temps, le score à atteindre et la durée. Annoncez ces réglages aux joueurs avant le premier tirage.
+Donnez au concours du samedi un nom daté pour le distinguer de l’essai. Avant le premier tirage, vérifiez la formule et la taille des équipes, puis annoncez le score à atteindre et la durée si vous avez décidé de jouer au temps.
 
 ## Pendant les inscriptions, attribuez des numéros clairs
 
@@ -24,10 +24,10 @@ Relisez les noms des partenaires avec les joueurs et annoncez leur numéro d’�
 
 ## Entre deux tours, partez des résultats
 
-Quand un joueur rapporte un résultat, demandez son numéro d’équipe, celui de l’adversaire et le score. Terminez cette saisie avant de prendre la suivante. S’il reste une carte à retrouver, le compteur du tour vous aide à repérer la partie sans résultat. Quand tout est saisi, annoncez l’heure de reprise avant de lancer le tirage. Les équipes peuvent prendre leur pause le temps que vous terminiez vos vérifications.
+Lorsqu’un joueur rapporte un résultat, demandez-lui les deux numéros d’équipe et confirmez le score avant de le saisir. Le compteur vous aidera ensuite à repérer les rencontres sans résultat. Une fois le tour complet, annoncez l’heure de reprise avant de lancer les nouvelles parties.
 
 Si un score a été attribué à la mauvaise équipe, rouvrez le résultat et sélectionnez le bon vainqueur. En poules ou en phase finale, corrigez le vainqueur avant de tirer la suite, puisque le tableau en dépend. Pour revenir sur un tirage déjà lancé, suivez le [tutoriel de correction](/tutoriels/concors/corriger-un-score/).
 
 ## Avant la remise des prix, vérifiez les premières places
 
-Relisez les dernières cartes et terminez le concours. Si deux équipes sont à égalité de victoires, gardez leurs fiches à portée pour expliquer la différence de points. Affichez ou imprimez le classement, puis [téléchargez une sauvegarde](/tutoriels/concors/sauvegarder-un-concours/). Au prochain concours, vous pourrez reprendre la même organisation avec les bénévoles qui auront tenu la table avec vous.
+Avant d’annoncer les résultats, relisez les dernières cartes et terminez le concours dans Concors. Gardez à portée les fiches des équipes à égalité de victoires pour pouvoir expliquer leur différence de points. Après avoir affiché ou imprimé le classement, [téléchargez une sauvegarde](/tutoriels/concors/sauvegarder-un-concours/) pour les archives du club.

@@ -2,17 +2,17 @@
 titre: "Un classement juste, du premier au dernier"
 titreGoogle: "Classement de concours de pétanque automatique | Concors"
 nom: "Classement"
-description: "Victoires, défaites, différence de points : Concors recalcule le classement à chaque score, par équipe ou par joueur."
+description: "Concors recalcule le classement après chaque score. Vous pouvez ensuite le consulter par équipe ou par joueur."
 image: ../../assets/captures/classement.png
 alt: "Classement final de douze équipes dans Concors, avec les victoires, les défaites et la différence de points"
 voir: ["/blog/comprendre-le-classement/", "/concors/impression/", "/concors/ecran-public/"]
 ---
 
-Le dernier score vient de tomber. Plus personne n’a besoin de sortir la calculatrice : le classement est déjà fait.
+Dès que vous saisissez le dernier score, le classement est prêt. Vous pouvez relire les résultats avec les équipes avant de passer à la remise des prix.
 
 ## Comment les équipes sont départagées
 
-Dans un concours au nombre de parties libre, Concors regarde dans cet ordre :
+Quand vous choisissez le nombre de parties, Concors départage les équipes selon les critères suivants, dans cet ordre.
 
 1. **Le nombre de tours comptés.** Une partie jouée ou une exemption compte pour un. En fin de concours, tout le monde est à égalité sur ce point, sauf une équipe qui a abandonné.
 2. **Les victoires.**
@@ -23,7 +23,7 @@ Un exemple : gagner 13 à 4, puis perdre 10 à 13, donne une victoire et une dif
 
 ## Avec des poules
 
-Le classement suit le parcours. Le vainqueur est premier, le finaliste deuxième, puis viennent les équipes battues de plus en plus tôt. Le concours A passe avant le concours B.
+En phase finale, le classement reflète le parcours dans le tableau. Après le vainqueur et le finaliste viennent les équipes éliminées aux tours précédents. Les équipes du concours A devancent celles du concours B.
 
 ## Par équipe ou par joueur
 
@@ -33,6 +33,6 @@ Avec le [suivi sur téléphone](/concors/suivi-sur-telephone/), chacun regarde s
 
 ## Expliquer une place à un joueur
 
-Cliquez sur une équipe : sa fiche montre toutes ses parties, ses adversaires et ses scores. C’est plus convaincant qu’un « c’est l’ordinateur qui le dit ».
+Si une équipe vous demande d’expliquer sa place, ouvrez sa fiche. En reprenant les scores avec elle, vous pouvez lui montrer d’où viennent son nombre de victoires et sa différence de points.
 
 Notre article refait le calcul à la main pour [deux équipes à égalité de victoires](/blog/comprendre-le-classement/).

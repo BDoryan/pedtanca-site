@@ -13,26 +13,26 @@ import qr from '../../assets/captures/suivi-qr-code.png'
 import { concors } from '../../data/navigation'
 
 const etapes = [
-  { titre: 'Il scanne et choisit son équipe', texte: 'Avec l’appareil photo du téléphone. La page s’ouvre toute seule, il tape son numéro et c’est fini.', image: choix, alt: 'Page « Quelle équipe suivez-vous ? » avec la liste des équipes à cocher' },
-  { titre: 'Il sait où il joue', texte: 'Son terrain et ses adversaires sont en haut de la page. Les autres parties du tour sont juste en dessous.', image: partie, alt: 'Page de suivi : l’équipe n°7 joue au terrain 4 contre l’équipe n°9' },
-  { titre: 'Il regarde le classement', texte: 'Le classement change à chaque score que vous saisissez. Plus besoin de s’attrouper devant la table.', image: classement, alt: 'Classement du concours sur un téléphone, avec les victoires et la différence de points' }
+  { titre: 'Il scanne et choisit son équipe', texte: 'Après avoir scanné le QR code avec son téléphone, le joueur ouvre la page dans le navigateur et sélectionne l’équipe qu’il veut suivre.', image: choix, alt: 'Page « Quelle équipe suivez-vous ? » avec la liste des équipes à cocher' },
+  { titre: 'Il sait où il joue', texte: 'Le terrain et les adversaires de son équipe apparaissent en haut de la page, au-dessus des autres rencontres du tour.', image: partie, alt: 'Page de suivi : l’équipe n°7 joue au terrain 4 contre l’équipe n°9' },
+  { titre: 'Il regarde le classement', texte: 'Le joueur peut consulter le classement à mesure que vous enregistrez les scores à la table de marque.', image: classement, alt: 'Classement du concours sur un téléphone, avec les victoires et la différence de points' }
 ]
 const questions = [
-  { q: 'Les joueurs doivent-ils créer un compte ?', r: 'Non. Ils scannent le QR code et la page s’ouvre dans leur navigateur. Il n’y a ni compte, ni application, ni statistiques.' },
-  { q: 'Et moi, l’organisateur ?', r: 'Il vous faut internet et un compte PedTanca, gratuit. C’est lui qui permet d’envoyer le concours sur les téléphones.' },
-  { q: 'Les noms des joueurs sont-ils visibles ?', r: 'Seulement si vous le décidez. Par défaut, la page montre les numéros d’équipe. Si vous choisissez « Avec les noms », toute personne qui a le QR code les voit : prévenez les joueurs.' },
+  { q: 'Les joueurs doivent-ils créer un compte ?', r: 'Les joueurs ouvrent la page dans leur navigateur en scannant le QR code. Ils n’ont besoin ni d’un compte ni d’une installation, et la page ne collecte pas de statistiques.' },
+  { q: 'Et moi, l’organisateur ?', r: 'Pour publier le tirage et les scores sur la page de suivi, connectez-vous à un compte PedTanca gratuit depuis un appareil relié à internet.' },
+  { q: 'Les noms des joueurs sont-ils visibles ?', r: 'La page affiche les numéros d’équipe par défaut. Si vous activez « Avec les noms », toute personne qui possède le QR code pourra les voir, alors pensez à en informer les joueurs.' },
   { q: 'Que se passe-t-il si internet coupe ?', r: 'Votre concours continue normalement. Les téléphones gardent le dernier état reçu, et la page se met à jour quand la connexion revient.' },
   { q: 'Est-ce que ça marche sur iPhone ?', r: 'Oui, la page s’ouvre comme n’importe quel site. Pour les notifications, il faut un iPhone à jour (iOS 16.4 ou plus récent) et ajouter d’abord la page à l’écran d’accueil : dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».' },
   { q: 'Peut-on suivre plusieurs équipes ?', r: 'Oui, jusqu’à 20 sur un même téléphone. Pratique pour une famille ou pour un club qui a engagé plusieurs équipes. À la mêlée tournante, on suit un joueur.' },
-  { q: 'Combien de temps la page reste-t-elle ouverte ?', r: 'Tant que vous le voulez. Arrêter le suivi la ferme tout de suite. Sinon, elle s’efface 30 jours après le dernier changement du concours.' }
+  { q: 'Combien de temps la page reste-t-elle ouverte ?', r: 'Vous pouvez fermer la page à tout moment en arrêtant le suivi. Si vous la laissez ouverte, elle est effacée trente jours après le dernier changement du concours.' }
 ]
 ---
-<Base titre="Suivre un concours de pétanque sur son téléphone | Concors" description="Un QR code à la buvette, et chaque joueur suit sa partie, son terrain, les scores et le classement sur son téléphone. Gratuit, sans compte pour les joueurs." fil={[concors, { nom: 'Suivi sur téléphone', href: '/concors/suivi-sur-telephone/' }]}>
+<Base titre="Suivre un concours de pétanque sur son téléphone | Concors" description="Partagez les rencontres, les terrains et le classement par QR code pour que les joueurs les retrouvent sur leur téléphone, sans compte." fil={[concors, { nom: 'Suivi sur téléphone', href: '/concors/suivi-sur-telephone/' }]}>
   <section class="ouverture">
     <div class="duo">
       <div class="pile">
-        <h1>«&nbsp;Je joue contre qui&nbsp;?&nbsp;» C’est sur son téléphone</h1>
-        <p class="chapo">Vous affichez un QR code. Les joueurs le scannent, choisissent leur équipe et suivent le concours depuis la buvette, le terrain ou la voiture.</p>
+        <h1>Suivre un concours de pétanque sur son téléphone</h1>
+        <p class="chapo">En scannant le QR code du concours, les joueurs choisissent leur équipe et retrouvent leur prochain terrain, leurs adversaires et les derniers scores sur leur téléphone.</p>
         <div class="boutons">
           <a class="bouton" href="/tutoriels/concors/suivre-sur-telephone/">Activer le suivi</a>
           <a class="bouton contour" href="#questions">Vos questions</a>
@@ -76,8 +76,8 @@ const questions = [
         <ul class="liste">
           <li><span><b>Rien n’est visible</b> tant que vous n’avez pas activé le suivi.</span></li>
           <li><span><b>Vous choisissez</b> d’afficher les noms, ou seulement les numéros d’équipe.</span></li>
-          <li><span><b>Rien à faire de plus</b>&nbsp;: la page suit vos tirages et vos scores.</span></li>
-          <li><span><b>Un bouton l’arrête</b>, et la page se ferme aussitôt.</span></li>
+          <li><span>La page se met à jour à mesure que <b>vous tirez les tours et saisissez les résultats</b>.</span></li>
+          <li><span>Le bouton <b>Arrêter le suivi</b> retire immédiatement l’accès à la page.</span></li>
         </ul>
         <a class="suite" href="/confidentialite/#suivi">Ce que deviennent les données</a>
       </div>

@@ -2,12 +2,12 @@
 titre: "Lexique de la pétanque : les mots à connaître"
 titreGoogle: "Lexique de la pétanque : mène, carreau, cadrage, fanny"
 nom: "Lexique"
-description: "Mène, carreau, cadrage, mêlée, fanny : les mots de la pétanque et des concours, expliqués simplement à ceux qui débutent."
+description: "Découvrez les mots utilisés pour décrire les gestes de la pétanque, le déroulement d’une mène et les formules de concours."
 ordre: 10
 voir: ["/reglement/", "/guides/choisir-une-formule-de-concours/", "/reglement/points-et-mesure/"]
 ---
 
-On vous a dit « pointe, on est à la rue » et vous n’avez pas compris ? Voici les mots qu’on entend le plus souvent autour d’un terrain.
+Des mots comme « donnée », « carreau » ou « cadrage » reviennent souvent sur les terrains. Retrouvez leur sens et les expressions que vous entendrez pendant une partie ou à la table de marque.
 
 ## Pendant la partie
 

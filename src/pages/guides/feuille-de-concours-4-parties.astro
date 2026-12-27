@@ -4,10 +4,10 @@ import Partager from '../../components/Partager.astro'
 import Voir from '../../components/Voir.astro'
 const parties = [1, 2, 3, 4]
 ---
-<Base titre="Feuille de concours de pétanque en 4 parties à imprimer (gratuit)" description="Un tableau de concours de pétanque en 4 parties, vierge et gratuit, à imprimer en A4 paysage. Avec la méthode pour noter les scores et classer les équipes." fil={[{ nom: 'Guides', href: '/guides/' }, { nom: 'Feuille à imprimer', href: '/guides/feuille-de-concours-4-parties/' }]}>
+<Base titre="Feuille de concours de pétanque en 4 parties à imprimer (gratuit)" description="Imprimez ce tableau gratuit en A4 paysage pour noter les scores et classer les équipes d’un concours de pétanque en quatre parties." fil={[{ nom: 'Guides', href: '/guides/' }, { nom: 'Feuille à imprimer', href: '/guides/feuille-de-concours-4-parties/' }]}>
   <header class="tete pile">
     <h1>Feuille de concours en 4 parties, à imprimer</h1>
-    <p class="chapo">Un tableau vierge pour 16 équipes, en A4 paysage. Imprimez-en plusieurs si vous êtes plus nombreux.</p>
+    <p class="chapo">Chaque feuille A4 en paysage permet de suivre jusqu’à seize équipes. Imprimez-en plusieurs si votre concours en accueille davantage.</p>
     <button class="bouton imprimer" type="button" hidden>Imprimer la feuille</button>
   </header>
   <div class="cadre" tabindex="0" role="region" aria-label="Aperçu de la feuille">
@@ -32,10 +32,10 @@ const parties = [1, 2, 3, 4]
       <li><strong>Au retour des joueurs</strong>, écrivez les points marqués dans «&nbsp;Pour&nbsp;», et les points encaissés dans «&nbsp;Contre soi&nbsp;». Faites-le pour les deux équipes.</li>
     </ol>
     <h2>Classer les équipes</h2>
-    <p>Comptez d’abord les victoires. À égalité, comparez la différence&nbsp;: le total des points marqués, moins le total des points encaissés.</p>
+    <p>Classez les équipes selon leurs victoires. Si deux équipes en ont autant, départagez-les en soustrayant leurs points encaissés de leurs points marqués.</p>
     <p>Une équipe qui gagne 13 à 5, 13 à 7 et 13 à 10, puis perd 8 à 13, a 3 victoires. Elle a marqué 47 points et en a encaissé 35&nbsp;: sa différence est de +12.</p>
     <h2>Quand le papier ne suffit plus</h2>
-    <p>Avec 16 équipes et 4 parties, il y a 32 scores à écrire deux fois, puis 16 différences à calculer. <a href="/concors/concours-en-4-parties/">Concors fait le tirage et le classement tout seul</a>, gratuitement. La feuille reste une bonne solution de secours.</p>
+    <p>Avec seize équipes sur quatre tours, vous devez reporter trente-deux résultats sur les lignes des deux adversaires, puis calculer les différences. Si vous préférez garder la feuille comme secours, <a href="/concors/concours-en-4-parties/">Concors peut tirer les rencontres et calculer le classement</a> gratuitement.</p>
     <Partager titre="Feuille de concours en 4 parties, à imprimer" libelle="Partagez cette feuille avec votre club" />
   </div>
   <Voir liens={['/guides/organiser-un-concours-de-petanque/', '/guides/excel-ou-logiciel/', '/concors/impression/']} />

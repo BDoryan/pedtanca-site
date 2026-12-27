@@ -2,7 +2,7 @@
 import Compte from '../layouts/Compte.astro'
 import Formulaire from '../components/Formulaire.astro'
 ---
-<Compte titre="Mot de passe oublié" h1="Mot de passe oublié" chapo="Indiquez votre adresse. Nous vous enverrons un lien pour en choisir un nouveau." phrase="Ça arrive aux meilleurs." nom="Mot de passe oublié" href="/mot-de-passe-oublie/" description="Recevez par mail un lien pour choisir un nouveau mot de passe et retrouver votre compte PedTanca.">
+<Compte titre="Mot de passe oublié" h1="Mot de passe oublié" chapo="Indiquez l’adresse e-mail de votre compte pour recevoir un lien et choisir un nouveau mot de passe." phrase="Un lien par e-mail vous permettra de retrouver votre compte." nom="Mot de passe oublié" href="/mot-de-passe-oublie/" description="Recevez par mail un lien pour choisir un nouveau mot de passe et retrouver votre compte PedTanca.">
   <Formulaire nom="Mot de passe oublié" chemin="/auth/request-password-reset" bouton="Recevoir le lien" merci="Si un compte existe avec cette adresse, le mail est parti. Le lien est valable une heure.">
     <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required data-vide="Indiquez votre adresse e-mail." aria-describedby="email-erreur" /><p class="erreur" id="email-erreur"></p></div>
   </Formulaire>

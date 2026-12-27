@@ -1,7 +1,7 @@
 ---
 titre: "Inscrire les équipes"
 nom: "Inscrire les équipes"
-description: "Ajouter une équipe au clavier, la retrouver, corriger une composition et vérifier la liste avant de démarrer le concours."
+description: "Ajoutez les équipes, communiquez leurs numéros aux joueurs et vérifiez la liste des participants avant de tirer le premier tour."
 etape: "Avant le concours"
 ordre: 4
 image: ../../assets/captures/joueurs-deja-venus.png
@@ -17,11 +17,11 @@ voir: ["/tutoriels/concors/regler-les-terrains/", "/tutoriels/concors/tirer-le-t
 
 ## Un joueur déjà venu
 
-Tapez deux lettres : Concors propose les joueurs de vos autres concours. Cliquez sur le nom, ou choisissez-le avec les flèches du clavier puis **Entrée**.
+Commencez à taper un nom pour afficher les joueurs déjà inscrits à vos autres concours. Sélectionnez ensuite la bonne personne à la souris ou avec les flèches du clavier et **Entrée**.
 
 ## Retrouver une équipe
 
-Tapez un bout de nom ou un numéro dans **Joueur ou n° d’équipe**. Effacez le texte pour revoir toute la liste.
+Dans **Joueur ou n° d’équipe**, vous pouvez chercher une partie du nom ou saisir le numéro de l’équipe. Pour réafficher tous les inscrits, videz le champ.
 
 ## Corriger une inscription
 
@@ -30,7 +30,7 @@ Tapez un bout de nom ou un numéro dans **Joueur ou n° d’équipe**. Effacez l
 
 ## Un nom est refusé
 
-Il est déjà dans la liste. S’il s’agit de deux personnes différentes, ajoutez leur club ou une initiale.
+Lorsque Concors refuse un nom, vérifiez s’il figure déjà dans les inscrits. S’il s’agit de deux personnes différentes, vous pouvez les distinguer avec une initiale ou le nom du club.
 
 ## Avant de démarrer
 
@@ -38,4 +38,4 @@ Il est déjà dans la liste. S’il s’agit de deux personnes différentes, ajo
 2. Demandez une dernière fois si quelqu’un attend pour s’inscrire.
 3. Cliquez sur **Démarrer le concours**.
 
-Le bouton s’active à partir de 4 équipes, ou de 6 pour des poules. Avec un nombre impair, Concors vous prévient qu’une équipe sera exemptée à chaque tour : cliquez sur **Continuer**.
+Vous pouvez démarrer à partir de quatre équipes, ou de six si vous avez choisi les poules. Si Concors signale une exemption liée à un nombre impair d’équipes, confirmez avec **Continuer**.

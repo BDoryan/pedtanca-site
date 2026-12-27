@@ -24,34 +24,43 @@ import { concors, filDe, formules, organiser, partager, equipes, decouvrir } fro
 const nouveaute = (await articles()).find((a) => a.data.rubrique === 'Nouveautés')
 const titre = 'Concors, logiciel gratuit de concours de pétanque'
 const description =
-  'Organisez votre concours de pétanque avec Concors : tirage, scores, classement, et suivi sur le téléphone des joueurs. En 4 parties, en poules ou à la mêlée.'
+  'Organisez un concours de pétanque avec Concors, de l’inscription des équipes au classement, en 4 parties, en poules ou à la mêlée.'
 
 const etapes = [
-  { titre: 'Créez le concours', texte: 'Un nom, une formule, une taille d’équipe. Concors pose une question à la fois, puis vous vérifiez tout avant de commencer.', image: creation, alt: 'Choix entre un nombre de parties libre et des poules suivies d’une phase finale' },
-  { titre: 'Inscrivez les équipes', texte: 'Tapez les noms, appuyez sur Entrée, passez à la suivante. À la mêlée, chacun s’inscrit seul et Concors forme les équipes.', image: inscriptions, alt: 'Liste de seize doublettes inscrites et formulaire d’inscription' },
-  { titre: 'Tirez les parties', texte: 'Concors rapproche les équipes de même niveau et évite de les faire rejouer ensemble. Vous lancez chaque tour quand tout le monde est prêt.', image: tirage, alt: 'Tableau des poules avec les parties du premier tour' },
-  { titre: 'Notez les scores', texte: 'Choisissez l’équipe gagnante et saisissez le score. Si la partie s’arrête au temps, indiquez les points des deux équipes. Le classement se met à jour.', image: score, alt: 'Fenêtre de saisie du score : l’équipe gagnante a 13 points, il reste à choisir ceux de la perdante' },
-  { titre: 'Affichez les rencontres', texte: 'Un écran à la buvette, une feuille imprimée, un QR code pour les téléphones. Les joueurs savent contre qui ils jouent sans venir vous le demander.', image: ecran, alt: 'Écran public montrant les parties en cours en grands caractères' }
+  { titre: 'Créez le concours', texte: 'Donnez un nom au concours et choisissez la formule ainsi que la taille des équipes. Concors vous présente un résumé à vérifier avant d’ouvrir les inscriptions.', image: creation, alt: 'Choix entre un nombre de parties libre et des poules suivies d’une phase finale' },
+  { titre: 'Inscrivez les équipes', texte: 'Saisissez les noms et validez pour attribuer un numéro à l’équipe. Si vous organisez une mêlée, les joueurs s’inscrivent seuls et Concors forme les équipes au tirage.', image: inscriptions, alt: 'Liste de seize doublettes inscrites et formulaire d’inscription' },
+  { titre: 'Tirez les parties', texte: 'Après un premier tour au hasard, Concors rapproche les équipes aux résultats voisins et cherche à éviter les revanches. Vous décidez quand lancer le prochain tour.', image: tirage, alt: 'Tableau des poules avec les parties du premier tour' },
+  { titre: 'Notez les scores', texte: 'Le classement s’actualise chaque fois que vous saisissez un résultat. Lorsqu’une rencontre s’arrête au temps, vous pouvez indiquer les points des deux équipes.', image: score, alt: 'Fenêtre de saisie du score : l’équipe gagnante a 13 points, il reste à choisir ceux de la perdante' },
+  { titre: 'Affichez les rencontres', texte: 'Pour que les joueurs retrouvent leur partie, affichez le tirage sur un écran ou imprimez-le. Avec le suivi activé, ils peuvent aussi le consulter sur leur téléphone.', image: ecran, alt: 'Écran public montrant les parties en cours en grands caractères' }
 ]
 const atouts = [
-  { titre: 'Vos concours vous suivent', texte: 'Avec un compte gratuit, ils sont copiés en ligne. Préparez le concours à la maison et retrouvez-le sur l’ordinateur du club.', href: '/concors/compte-en-ligne/', image: compte, alt: 'Paramètres de Concors avec un compte connecté et des concours enregistrés en ligne' },
-  { titre: 'En 11 points, ou en une heure', texte: 'Choisissez le score à atteindre et la durée limite. Le temps qui reste s’affiche sur chaque partie.', href: '/concors/score-et-duree/', image: duree, alt: 'Choix du score à atteindre et de la durée limite des parties' },
-  { titre: 'Les habitués en deux lettres', texte: 'Tapez le début d’un nom : Concors propose les joueurs déjà venus à vos autres concours.', href: '/concors/inscriptions/', image: habitues, alt: 'En tapant « na », Concors propose Nadia Ferrand et Nathalie Giraud' }
+  { titre: 'Vos concours vous suivent', texte: 'Si vous préparez votre concours à la maison, un compte gratuit vous permet d’en garder une copie en ligne et de le retrouver sur l’ordinateur du club.', href: '/concors/compte-en-ligne/', image: compte, alt: 'Paramètres de Concors avec un compte connecté et des concours enregistrés en ligne' },
+  { titre: 'En 11 points, ou en une heure', texte: 'Vous pouvez choisir le score à atteindre et fixer une durée limite. Concors affiche alors le temps restant pour chaque partie.', href: '/concors/score-et-duree/', image: duree, alt: 'Choix du score à atteindre et de la durée limite des parties' },
+  { titre: 'Les habitués en deux lettres', texte: 'Quand vous commencez à taper un nom, Concors vous propose de reprendre un joueur déjà inscrit à l’un de vos concours.', href: '/concors/inscriptions/', image: habitues, alt: 'En tapant « na », Concors propose Nadia Ferrand et Nathalie Giraud' }
 ]
 const questions = [
-  { q: 'Concors est-il vraiment gratuit ?', r: 'Oui, entièrement. Il n’y a ni abonnement, ni publicité, ni version payante. Concors est un logiciel libre, distribué sous licence GPL-3.0.' },
-  { q: 'Faut-il créer un compte ?', r: 'Non. Vous ouvrez Concors et vous créez votre concours. Le compte est gratuit et facultatif : il garde une copie de vos concours en ligne et permet le suivi sur téléphone.' },
-  { q: 'Peut-on s’en servir sans internet ?', r: 'Oui. Installé sur un ordinateur, Concors fonctionne hors ligne. La version en ligne aussi, après une première ouverture complète avec internet sur le même appareil.' },
-  { q: 'Combien faut-il d’équipes au minimum ?', r: 'Quatre équipes quand le nombre de parties est libre, six équipes pour des poules, et huit joueurs pour une mêlée.' },
+  { q: 'Concors est-il vraiment gratuit ?', r: 'Concors est un logiciel libre et gratuit, distribué sous licence GPL 3 ou ultérieure. Toutes ses fonctions sont accessibles sans abonnement et sans publicité.' },
+  { q: 'Faut-il créer un compte ?', r: 'Vous pouvez créer un concours dès l’ouverture de Concors. Un compte gratuit est utile si vous souhaitez garder une copie en ligne ou proposer le suivi sur téléphone.' },
+  { q: 'Peut-on s’en servir sans internet ?', r: 'Concors fonctionne hors ligne une fois installé sur votre ordinateur. Dans le navigateur, ouvrez-le une première fois avec une connexion internet sur l’appareil que vous utiliserez au concours.' },
+  { q: 'Combien faut-il d’équipes au minimum ?', r: 'Il faut au moins quatre équipes pour un concours au nombre de parties libre, six équipes pour des poules ou huit joueurs pour une mêlée.' },
   { q: 'Que se passe-t-il avec un nombre impair d’équipes ?', r: 'Quand le nombre de parties est libre, une équipe est exemptée à chaque tour. Elle gagne 13 à 6 si les parties se jouent en 13 points, ou 11 à 5 si elles se jouent en 11 points. Concors choisit parmi celles qui l’ont été le moins souvent. À la mêlée, il mélange doublettes et triplettes pour que tout le monde joue.' },
-  { q: 'Où sont enregistrés mes concours ?', r: 'Sur votre appareil, et aussi en ligne si vous connectez un compte. Sans compte, dans un navigateur, pensez à télécharger une sauvegarde : effacer les données du navigateur efface aussi les concours.' },
-  { q: 'Les joueurs peuvent-ils suivre le concours sur leur téléphone ?', r: 'Oui. Avec un compte PedTanca et une connexion internet, vous activez le suivi et affichez un QR code. Les joueurs le scannent pour voir leur partie, leur terrain, les scores et le classement.' },
+  { q: 'Où sont enregistrés mes concours ?', r: 'Concors enregistre vos concours sur l’appareil et en garde une copie en ligne si vous connectez un compte. Si vous utilisez le navigateur sans compte, téléchargez une sauvegarde avant d’effacer les données du site.' },
+  { q: 'Les joueurs peuvent-ils suivre le concours sur leur téléphone ?', r: 'Avec un compte PedTanca et une connexion internet, vous pouvez afficher un QR code que les joueurs scannent pour retrouver leur terrain, leurs adversaires, les scores et le classement.' },
   { q: 'Peut-on gérer un concours depuis un téléphone ?', r: 'Concors s’ouvre sur un téléphone, mais il est conçu pour un ordinateur ou une tablette tenue à l’horizontale.' },
   { q: 'Concors convient-il à un concours officiel ?', r: 'Concors est pensé pour les concours amicaux et les concours de club. Pour une compétition officielle, demandez à votre comité quel logiciel utiliser.' }
 ]
 const donnees = [
   {
-    '@type': 'SoftwareApplication', name: 'Concors', description, url: 'https://www.pedtanca.fr/concors/',
+    '@type': 'SoftwareApplication', '@id': new URL('/concors/#logiciel', Astro.site).href,
+    name: 'Concors', description, url: new URL('/concors/', Astro.site).href,
+    installUrl: new URL('/concors/telecharger/', Astro.site).href, isAccessibleForFree: true,
+    featureList: [
+      'Inscriptions, tirage des rencontres, saisie des scores et classement',
+      'Concours en tours, poules et phase finale, concours B, mêlée et mêlée tournante',
+      'Attribution des terrains, écran public et impression',
+      'Utilisation hors ligne après installation ou première ouverture complète dans le navigateur',
+      'Copie en ligne et suivi des rencontres par QR code avec un compte organisateur et une connexion internet'
+    ],
     applicationCategory: 'SportsApplication', operatingSystem: 'Windows, macOS, Linux, navigateur web', inLanguage: 'fr',
     license: 'https://www.gnu.org/licenses/gpl-3.0.html', publisher: { '@id': 'https://www.pedtanca.fr/#organisation' },
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }
@@ -65,7 +74,7 @@ const donnees = [
       <h1>Le logiciel gratuit pour vos concours de pétanque</h1>
     </div>
     <div class="pile">
-      <p class="chapo">Inscriptions, tirage au sort, scores, classement&nbsp;: Concors suit votre concours de la première équipe inscrite à la remise des prix.</p>
+      <p class="chapo">Concors vous aide à tenir la table de marque, de l’inscription des équipes au classement final. Vous pouvez y tirer les rencontres, noter les scores et partager les résultats avec les joueurs.</p>
       <div class="boutons">
         <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
         <a class="bouton contour" href="/concors/telecharger/">Télécharger</a>
@@ -80,7 +89,7 @@ const donnees = [
   <section class="bande graphite" aria-labelledby="titre-formules">
     <div class="intro">
       <h2 id="titre-formules">Choisissez votre formule</h2>
-      <p class="chapo">Un après-midi entre amis ne s’organise pas comme le challenge du club.</p>
+      <p class="chapo">Selon que vous souhaitez faire jouer toutes les équipes jusqu’au dernier tour ou terminer par une finale, vous pouvez choisir la formule qui convient à votre concours.</p>
     </div>
     <ul class="formules">
       {formules.liens.map((f) => (
@@ -119,7 +128,7 @@ const donnees = [
   <section class="bande perle" aria-labelledby="titre-imprevus">
     <div class="intro">
       <h2 id="titre-imprevus"><span>Un imprévu&nbsp;?</span> <span>Le concours continue</span></h2>
-      <p class="chapo">Voici ce qu’on entend à la table de marque, et ce que vous pourrez répondre.</p>
+      <p class="chapo">Vous pouvez modifier une inscription ou un résultat depuis le tableau lorsqu’un joueur arrive en retard, qu’une équipe abandonne ou qu’un score a été mal saisi.</p>
     </div>
     <Imprevus />
     <a class="suite apres" href="/concors/retards-abandons-erreurs/">Gérer les retards, les abandons et les erreurs</a>
@@ -163,7 +172,7 @@ const donnees = [
     <div class="panneau graphite final">
       <div class="pile">
         <h2 id="titre-essai">Essayez-le avant le jour J</h2>
-        <p class="chapo">Concors peut inscrire des équipes fictives. Vous déroulez un concours entier chez vous, sans rien risquer.</p>
+        <p class="chapo">Inscrivez des équipes fictives et faites un premier tirage pour découvrir le tableau, la saisie des scores et le classement avant le jour du concours.</p>
         <div class="boutons">
           <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
           <a class="bouton contour" href="/concors/essayer/">Comment faire un essai</a>

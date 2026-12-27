@@ -2,7 +2,7 @@
 titre: "PetanqueManager, PedTanca, Concors : qui est qui ?"
 titreGoogle: "PetanqueManager, PedTanca, Concors : qui est qui ?"
 nom: "Qui est qui ?"
-description: "Le logiciel de concours a changé de nom deux fois. Ce que désigne chaque nom aujourd’hui, et ce que cela change pour vos concours."
+description: "De PetanqueManager à Concors, découvrez comment le logiciel a changé de nom et sous quelle forme retrouver vos anciens concours."
 date: 2026-12-26
 rubrique: "Vie du club"
 image: ../../assets/illustrations/boules.webp
@@ -10,19 +10,19 @@ alt: "Des boules de pétanque autour du cochonnet"
 voir: ["/a-propos/", "/concors/", "/tutoriels/concors/mettre-a-jour-concors/"]
 ---
 
-Un bénévole vous a passé une sauvegarde au nom de PedTanca, ou vous avez retrouvé PetanqueManager sur l’ordinateur du club. Sur le site, le logiciel de concours s’appelle désormais Concors. Les trois noms racontent comment un outil écrit pour mon club est devenu un projet que je propose à tous les clubs.
+Vous avez peut-être retrouvé PetanqueManager sur un ancien ordinateur du club ou reçu une sauvegarde au nom de PedTanca. Ces noms racontent comment le logiciel écrit pour mon club est devenu Concors, le premier outil de la suite PedTanca.
 
 ## PetanqueManager, le logiciel de mon club
 
-J’ai écrit PetanqueManager pour tenir les concours de mon club. Il regroupait trois opérations que les bénévoles devaient enchaîner à chaque tour. Tirer les rencontres, noter les scores, puis calculer le classement. Le logiciel d’origine n’est plus maintenu. Si vous retrouvez un fichier qui se termine par `.pm`, il appartient à cette première génération et Concors ne peut pas l’ouvrir.
+Quand j’ai écrit PetanqueManager pour mon club, je voulais réunir les trois opérations qui reviennent à chaque tour, depuis le tirage des rencontres jusqu’au classement en passant par les scores. La première version n’est plus maintenue. Les sauvegardes qui se terminent par `.pm` appartiennent à cette ancienne génération et ne s’ouvrent pas dans Concors.
 
 ## PedTanca, le nom du projet
 
-En reprenant ce projet étudiant, j’ai réécrit le logiciel et je l’ai d’abord appelé PedTanca. Le nom rappelle les mots provençaux qui ont donné « pétanque ». Aujourd’hui, **PedTanca** désigne l’ensemble du projet et le compte qui accompagne les services en ligne. C’est donc le nom que vous voyez sur le site et au moment de vous connecter.
+Lorsque j’ai repris mon projet étudiant, j’ai réécrit le logiciel et lui ai donné le nom de PedTanca, qui rappelle l’origine provençale du mot « pétanque ». Ce nom désigne désormais l’ensemble du projet ainsi que le compte qui donne accès à ses services en ligne.
 
 ## Concors, le logiciel que vous ouvrez le jour du concours
 
-**Concors** est le premier logiciel de la suite PedTanca. Vous l’utilisez pour les inscriptions, les rencontres, les scores et le classement. Le changement de nom conserve les numéros d’équipe et le tableau par tour, les deux repères que je voulais garder du premier logiciel.
+**Concors** est le logiciel que vous ouvrez pour gérer les inscriptions, les rencontres, les scores et le classement. J’y ai gardé les numéros d’équipe et le tableau par tour, deux repères de la première version qui nous servaient à la table de marque.
 
 Si vous utilisez déjà la version réécrite sous le nom de PedTanca, mettez-la à jour depuis les Paramètres. Le nom du dossier local `PetanqueManager` et l’extension des sauvegardes `.pedtanca.json` ont été conservés pour que ces concours restent compatibles.
 

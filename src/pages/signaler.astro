@@ -4,8 +4,8 @@ import Formulaire from '../components/Formulaire.astro'
 import { signaler } from '../data/navigation'
 const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XIkSnegugh0rUUv0bsEJkVR2HCy-5HYA/viewform'
 ---
-<Ecrire titre="Signaler un problème ou proposer une idée | PedTanca" description="Quelque chose ne marche pas dans Concors, ou il vous manque une fonction ? Décrivez-le ici, sans créer de compte." fil={[signaler]} h1={'Un problème\u00a0? Une idée\u00a0?'} merci="Votre retour aidera tous les clubs. Si vous avez laissé votre e-mail, nous pourrons vous répondre.">
-  <Fragment slot="chapo">Dites-le-nous en quelques mots, sans créer de compte.</Fragment>
+<Ecrire titre="Signaler un problème ou proposer une idée | PedTanca" description="Décrivez un problème rencontré dans Concors ou proposez une amélioration. Le formulaire est accessible sans compte." fil={[signaler]} h1={'Un problème\u00a0? Une idée\u00a0?'} merci="Si vous avez indiqué votre adresse e-mail, nous pourrons vous répondre ou vous demander des précisions.">
+  <Fragment slot="chapo">Racontez-nous ce qui s’est passé dans Concors ou ce que vous aimeriez pouvoir faire. Vous pouvez envoyer votre retour sans compte.</Fragment>
   <Formulaire id="signalement" nom="Signalement" chemin="/messages/signalement" bouton="Envoyer" merci="Merci, c’est bien arrivé." secours={{ texte: 'Utiliser l’ancien formulaire Google (nouvel onglet)', href: googleForm }}>
     <fieldset>
       <legend class="invisible">De quoi s’agit-il&nbsp;?</legend>

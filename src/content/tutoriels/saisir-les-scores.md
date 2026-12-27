@@ -1,7 +1,7 @@
 ---
 titre: "Saisir le score d’une partie"
 nom: "Saisir les scores"
-description: "Retrouver la bonne partie, cliquer sur le gagnant, puis sur les points du perdant. Et que faire quand un joueur a oublié son numéro."
+description: "Sélectionnez le vainqueur dans le tableau ou sur la fiche d’une équipe, puis saisissez le résultat pour actualiser le concours."
 etape: "Pendant le concours"
 ordre: 8
 image: ../../assets/captures/score.png
@@ -11,22 +11,22 @@ voir: ["/tutoriels/concors/corriger-un-score/", "/tutoriels/concors/tirer-le-tou
 
 ## Depuis le tableau
 
-1. Trouvez la partie. Les numéros d’équipe sont en gras.
-2. Cliquez sur l’équipe **gagnante**. Elle reçoit 13 points.
+1. Repérez la rencontre dans le tableau à l’aide des numéros d’équipe affichés en gras.
+2. Cliquez sur l’équipe **gagnante** pour lui attribuer le score à atteindre, ici treize points.
 3. Cliquez sur les points de l’équipe **perdante**, de 0 à 12.
 
-La carte passe en doré du côté du gagnant. C’est enregistré.
+Lorsque le résultat est enregistré, le côté de l’équipe gagnante apparaît en doré.
 
 ## Quand le joueur a oublié son numéro
 
 1. En haut, cliquez sur **Participants**.
 2. Tapez son nom dans la recherche et choisissez son équipe.
-3. Sa partie en cours s’affiche à droite. Cliquez sur l’équipe gagnante, comme sur le tableau.
+3. Dans la partie en cours affichée à droite, sélectionnez l’équipe gagnante comme vous le feriez sur le tableau.
 
 ## Vous avez cliqué sur la mauvaise équipe
 
-Tant que vous n’avez pas choisi les points, cliquez sur **Annuler** dans la fenêtre. Après, il suffit de [corriger le score](/tutoriels/concors/corriger-un-score/).
+Si la fenêtre est encore ouverte, vous pouvez cliquer sur **Annuler** avant de saisir les points. Si vous avez déjà validé, rouvrez la rencontre pour [corriger le score](/tutoriels/concors/corriger-un-score/).
 
 ## Une bonne habitude
 
-Répétez le résultat à voix haute avant de cliquer : « La 7 gagne 13 à 9 contre la 12. » Les joueurs vous reprennent tout de suite si vous avez mal entendu.
+Avant de cliquer, relisez le résultat avec la personne qui vous le donne. Elle pourra vous reprendre si vous avez entendu « La 7 gagne 13 à 9 contre la 12 » à la place du score annoncé.

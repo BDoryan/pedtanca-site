@@ -2,7 +2,7 @@
 titre: "Quand une boule est-elle nulle à la pétanque ?"
 titreGoogle: "Boule nulle à la pétanque : sortie, arrêtée ou déviée"
 nom: "Boule nulle"
-description: "Boule sortie du terrain, revenue par un rebond, arrêtée par un pied ou un passant : les cas où elle compte, et ceux où on l’enlève."
+description: "Apprenez à reconnaître une boule nulle et à reprendre le jeu lorsqu’une boule sort, revient sur le terrain ou est arrêtée."
 ordre: 4
 dessin: "nulle"
 voir: ["/reglement/cochonnet-sorti-ou-deplace/", "/reglement/points-et-mesure/", "/reglement/cartons-et-sanctions/"]
@@ -12,7 +12,7 @@ voir: ["/reglement/cochonnet-sorti-ou-deplace/", "/reglement/points-et-mesure/",
 
 Oui, dès que le point où elle touche le sol est au-delà de la limite autorisée.
 
-Une boule posée sur la ligne n’est donc pas forcément nulle. C’est son appui au sol qui compte, pas son bord.
+Pour juger une boule posée sur la ligne, regardez son point d’appui au sol plutôt que le bord de la boule.
 
 *Article 19*
 
@@ -20,7 +20,7 @@ Une boule posée sur la ligne n’est donc pas forcément nulle. C’est son app
 
 Non, si ce terrain touche le vôtre et que toutes les lignes ne sont pas des lignes de perte.
 
-Elle devient nulle si elle va plus loin que les terrains voisins, ou si elle dépasse la ligne de fond. Dans les parties en temps limité, toutes les lignes comptent : sortir de son terrain suffit.
+La boule devient nulle si elle dépasse les terrains voisins ou la ligne de fond. Lorsque la partie se joue en temps limité, chaque limite du terrain est une ligne de perte.
 
 *Articles 5, 18 et 19*
 
@@ -28,7 +28,7 @@ Elle devient nulle si elle va plus loin que les terrains voisins, ou si elle dé
 
 Non. Elle est nulle dès qu’elle est passée en terrain interdit, même si un rebond ou la pente la ramène.
 
-On l’enlève tout de suite. Ce qu’elle a déplacé en revenant est remis en place, si l’endroit était marqué.
+Retirez la boule dès son retour et remettez à leur place les éléments qu’elle a déplacés, à condition que leurs positions aient été marquées.
 
 *Article 19*
 
@@ -40,7 +40,7 @@ Elle redevient bonne dès que l’équipe adverse a joué une boule. Il faut don
 
 ## Un spectateur a arrêté ma boule : je la rejoue ?
 
-Non, elle reste où elle s’est arrêtée. C’est la même chose si l’arbitre la touche.
+La boule reste à l’endroit où elle s’est arrêtée, que ce soit un spectateur ou l’arbitre qui l’ait touchée.
 
 On rejoue en revanche une boule arrêtée ou déviée entre le cercle et le but par une boule ou un but venu d’un autre jeu, par un animal ou par un objet mobile, comme un ballon.
 
@@ -62,7 +62,7 @@ Pour cette seconde solution, la boule frappée devait être marquée avant le ti
 
 ## Que risque-t-on à arrêter une boule exprès ?
 
-La disqualification immédiate du joueur et de son équipe, pour la partie en cours.
+Le joueur et son équipe sont immédiatement disqualifiés pour la partie en cours.
 
 *Article 20*
 

@@ -4,7 +4,7 @@ import Formulaire from '../components/Formulaire.astro'
 import Jeton from '../components/Jeton.astro'
 import MotDePasse from '../components/MotDePasse.astro'
 ---
-<Compte titre="Choisir un nouveau mot de passe" h1="Un nouveau mot de passe" phrase="On repart du bon pied." nom="Nouveau mot de passe" href="/nouveau-mot-de-passe/" description="Choisissez un nouveau mot de passe pour votre compte PedTanca, avec le lien reçu par mail.">
+<Compte titre="Choisir un nouveau mot de passe" h1="Un nouveau mot de passe" phrase="Choisissez le mot de passe que vous utiliserez à la prochaine connexion." nom="Nouveau mot de passe" href="/nouveau-mot-de-passe/" description="Choisissez un nouveau mot de passe pour votre compte PedTanca, avec le lien reçu par mail.">
   <Jeton />
   <div id="avec">
     <Formulaire id="nouveau" nom="Nouveau mot de passe" chemin="/auth/reset-password" bouton="Enregistrer">
@@ -14,7 +14,7 @@ import MotDePasse from '../components/MotDePasse.astro'
     </Formulaire>
   </div>
   <div id="sans" hidden><p class="chapo">Ce lien n’est pas complet, ou il a déjà servi.</p></div>
-  <div id="fait" hidden><p class="chapo">C’est enregistré. Vous pouvez vous connecter avec ce mot de passe.</p><p><a class="bouton" href="/connexion/">Me connecter</a></p></div>
+  <div id="fait" hidden><p class="chapo">Vous pouvez maintenant vous connecter avec le nouveau mot de passe.</p><p><a class="bouton" href="/connexion/">Me connecter</a></p></div>
   <p class="liens" id="autre"><a href="/mot-de-passe-oublie/">Demander un nouveau lien</a></p>
 </Compte>
 <script>

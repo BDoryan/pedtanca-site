@@ -1,7 +1,7 @@
 ---
 titre: "Imprimer une feuille ou créer un PDF"
 nom: "Imprimer"
-description: "Imprimer les rencontres juste après le tirage, puis le classement pour la remise des prix, ou les enregistrer en PDF."
+description: "Ouvrez l’aperçu des rencontres ou du classement dans Concors pour les imprimer ou les enregistrer au format PDF."
 etape: "Après le concours"
 ordre: 13
 image: ../../assets/captures/choix-impression.png
@@ -12,16 +12,16 @@ voir: ["/concors/impression/", "/tutoriels/concors/sauvegarder-un-concours/", "/
 ## Choisir le document
 
 1. Ouvrez le concours et cliquez sur **Imprimer**, en haut.
-2. Choisissez **Par équipe** ou **Par joueur**. Par joueur, les noms sont dans l’ordre alphabétique.
+2. Choisissez **Par équipe** ou **Par joueur** selon la façon dont les participants chercheront leur résultat. Dans la vue par joueur, les noms sont rangés par ordre alphabétique.
 3. Cliquez sur **Parties en cours**, à afficher près des terrains, ou sur **Classement**.
 
-L’affiche du suivi sur téléphone s’imprime ailleurs, avec le bouton [QR code](/tutoriels/concors/suivre-sur-telephone/).
+Pour imprimer l’affiche destinée aux téléphones des joueurs, ouvrez plutôt le bouton [QR code](/tutoriels/concors/suivre-sur-telephone/).
 
 L’aperçu s’ouvre dans une nouvelle fenêtre.
 
 ## Imprimer sur papier
 
-Cliquez sur **Lancer l’impression**, ou sur **Imprimer ou enregistrer en PDF** dans un navigateur. Choisissez l’imprimante et validez.
+Depuis l’aperçu, cliquez sur **Lancer l’impression**, ou sur **Imprimer ou enregistrer en PDF** si vous utilisez un navigateur. Vous pourrez alors choisir votre imprimante et valider.
 
 ## Enregistrer un PDF
 
@@ -30,4 +30,4 @@ Cliquez sur **Lancer l’impression**, ou sur **Imprimer ou enregistrer en PDF**
 
 ## Il manque des parties sur la feuille
 
-La feuille des rencontres ne contient que les parties encore en cours. Imprimez-la juste après le tirage, avant de saisir le premier score.
+Puisque la feuille n’affiche que les parties encore en cours, imprimez-la dès la fin du tirage et avant de saisir le premier résultat.

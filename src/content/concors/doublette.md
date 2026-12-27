@@ -2,23 +2,23 @@
 titre: "Un concours de pétanque en doublette"
 titreGoogle: "Concours de pétanque en doublette : bien l’organiser | Concors"
 nom: "Doublette"
-description: "Deux joueurs par équipe, trois boules chacun : la formation la plus courante. Les bons réflexes pour l’organiser sans accroc."
+description: "En doublette, deux joueurs partagent une équipe et chacun dispose de trois boules. Prévoyez vos terrains à partir du nombre d’équipes."
 image: ../../assets/illustrations/doublette.webp
 alt: "Deux partenaires de pétanque discutent de la prochaine boule"
 voir: ["/concors/triplette/", "/concors/melee/", "/guides/combien-de-terrains/"]
 ---
 
-Facile à former, rapide à placer sur les terrains, la doublette convient à presque tous les concours de club.
+En doublette, les joueurs s’inscrivent à deux et disposent chacun de trois boules. Pour l’organisateur, c’est surtout le nombre de binômes qui détermine la place à réserver.
 
 ## Compter les équipes, pas les joueurs
 
-Trente-deux noms sur la feuille, cela fait 16 doublettes, 8 parties par tour et donc 8 terrains. L’erreur classique est de réserver des terrains d’après le nombre de joueurs.
+Avec 32 joueurs, vous avez 16 doublettes, soit huit parties à lancer par tour. Prévoyez donc huit terrains si vous voulez que toutes ces rencontres se jouent en même temps.
 
 ## À l’inscription
 
-Demandez aux deux partenaires de venir ensemble. Vous vérifiez l’orthographe des noms avec eux, et ils repartent tous les deux avec le même numéro.
+En invitant les deux partenaires à se présenter ensemble, vous pourrez vérifier les noms avec eux et leur donner le même numéro dès l’inscription.
 
-Un partenaire manque encore ? Inscrivez l’équipe avec un seul nom pour réserver sa place, puis refaites l’inscription avant le tirage. Son numéro changera.
+Si un partenaire n’est pas encore arrivé, vous pouvez réserver la place avec un seul nom. Refaites l’inscription avant le tirage et communiquez le nouveau numéro à l’équipe.
 
 ## Un remplaçant de dernière minute
 

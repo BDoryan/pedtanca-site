@@ -1,7 +1,7 @@
 ---
 titre: "Créer un concours"
 nom: "Créer un concours"
-description: "Un nom, un déroulement, les équipes, le score et la durée des parties : les questions que Concors vous pose, et comment y répondre."
+description: "Choisissez la formule, la composition des équipes, le score et la durée des parties avant d’ouvrir les inscriptions dans Concors."
 etape: "Avant le concours"
 ordre: 3
 image: ../../assets/captures/creation.png
@@ -9,11 +9,11 @@ alt: "Deuxième étape de la création : nombre de parties au choix, ou poules p
 voir: ["/tutoriels/concors/inscrire-les-equipes/", "/guides/choisir-une-formule-de-concours/", "/tutoriels/concors/organiser-des-poules/"]
 ---
 
-Cliquez sur **Créer un concours**. Concors pose une question à la fois, et vous pouvez toujours revenir en arrière.
+Après avoir cliqué sur **Créer un concours**, vous pourrez choisir vos réglages une question à la fois et revenir à une étape précédente si nécessaire.
 
 ## 1. Comment s’appelle votre concours ?
 
-Donnez un nom facile à reconnaître, avec la date : « Concours de Pâques 2027 ». Vous le retrouverez plus vite dans un an.
+Ajoutez la date ou l’occasion au nom du concours pour le retrouver facilement, par exemple « Concours de Pâques 2027 ».
 
 ## 2. Comment se déroule-t-il ?
 
@@ -31,7 +31,7 @@ Choisissez tête-à-tête, doublette ou triplette. La mêlée se joue en doublet
 
 ## 5. Comment se jouent les parties ?
 
-Sans rien toucher, on joue en 13 points, sans limite de temps.
+Si vous gardez les réglages proposés, les parties se jouent en treize points, sans limite de temps.
 
 - **Score à atteindre** : 13, 11, 9 ou 7 points, ou **Autre** pour écrire le vôtre.
 - **Durée limite** : 45 min, 1 h, 1 h 15, 1 h 30, ou **Autre**. Vous pourrez encore la changer pendant le concours.
@@ -40,6 +40,6 @@ Sans rien toucher, on joue en 13 points, sans limite de temps.
 
 ## 6. Tout est bon ?
 
-Relisez le résumé. **Modifier** vous ramène à la question concernée. Cliquez ensuite sur **Créer le concours** : l’écran d’inscription s’ouvre.
+Vérifiez les options dans le résumé. Vous pouvez choisir **Modifier** pour revenir à une question, puis cliquer sur **Créer le concours** pour ouvrir les inscriptions.
 
-> La formule et le score à atteindre ne se changent plus une fois le concours créé. En cas d’erreur, supprimez-le et recommencez : tant que personne n’est inscrit, cela prend une minute.
+> Une fois le concours créé, la formule et le score à atteindre sont fixés. Si vous repérez une erreur avant les inscriptions, vous pouvez supprimer le concours et le recréer avec les bons réglages.
