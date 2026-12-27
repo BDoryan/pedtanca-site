@@ -1,8 +1,8 @@
 ---
-titre: "Concors 3.8 : le concours arrive sur le téléphone des joueurs"
-titreGoogle: "Concors 3.8 : suivez le concours sur votre téléphone"
-nom: "Concors 3.8"
-description: "Avec Concors 3.8, les joueurs retrouvent leurs rencontres par QR code. La version permet aussi de copier ses concours en ligne."
+titre: "Avec Marca, le concours arrive sur le téléphone des joueurs"
+titreGoogle: "Suivre les parties de pétanque par QR code avec Marca"
+nom: "Le concours sur téléphone"
+description: "Avec Marca, les joueurs retrouvent leurs rencontres par QR code et le club peut garder une copie du concours en ligne."
 date: 2026-12-27
 rubrique: "Nouveautés"
 image: ../../assets/captures/suivi-qr-code.png
@@ -10,7 +10,7 @@ alt: "Le QR code du suivi sur téléphone dans Marca, prêt à être scanné ou 
 voir: ["/marca/suivi-sur-telephone/", "/marca/compte-en-ligne/", "/tutoriels/marca/mettre-a-jour-marca/"]
 ---
 
-Le suivi sur téléphone est arrivé dans Concors 3.8, avant que le logiciel ne prenne le nom de Marca. Les joueurs peuvent retrouver leurs adversaires, leur terrain et leurs résultats sur leur téléphone. Pendant que vous tenez la table de marque, la page suit le tirage et les scores dès qu’ils sont publiés.
+Avec le suivi de Marca, les joueurs peuvent retrouver leurs adversaires, leur terrain et leurs résultats sur leur téléphone. Pendant que vous tenez la table de marque, la page suit le tirage et les scores dès qu’ils sont publiés.
 
 ## Imprimez le QR code avant d’annoncer le tirage
 

@@ -1,8 +1,8 @@
 # PedTanca
 
-> PedTanca est un projet français de logiciels libres et gratuits pour les clubs de pétanque. Son premier logiciel, Marca, publié auparavant sous le nom de Concors, aide les bénévoles à organiser leurs concours amicaux et leurs rencontres de club, des inscriptions au classement.
+> PedTanca est un projet français de logiciels libres et gratuits pour les clubs de pétanque. Son premier logiciel, Marca, aide les bénévoles à organiser leurs concours amicaux et leurs rencontres de club, des inscriptions au classement.
 
-Marca s’utilise directement sur <https://marca.pedtanca.fr/> ou s’installe sur Windows, macOS et Linux. Un compte est facultatif pour organiser un concours. Après une première ouverture complète avec internet, la version navigateur peut fonctionner hors ligne sur le même appareil et dans le même navigateur. Les anciens concours enregistrés dans le navigateur peuvent être transférés en rouvrant <https://concors.pedtanca.fr/> sur l’appareil d’origine.
+Marca s’utilise directement sur <https://marca.pedtanca.fr/> ou s’installe sur Windows, macOS et Linux. Un compte est facultatif pour organiser un concours. Après une première ouverture complète avec internet, la version navigateur peut fonctionner hors ligne sur le même appareil et dans le même navigateur.
 
 Le logiciel gère le tête-à-tête, la doublette et la triplette. Il permet de choisir le nombre de tours, de jouer en poules suivies d’une phase finale avec un concours B facultatif ou de tirer les partenaires à la mêlée. En mêlée tournante, les partenaires changent à chaque tour et le classement est individuel.
 
@@ -31,4 +31,4 @@ Avec un compte PedTanca et une connexion internet, l’organisateur peut garder 
 - [Code source du site PedTanca](https://github.com/BDoryan/pedtanca-site): Dépôt du site, publié sous GNU GPL v3.0 uniquement.
 - [Versions de Marca](https://github.com/BDoryan/pedtanca-marca/releases): Notes de version et installateurs.
 - [Blog de PedTanca](https://www.pedtanca.fr/blog/): Annonces de versions et conseils aux clubs.
-- [Concors devient Marca](https://www.pedtanca.fr/blog/concors-devient-marca/): Nouveau nom et nouveau logo à partir de la version 3.9.0.
+- [Logiciel de pétanque gratuit en ligne](https://www.pedtanca.fr/blog/logiciel-petanque-gratuit-en-ligne/): Utiliser Marca dans son navigateur, avec ou sans compte.

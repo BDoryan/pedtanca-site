@@ -76,9 +76,9 @@ GitHub Pages ne fait pas de redirections 301. Les anciennes adresses passent don
 
 Chaque envoi sur `main` lance `.github/workflows/site.yml` : construction, contrôles, puis publication sur `www.pedtanca.fr`. Si un contrôle échoue, le site en ligne ne change pas.
 
-La pipeline ajoute **Marca en ligne à l'adresse `/app/`**, construit depuis la branche `main` de [pedtanca-marca](https://github.com/BDoryan/pedtanca-marca). Cette adresse ne doit pas changer : les concours des utilisateurs sont enregistrés dans leur navigateur pour elle. Une publication a aussi lieu chaque nuit, pour reprendre la dernière version de Marca. Pour ne pas attendre : onglet **Actions** > **Site** > **Run workflow**.
+La version web de Marca est publiée par son propre dépôt sur [marca.pedtanca.fr](https://marca.pedtanca.fr/). L’ancienne adresse `/app/` de la vitrine y redirige. La vitrine est aussi reconstruite chaque nuit pour actualiser les liens de téléchargement. Pour déclencher une reconstruction, ouvrez **Actions** > **Site** > **Run workflow**.
 
-`public/sw.js` et la redirection de l'accueil (`Base.astro`) servent aux appareils qui avaient installé Marca à la racine du site. Il faut les garder.
+`public/sw.js` et la redirection de l’accueil (`Base.astro`) servent aux appareils qui avaient installé Marca à la racine du site. `public/app/sw.js` remplace le service worker de l’ancienne version sous `/app/` pour que les navigations utilisent la redirection actuelle.
 
 Les comptes, les formulaires et la newsletter ont besoin de `https://api.pedtanca.fr` (dépôt `pedtanca-api`).
 

@@ -16,7 +16,7 @@ const fichiers = []
 for (const f of toutes) {
   // Une redirection n'est pas une page : on vérifie seulement qu'elle mène quelque part.
   const vers = (await readFile(new URL(f, dist), 'utf8')).match(/http-equiv="refresh" content="0;url=([^"]*)"/)?.[1]
-  if (vers) verifier(adresses.has(vers), `${f} : redirection cassée vers ${vers}`)
+  if (vers) verifier(adresses.has(vers) || (f === 'app/index.html' && vers === 'https://marca.pedtanca.fr/app/'), `${f} : redirection cassée vers ${vers}`)
   else fichiers.push(f)
 }
 const ancres = new Map()

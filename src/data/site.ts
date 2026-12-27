@@ -2,7 +2,7 @@ export const site = {
   nom: 'PedTanca',
   description:
     'PedTanca développe des logiciels libres et gratuits pour les clubs de pétanque. Découvrez Marca, pour organiser vos concours du tirage à la finale.',
-  /** Les versions sur www.pedtanca.fr/app/ et concors.pedtanca.fr transfèrent leurs concours à cette adresse. */
+  /** Adresse de la version web de Marca. */
   appMarca: 'https://marca.pedtanca.fr/',
   codeMarca: 'https://github.com/BDoryan/pedtanca-marca',
   codeSite: 'https://github.com/BDoryan/pedtanca-site',

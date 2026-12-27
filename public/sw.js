@@ -1,5 +1,5 @@
 // Ce fichier remplace uniquement l’ancien service worker installé à la racine.
-// Les nouvelles installations s’enregistrent dans /app/ et n’interceptent jamais la vitrine.
+// Les nouvelles installations s’enregistrent sur le domaine de Marca.
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
 
 // Les anciennes icônes ouvrent encore la racine. Hors ligne, rejoindre la PWA déjà mise en cache.

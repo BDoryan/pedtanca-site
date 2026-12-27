@@ -5,7 +5,7 @@ nom: "Faire un essai"
 description: "Utilisez les équipes fictives de Marca pour répéter un tirage, saisir des scores et préparer votre premier concours dans le calme."
 image: ../../assets/captures/simulation.png
 alt: "Fenêtre de simulation de Marca, qui demande combien d’équipes fictives générer"
-voir: ["/tutoriels/marca/faire-un-concours-d-essai/", "/blog/premier-concours/", "/blog/concors-premiere-version/"]
+voir: ["/tutoriels/marca/faire-un-concours-d-essai/", "/blog/premier-concours/", "/blog/marca-premiere-version/"]
 ---
 
 Avant votre premier concours, prenez une dizaine de minutes pour dérouler un tour avec des équipes fictives. Vous pourrez essayer les mêmes gestes que le jour J et supprimer ensuite ce concours d’entraînement.

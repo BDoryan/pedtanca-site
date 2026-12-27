@@ -24,17 +24,6 @@ jobs:
           curl -fsS --retry 20 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:4321/
           npm test
 
-      # Marca en ligne reste à l'adresse /app/ : les concours des utilisateurs sont enregistrés dans leur navigateur pour cette adresse.
-      - uses: actions/checkout@v4
-        with: { repository: BDoryan/pedtanca-marca, ref: main, path: marca }
-      - name: Ajouter Marca dans /app/
-        working-directory: marca
-        env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
-        run: |
-          npm ci
-          npm run build:pwa
-          test -s out/web/app/index.html && test -s out/web/app/sw.js && test -s out/web/app/manifest.webmanifest
-          cp -r out/web/app ../dist/app
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
 
