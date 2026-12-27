@@ -14,7 +14,7 @@ Une partie en 13 points peut durer vingt minutes, ou deux heures. Quand la salle
 
 Concors propose 13, 11, 9 ou 7 points. Vous pouvez aussi écrire le vôtre, de 5 à 21. Si vous ne touchez à rien, on joue en 13.
 
-Les victoires d’office suivent votre choix : 13 à 6 en temps normal, 11 à 5 si vous jouez en 11 points. Les équipes exemptées ou en retard restent donc à égalité avec les autres.
+Les victoires d’office suivent votre choix : 13 à 6 en temps normal, 11 à 5 si vous jouez en 11 points. Le résultat d’office compte dans le classement, comme les scores saisis.
 
 Le score se choisit à la création du concours et ne change plus ensuite.
 
@@ -32,4 +32,4 @@ Annoncez cette règle au micro avant le premier tour : c’est le meilleur moyen
 
 ## La journée prend du retard ?
 
-La durée limite peut être ajoutée, changée ou retirée pendant le concours. Il pleut à 16 heures, et il reste deux tours ? Passez les parties à 45 minutes, et tout le monde rentre au sec.
+La durée limite peut être ajoutée, changée ou retirée pendant le concours. Il pleut à 16 heures, et il reste deux tours ? Si vous raccourcissez la durée des parties, annoncez le nouveau réglage à toutes les équipes.

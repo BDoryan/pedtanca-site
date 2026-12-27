@@ -27,7 +27,7 @@ Le classement suit le parcours. Le vainqueur est premier, le finaliste deuxième
 
 ## Par équipe ou par joueur
 
-Chaque joueur peut aussi avoir sa ligne, avec les résultats de son équipe. À la [mêlée tournante](/concors/melee-tournante/), c’est même le seul classement possible, puisque les équipes changent à chaque tour.
+Chaque joueur peut aussi avoir sa ligne, avec les résultats de son équipe. À la [mêlée tournante](/concors/melee-tournante/), le classement du concours se fait par joueur. La vue par équipe reprend le dernier tour, puisque les partenaires changent à chaque tirage.
 
 Avec le [suivi sur téléphone](/concors/suivi-sur-telephone/), chacun regarde sa place sans quitter la buvette.
 

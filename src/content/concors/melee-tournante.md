@@ -24,7 +24,7 @@ Le vainqueur est une personne, pas une équipe. Pensez-y pour les récompenses.
 
 ## Les imprévus se gèrent mieux
 
-- Un joueur arrive en retard ? Il entre dans une équipe au prochain tirage. Chaque tour manqué compte comme une défaite 6 à 13.
+- Un joueur arrive en retard ? Il entre dans une équipe au prochain tirage. Chaque tour manqué compte comme une défaite d’office, 6 à 13 dans un concours en 13 points.
 - Un joueur s’en va ? Il n’est plus tiré, et ses partenaires finissent la partie en cours.
 
 ## Pour qui ?

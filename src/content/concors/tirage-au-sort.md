@@ -22,7 +22,7 @@ Deux équipes ne se retrouvent pas une deuxième fois tant qu’un autre tirage 
 
 ## Avec un nombre impair d’équipes
 
-Une équipe est exemptée à chaque tour. Elle gagne 13 à 6 sans jouer. Concors la choisit parmi celles qui ont été exemptées le moins souvent, pour que ce ne soit pas toujours la même.
+Une équipe est exemptée à chaque tour. Elle gagne d’office. Le résultat dépend du [score choisi](/concors/score-et-duree/). Avec des parties en 13 points, elle gagne 13 à 6. Concors la choisit parmi celles qui ont été exemptées le moins souvent, pour que ce ne soit pas toujours la même.
 
 Notre guide explique [comment l’annoncer aux joueurs](/guides/nombre-impair-d-equipes/).
 

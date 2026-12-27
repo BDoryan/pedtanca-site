@@ -13,7 +13,7 @@ Les inscriptions ferment, vous comptez : treize équipes. Rien de grave. À chaq
 
 ## Ce que gagne l’équipe exemptée
 
-Elle ne doit pas être punie pour un hasard du tirage. L’usage est de lui compter une victoire, avec un score fixé d’avance. Dans Concors, c’est 13 à 6.
+Elle ne doit pas être punie pour un hasard du tirage. L’usage est de lui compter une victoire, avec un score fixé d’avance. Dans Concors, ce score dépend du [nombre de points à atteindre](/concors/score-et-duree/). Pour des parties en 13 points, le résultat est de 13 à 6. En 11 points, il devient 11 à 5.
 
 ## Comment rester juste
 
@@ -23,7 +23,7 @@ Elle ne doit pas être punie pour un hasard du tirage. L’usage est de lui comp
 
 Avec 7 équipes et 3 tours, trois équipes différentes seront exemptées, et quatre ne le seront jamais. C’est inévitable : dites-le au départ.
 
-## Une phrase à dire au micro
+## Une annonce pour un concours en 13 points
 
 > Nous sommes treize équipes. À chaque tour, une équipe tirée au sort ne joue pas et gagne 13 à 6. Ce ne sera pas deux fois la même.
 

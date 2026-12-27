@@ -2,7 +2,7 @@
 titre: "Concors 3.8 : le concours arrive sur le téléphone des joueurs"
 titreGoogle: "Concors 3.8 : suivez le concours sur votre téléphone"
 nom: "Concors 3.8"
-description: "Un QR code à scanner, et chacun suit sa partie depuis la buvette. Les dernières versions gardent aussi vos concours en ligne."
+description: "Un QR code à scanner pour retrouver sa partie, son terrain et les résultats. Découvrez aussi la copie en ligne et les réglages des parties."
 date: 2026-12-27
 rubrique: "Nouveautés"
 image: ../../assets/captures/suivi-qr-code.png
@@ -10,40 +10,28 @@ alt: "Le QR code du suivi sur téléphone dans Concors, prêt à être scanné o
 voir: ["/concors/suivi-sur-telephone/", "/concors/compte-en-ligne/", "/tutoriels/concors/mettre-a-jour-concors/"]
 ---
 
-« C’est à nous ? » « Quel terrain ? » « On est combientièmes ? » À la table de marque, on entend ces trois questions toute la journée. Avec Concors 3.8, les joueurs ont la réponse dans la poche.
+Au début de chaque tour, les joueurs veulent savoir contre qui ils jouent et sur quel terrain. Concors 3.8 leur donne accès à ces informations depuis leur téléphone. Vous continuez de tenir le concours à la table de marque. Ils voient le tirage et les scores au fur et à mesure de leur publication.
 
-## Un QR code, et c’est parti
+## Imprimez le QR code avant d’annoncer le tirage
 
-Cliquez sur **QR code** dans votre concours, activez le suivi et imprimez l’affiche. Les joueurs la scannent avec leur téléphone et choisissent leur équipe. Ils voient leur terrain, leurs adversaires, les scores et le classement.
+Avec une connexion internet, connectez le compte PedTanca de l’organisateur. Dans le concours, ouvrez **QR code**, choisissez d’afficher les numéros d’équipe seuls ou avec les noms, puis activez le suivi. Si vous publiez les noms, prévenez les participants. Toutes les personnes qui ont le lien peuvent consulter la page tant que le suivi est actif.
 
-S’ils activent les notifications, leur téléphone les prévient quand une partie les attend.
+Affichez le QR code à un endroit où chacun peut s’arrêter pour le scanner. Après le tirage, un joueur sélectionne son équipe pour retrouver son terrain, ses adversaires, ses résultats et le classement. En mêlée tournante, il suit son propre nom ou numéro de joueur, puisque ses partenaires changent à chaque tour. La consultation se fait dans le navigateur, sans compte ni installation.
 
-Ils n’ont ni compte à créer, ni application à installer. Et c’est vous qui décidez si les noms s’affichent. [Découvrir le suivi sur téléphone](/concors/suivi-sur-telephone/)
+## Les notifications restent au choix du joueur
 
-## Vos concours vous suivent
+Un joueur peut demander à recevoir une notification pour sa prochaine partie ou son résultat. Sur iPhone, les notifications passent par la page ajoutée à l’écran d’accueil. Le [tutoriel du suivi sur téléphone](/tutoriels/concors/suivre-sur-telephone/) détaille l’activation. Les joueurs qui gardent la page ouverte voient les données se rafraîchir sans activer d’alerte.
 
-Avec un compte PedTanca, vos concours sont copiés en ligne au fur et à mesure. Vous les préparez à la maison, vous les ouvrez au club, et une panne d’ordinateur ne fait plus peur.
+Si la connexion du club coupe, vous pouvez continuer à saisir les scores. Les téléphones affichent le dernier état envoyé, puis les nouvelles données apparaissent quand l’ordinateur retrouve internet.
 
-Le compte est gratuit et reste facultatif. Sans lui, Concors marche comme avant. [Découvrir la copie en ligne](/concors/compte-en-ligne/)
+## Préparez le concours sur un appareil, retrouvez-le sur un autre
 
-## Des parties à votre rythme
+Avec le même compte PedTanca, vous pouvez inscrire les équipes chez vous et retrouver le concours sur l’ordinateur du club. Vérifiez la mention **Enregistré en ligne** avant de quitter le premier appareil. Si deux personnes ont modifié le même concours sur deux appareils, Concors présente les versions et vous permet de choisir laquelle reprendre. Vous pouvez aussi garder les deux.
 
-Vous pouvez jouer en 11, 9 ou 7 points, et fixer une durée limite. Le temps qui reste s’affiche sur chaque partie. La durée peut même changer en plein concours, si la pluie s’invite. [Régler le score et la durée](/concors/score-et-duree/)
+Le compte reste facultatif pour organiser un concours. Pour travailler exclusivement sur votre appareil, vous pouvez aussi [exporter une sauvegarde](/tutoriels/concors/sauvegarder-un-concours/).
 
-## Les habitués s’inscrivent en deux lettres
+## Des réglages pour le déroulement de la journée
 
-Tapez « na », et Concors propose Nadia et Nathalie, déjà venues à un autre concours. Un clic, et le nom est rempli. [Voir les inscriptions](/concors/inscriptions/)
+À la création, fixez le [score à atteindre et la durée des parties](/concors/score-et-duree/). Vous pouvez par exemple programmer des parties en 11 points avec une limite d’une heure. Si la journée prend du retard, la durée peut être ajustée en cours de concours. Côté inscriptions, Concors propose les noms déjà utilisés dans vos autres concours lorsque vous commencez à les taper. Pour annoncer les rencontres, l’écran public et les feuilles imprimées proposent aussi une lecture par joueur, dans l’ordre alphabétique.
 
-## Chacun trouve son nom à l’écran
-
-L’écran public et les feuilles imprimées peuvent maintenant se lire par joueur, dans l’ordre alphabétique. On cherche son nom, pas son numéro. [Voir l’écran public](/concors/ecran-public/)
-
-## Une nouvelle adresse
-
-Concors en ligne est maintenant à l’adresse [concors.pedtanca.fr](https://concors.pedtanca.fr/). L’ancienne adresse y mène, et vos concours suivent. Si vous aviez ajouté Concors à l’écran d’accueil de votre tablette, ajoutez-le de nouveau depuis la nouvelle adresse.
-
-Sur un ordinateur, ouvrez les Paramètres et cliquez sur « Vérifier les mises à jour ». [Voir le tutoriel](/tutoriels/concors/mettre-a-jour-concors/)
-
-## Dites-nous comment ça se passe
-
-Le suivi sur téléphone vient de sortir. Si vous l’essayez à votre prochain concours, [racontez-nous](/signaler/) : ce qui a plu, et surtout ce qui a coincé.
+[Ouvrez Concors en ligne](https://concors.pedtanca.fr/) pour essayer le suivi avec des équipes fictives. Scannez l’affiche depuis un deuxième appareil, tirez un tour et saisissez un score pour voir ce que reçoit le joueur. Si vous l’essayez au club, [dites-nous à quel moment le suivi vous a servi](/contact/) et ce qui vous a manqué à l’écran.

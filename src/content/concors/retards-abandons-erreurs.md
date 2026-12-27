@@ -17,15 +17,15 @@ Inscrivez-la pendant le concours avec le bouton « Équipe en retard ».
 - Si une équipe est exemptée à ce tour, les deux peuvent jouer ensemble tout de suite.
 - Sinon, l’équipe entre au prochain tirage.
 
-Chaque tour manqué compte comme une défaite 6 à 13. Annoncez-le avant qu’elle accepte de jouer. Cette possibilité n’existe pas avec des poules, car leur composition est fixée au tirage.
+Chaque tour manqué compte comme une défaite d’office, 6 à 13 pour un concours en 13 points. Annoncez-le avant qu’elle accepte de jouer. Cette possibilité n’existe pas avec des poules, car leur composition est fixée au tirage.
 
 ## Une équipe abandonne
 
-Signalez son départ sur sa fiche. Son adversaire gagne la partie en cours 13 à 6. L’équipe garde ses anciens résultats, mais elle n’est plus tirée.
+Signalez son départ sur sa fiche. Son adversaire gagne d’office la partie en cours, au [score prévu par le réglage du concours](/concors/score-et-duree/). L’équipe garde ses anciens résultats, mais elle n’est plus tirée.
 
 À la mêlée tournante, c’est un joueur seul qui part. Ses partenaires du moment finissent leur partie normalement.
 
-Avec des poules, les prochains adversaires de l’équipe partie gagnent d’office 13 à 6.
+Avec des poules, les prochains adversaires de l’équipe partie gagnent également d’office.
 
 ## Le score est faux
 

@@ -10,35 +10,22 @@ alt: "Un écran affiche les parties en cours aux joueurs"
 voir: ["/concors/ecran-public/", "/tutoriels/concors/afficher-sur-un-ecran/", "/guides/preparer-la-table-de-marque/"]
 ---
 
-Au lancement d’un tour, la même question arrive de partout à la fois. Avec un écran près de la buvette, les joueurs trouvent leurs adversaires tout seuls.
+Le deuxième tour vient d’être tiré. Six équipes cherchent leur terrain pendant qu’un bénévole réclame une correction à la table de marque. Avec un écran visible depuis la buvette, les joueurs peuvent repérer leur partie avant de se rapprocher des terrains. Un montage essayé la veille vous évitera de régler l’affichage à l’heure du tirage.
 
-## Où placer l’écran ?
+## Choisissez l’emplacement avant d’acheter un câble
 
-Loin de la table de marque. C’est le but : l’attroupement doit se faire ailleurs. Mettez-le à l’ombre et en hauteur, pour qu’on le voie par-dessus les têtes.
+Placez l’écran à un endroit où plusieurs personnes peuvent s’arrêter sans bloquer le passage vers les terrains ou la caisse. Orientez-le à l’abri du soleil et assez haut pour que les gens puissent lire par-dessus les premières rangées. Mesurez ensuite la distance jusqu’à l’ordinateur de la table de marque, en suivant le chemin réel du câble.
 
-## Que faut-il ?
+Une télévision ou un vidéoprojecteur avec une entrée compatible, un câble vidéo et une prise à portée suffisent. En reliant l’écran directement à l’ordinateur, vous pouvez afficher le concours sans Wi-Fi. Faites passer les câbles le long d’un mur ou protégez-les si quelqu’un doit les enjamber.
 
-- Une télévision ou un vidéoprojecteur. Un vieux modèle convient très bien.
-- Un câble assez long. C’est souvent lui qui manque.
-- Une rallonge, posée là où personne ne marche.
+## Affichez les rencontres dès que les terrains sont attribués
 
-Vous n’avez pas besoin de Wi-Fi : l’écran est branché directement sur l’ordinateur du concours.
+Dans Concors, ouvrez **Écran public** et choisissez les parties en cours. Passez la fenêtre sur le deuxième écran en utilisant le mode étendu de l’ordinateur. Vous gardez ainsi le tableau de saisie devant vous et les joueurs voient les rencontres, les terrains et les résultats affichés au public. Le [tutoriel de l’écran public](/tutoriels/concors/afficher-sur-un-ecran/) détaille le branchement et le réglage.
 
-## Que montrer, et quand ?
+Quand les partenaires se connaissent peu, comme dans une mêlée, essayez l’affichage par joueur. Chacun cherche son nom dans l’ordre alphabétique et retrouve sa partie. Pendant une pause ou à la remise des prix, basculez vers le classement quand les résultats du tour ont été saisis.
 
-- **Pendant les parties** : les rencontres en cours, avec les terrains.
-- **Pendant la pause et à la fin** : le classement.
+## Testez ce qu’un joueur voit à dix pas
 
-Le [tutoriel](/tutoriels/concors/afficher-sur-un-ecran/) explique comment ouvrir ces deux affichages dans Concors.
+Reculez jusqu’à l’endroit où les joueurs vont s’arrêter. Cherchez une équipe sur les dernières lignes du tableau et lisez son terrain à voix haute. Si vous plissez les yeux, essayez une autre orientation ou rapprochez l’écran du public. Faites ce test à l’heure où le soleil donnera sur la buvette.
 
-## Le test des dix pas
-
-Reculez de dix pas. Lisez-vous les numéros d’équipe ? Sinon, agrandissez le texte ou rapprochez l’écran. Faites ce test à l’heure du concours : le soleil de 14 heures n’est pas celui de 10 heures.
-
-## Ajoutez le QR code
-
-Collez l’affiche du [suivi sur téléphone](/concors/suivi-sur-telephone/) à côté de l’écran. Ceux qui sont trop loin, ou déjà sur les terrains, regarderont leur partie sur leur téléphone.
-
-## Gardez une feuille affichée
-
-Une télévision peut tomber en panne, et certains préfèrent le papier. Les deux se complètent très bien.
+Si vous avez internet et un compte PedTanca, posez l’affiche du [suivi sur téléphone](/concors/suivi-sur-telephone/) près de l’écran. Un joueur qui attend déjà sur un terrain pourra consulter la prochaine rencontre. Une feuille imprimée du tour reste utile près des terrains, où certains passent sans longer la buvette.

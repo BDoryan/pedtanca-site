@@ -16,7 +16,7 @@ voir: ["/concors/retards-abandons-erreurs/", "/guides/nombre-impair-d-equipes/",
 2. Sous la recherche, cliquez sur **Équipe en retard** et tapez les noms.
 3. Si une équipe est exemptée, choisissez **Jouer tout de suite** ou **Au tour suivant**. Sinon, cliquez sur **Ajouter cette équipe** : elle entre au prochain tirage.
 
-Chaque tour manqué compte comme une défaite 6 à 13. Prévenez l’équipe avant de l’inscrire.
+Chaque tour manqué compte comme une défaite d’office, 6 à 13 pour un concours en 13 points. Prévenez l’équipe avant de l’inscrire.
 
 Ce bouton n’existe pas avec des poules, car leur composition est fixée.
 
@@ -25,7 +25,7 @@ Ce bouton n’existe pas avec des poules, car leur composition est fixée.
 1. En haut, cliquez sur **Participants**, puis choisissez l’équipe.
 2. Cliquez sur **Abandon de l’équipe** et confirmez.
 
-Si elle avait une partie en cours, son adversaire gagne 13 à 6. Vous pouvez ensuite corriger ce score si les joueurs s’étaient mis d’accord autrement.
+Si elle avait une partie en cours, son adversaire gagne d’office, au [score prévu par le réglage du concours](/concors/score-et-duree/). Vous pouvez ensuite corriger ce score si les joueurs s’étaient mis d’accord autrement.
 
 ## À la mêlée tournante
 

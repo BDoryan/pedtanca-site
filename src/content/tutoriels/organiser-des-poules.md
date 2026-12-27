@@ -39,4 +39,4 @@ Tant que le tour suivant n’est pas tiré, vous pouvez tout changer. Ensuite, s
 
 ## Une équipe s’en va
 
-Signalez son abandon : ses prochains adversaires gagnent d’office 13 à 6, et le tableau continue.
+Signalez son abandon : ses prochains adversaires gagnent d’office au [score prévu par le réglage du concours](/concors/score-et-duree/), et le tableau continue.

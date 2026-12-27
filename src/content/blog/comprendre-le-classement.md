@@ -10,34 +10,30 @@ alt: "Un organisateur devant le classement d’un concours"
 voir: ["/concors/classement/", "/guides/feuille-de-concours-4-parties/", "/guides/choisir-une-formule-de-concours/"]
 ---
 
-À la remise des prix, une équipe vous demande pourquoi elle finit derrière une autre qui a gagné autant de parties. Refaisons le calcul ensemble.
+À la remise des prix, deux doublettes ont chacune gagné deux parties. La n° 1 a même battu la n° 4, mais elle termine derrière elle. Dans un concours au nombre de parties libre, le classement tient compte des résultats de tous les tours. Reprenons les scores pour voir d’où vient l’écart.
 
-## Les deux équipes
+## Relire les scores dans le bon sens
 
-Elles ont joué trois parties et en ont gagné deux.
+Dans ce tableau, le premier nombre indique toujours les points marqués par l’équipe de la ligne. Lorsque les deux équipes se rencontrent au troisième tour, le même résultat apparaît donc dans les deux sens.
 
 | Équipe | Partie 1 | Partie 2 | Partie 3 |
 | --- | --- | --- | --- |
 | Doublette n° 4 | 13 à 5 | 13 à 7 | 8 à 13 |
-| Doublette n° 1 | 13 à 8 | 13 à 10 | 4 à 13 |
+| Doublette n° 1 | 8 à 13 | 13 à 10 | 13 à 8 |
 
-## Le calcul
+Dans les fiches des équipes, vous pouvez également vérifier à quel adversaire correspond chaque résultat. C’est le premier contrôle à faire si le score annoncé au micro diffère de celui du tableau.
 
-On compte les points marqués, puis on enlève les points encaissés.
+## Calculer la différence de points
 
-- **La n° 4** a marqué 34 points et en a encaissé 25. Sa différence est de **+9**.
-- **La n° 1** a marqué 30 points et en a encaissé 31. Sa différence est de **−1**.
+Les deux équipes ont chacune deux victoires en trois tours. Additionnez leurs points marqués, puis retirez leurs points encaissés.
 
-La doublette n° 4 passe devant. Elle a perdu avec 8 points et gagné plus largement.
+- **Doublette n° 4** : 34 points marqués et 25 encaissés, soit **+9**.
+- **Doublette n° 1** : 34 points marqués et 31 encaissés, soit **+3**.
 
-## Chaque point compte
+La n° 4 passe devant. Ses deux victoires lui rapportent **+8** et **+6**. Sa défaite lui coûte **5 points** de différence. La n° 1 a gagné leur confrontation, mais termine à +3 sur l’ensemble de la journée. Pour la même raison, perdre 11 à 13 au lieu de 4 à 13 réduit l’écart de sept points. Cela peut suffire à gagner une place parmi les équipes qui ont autant de victoires.
 
-C’est la leçon à retenir pour les joueurs : même dans une partie perdue, il faut se battre jusqu’à la dernière mène. Perdre 11 à 13 plutôt que 4 à 13 peut valoir plusieurs places à la fin de la journée.
+## Compter les exemptions et les derniers cas d’égalité
 
-## Et si la différence est la même ?
+Concors compare d’abord le nombre de tours comptés, puis les victoires et la différence de points. Une exemption compte comme un tour et une victoire. Avec des parties en 13 points, elle ajoute un score de 13 à 6, soit +7. En 11 points, le score d’office est de 11 à 5. Si les équipes restent à égalité après ces vérifications, l’ordre du premier tirage les départage.
 
-Annoncez votre règle avant le concours. Dans Concors, c’est l’ordre du premier tirage au sort qui décide. En amical, vous pouvez aussi faire jouer une mène décisive, si les deux équipes sont encore là et que la place vaut une coupe.
-
-## N’oubliez pas les exemptions
-
-Une équipe exemptée gagne 13 à 6 dans Concors. Si vous refaites le calcul à la main, ajoutez-lui une victoire et 7 points de différence.
+Avant le premier tour, annoncez les critères et le score retenu pour les exemptions. Avec des poules suivies d’une phase finale, le [classement de Concors](/concors/classement/) suit le parcours dans le tableau. La règle présentée ici concerne les concours où vous choisissez le nombre de tours.

@@ -13,7 +13,7 @@ voir: ["/tutoriels/concors/creer-un-concours/", "/tutoriels/concors/saisir-les-s
 
 1. Cliquez sur **Créer un concours** et appelez-le « Essai ».
 2. Choisissez **Nombre de parties au choix**, puis **Équipes déjà formées**, puis **Doublette**. Cliquez sur **Suivant** à chaque étape.
-3. Vérifiez le résumé et cliquez sur **Créer le concours**.
+3. Gardez le réglage par défaut de 13 points, sans limite de temps. Vérifiez le résumé et cliquez sur **Créer le concours**.
 
 ## Inscrire des équipes fictives
 

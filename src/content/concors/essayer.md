@@ -5,10 +5,12 @@ nom: "Faire un essai"
 description: "Concors peut inscrire des équipes fictives : vous répétez un concours entier chez vous, tranquillement, avant le jour J."
 image: ../../assets/captures/simulation.png
 alt: "Fenêtre de simulation de Concors, qui demande combien d’équipes fictives générer"
-voir: ["/tutoriels/concors/faire-un-concours-d-essai/", "/blog/premier-concours/", "/blog/du-papier-au-numerique/"]
+voir: ["/tutoriels/concors/faire-un-concours-d-essai/", "/blog/premier-concours/", "/blog/concors-premiere-version/"]
 ---
 
-La meilleure façon d’être à l’aise samedi, c’est de se tromper vendredi. Un essai prend une dizaine de minutes et ne laisse aucune trace.
+La meilleure façon d’être à l’aise samedi, c’est de se tromper vendredi. Prévoyez une dizaine de minutes et créez un concours réservé à l’essai. Vous pourrez le supprimer ensuite.
+
+[Ouvrir Concors en ligne](https://concors.pedtanca.fr/)
 
 ## Ce que vous pouvez répéter
 
@@ -16,6 +18,7 @@ La meilleure façon d’être à l’aise samedi, c’est de se tromper vendredi
 - Tirer un tour, saisir des scores, en corriger un.
 - Ouvrir l’écran public sur la télévision du club.
 - Imprimer une feuille avec l’imprimante que vous utiliserez.
+- Avec un compte et internet, scanner le [QR code du suivi](/concors/suivi-sur-telephone/) sur un téléphone pour voir ce que les joueurs consulteront.
 
 ## Des essais qui valent la peine
 

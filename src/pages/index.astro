@@ -42,7 +42,11 @@ import { guideConcours } from '../data/navigation'
           <li>Suivi par les joueurs sur leur téléphone</li>
           <li>Même sans internet</li>
         </ul>
-        <a class="bouton" href="/concors/">Découvrir Concors</a>
+        <div class="boutons">
+          <a class="bouton" href={site.appConcors}>Essayer Concors en ligne</a>
+          <a class="bouton contour" href="/concors/">Découvrir Concors</a>
+        </div>
+        <a class="suite" href="/blog/concors-premiere-version/">Lire l’annonce de lancement</a>
       </div>
     </div>
   </section>
@@ -55,7 +59,7 @@ import { guideConcours } from '../data/navigation'
     <div class="image"><Picture src={benevoles} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 92vw, 580px" alt="Deux bénévoles accueillent un joueur à la table d’inscription d’un concours" loading="lazy" /></div>
     <div class="pile">
       <h2>Pensé pour ceux qui tiennent la table de marque</h2>
-      <p class="chapo">Dans un club, l’informatique tombe souvent sur la personne la plus disponible, pas sur la plus à l’aise. Nos logiciels utilisent des mots simples, de gros boutons, et permettent toujours de revenir en arrière.</p>
+      <p class="chapo">Dans un club, l’informatique tombe souvent sur la personne la plus disponible, pas sur la plus à l’aise. Concors permet de retrouver une équipe, de corriger un score et d’annuler une action récente depuis le tableau.</p>
       <a class="suite" href={guideConcours.href}>Organiser un concours de A à Z</a>
     </div>
   </section>
