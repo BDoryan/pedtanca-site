@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Boules from '../components/Boules.astro'
 import Gratuit from '../components/Gratuit.astro'
+import Liste from '../components/Liste.astro'
 import SuiviTelephone from '../components/SuiviTelephone.astro'
 import QuiSommesNous from '../components/QuiSommesNous.astro'
 import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
@@ -10,6 +11,15 @@ import poules from '../assets/captures/poules.png'
 import benevoles from '../assets/illustrations/benevoles.webp'
 import { site } from '../data/site'
 import { guideConcours } from '../data/navigation'
+import { articles, jour } from '../data/pages'
+
+const derniersArticles = (await articles()).slice(0, 3).map(({ id, data }) => ({
+  href: `/blog/${id}/`,
+  titre: data.titre,
+  description: data.description,
+  image: data.image,
+  note: jour(data.date)
+}))
 ---
 <Base titre="PedTanca : des logiciels gratuits pour les clubs de pétanque" description={site.description}>
   <section class="hero graphite">
@@ -65,6 +75,14 @@ import { guideConcours } from '../data/navigation'
   </section>
 
   <Gratuit />
+
+  <section class="bande derniers-articles" aria-labelledby="titre-articles">
+    <div class="tete-articles">
+      <h2 id="titre-articles">Derniers articles</h2>
+      <a class="suite" href="/blog/">Tous les articles</a>
+    </div>
+    <Liste pages={derniersArticles} niveau={3} />
+  </section>
 </Base>
 
 <style>
@@ -79,6 +97,7 @@ import { guideConcours } from '../data/navigation'
   .liste li { display: flex; align-items: baseline; }
   .liste li::before { flex: none; }
   .duo .image img { aspect-ratio: 3 / 2; }
+  .tete-articles { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(24px, 4vw, 48px); }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; min-height: 0; }

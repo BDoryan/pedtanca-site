@@ -1,10 +1,10 @@
 ---
-/** Demande d'accord pour les statistiques. Cachée tant que le script n'a pas vérifié qu'aucun choix n'existe. */
+const { enregistrable } = Astro.props as { enregistrable: boolean }
 ---
-<section class="accord" id="accord" aria-labelledby="titre-accord" tabindex="-1" hidden>
+<section class="accord" id="accord" data-enregistrable={String(enregistrable)} aria-labelledby="titre-accord" tabindex="-1" hidden>
   <div>
     <h2 id="titre-accord">Aidez-nous à améliorer PedTanca</h2>
-    <p>Acceptez-vous de partager avec PostHog, en Europe, des statistiques de visite et, dans Concors, un enregistrement de l’écran où les noms sont cachés&nbsp;? <button type="button" class="plus" aria-haspopup="dialog">En savoir plus</button></p>
+    <p>Acceptez-vous de partager avec PostHog, en Europe, vos statistiques de visite et un enregistrement de votre navigation sur les pages publiques&nbsp;? <button type="button" class="plus" aria-haspopup="dialog">En savoir plus</button></p>
     <p class="actuel" hidden></p>
   </div>
   <div class="choix">
@@ -15,14 +15,15 @@
 
 <dialog class="details" aria-labelledby="titre-details">
   <h2 id="titre-details">Les statistiques d’utilisation</h2>
-  <p>Si vous acceptez, ce site transmet les pages consultées, le site d’où vous venez et votre système. Concors transmet les fonctions utilisées, sa version, et parfois un nombre d’équipes, de tours ou de terrains.</p>
-  <p>Dans Concors, l’écran est aussi enregistré pour voir où l’on hésite. Les noms des joueurs, des équipes, des clubs et des concours, et tout ce que vous tapez, y sont remplacés par des étoiles.</p>
+  <p>Si vous acceptez, ce site transmet les pages consultées, le site d’où vous venez et votre système. L’enregistrement permet de revoir vos clics et vos défilements sur les pages publiques pour comprendre où la navigation peut être améliorée.</p>
+  <p>Les saisies sont masquées. Les formulaires, la connexion et les pages du compte sont exclus de l’enregistrement.</p>
   <p>Votre choix vaut pour ce site, sur cet appareil. Concors vous pose sa propre question. Vous pouvez changer d’avis en bas de chaque page. <a href="/confidentialite/">Confidentialité</a></p>
   <form method="dialog"><button class="bouton">Fermer</button></form>
 </dialog>
 
 <script>
-  import { analyticsKey, getConsent, pageProperties, saveConsent, sendEvent, type Consent } from '../lib/statistiques'
+  import { analyticsKey, CONSENT_KEY, forgetSession, getConsent, pageProperties, saveConsent, sendEvent, type Consent } from '../lib/statistiques'
+  import { activerReplay, arreterReplay } from '../lib/replay'
 
   const cle = analyticsKey(import.meta.env.PUBLIC_POSTHOG_KEY)
   const bandeau = document.querySelector<HTMLElement>('#accord')!
@@ -37,7 +38,8 @@
     const proprietes = { ...pageProperties(new URL(location.href)), platform: 'site' }
     const origine = document.referrer ? new URL(document.referrer) : null
     if (origine && origine.host !== location.host) Object.assign(proprietes, { $referrer: origine.origin + '/', $referring_domain: origine.host })
-    sendEvent(cle, '$pageview', proprietes)
+    const session = bandeau.dataset.enregistrable === 'true' ? activerReplay(cle) : undefined
+    sendEvent(cle, '$pageview', proprietes, session)
   }
   const montrer = () => {
     const choix = getConsent()
@@ -59,6 +61,7 @@
     bandeau.querySelectorAll<HTMLButtonElement>('[data-choix]').forEach((b) => b.addEventListener('click', () => {
       const avant = getConsent()
       const nouveau = b.dataset.choix as Consent
+      if (nouveau === 'denied') arreterReplay()
       saveConsent(nouveau)
       bandeau.hidden = true
       document.documentElement.style.scrollPaddingBottom = ''
@@ -68,6 +71,18 @@
     }))
     bandeau.querySelector('.plus')!.addEventListener('click', () => details.showModal())
     details.addEventListener('click', (e) => { if (e.target === details) details.close() })
+    const relireAccord = () => {
+      if (getConsent() !== 'granted') {
+        arreterReplay()
+        forgetSession()
+      }
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === CONSENT_KEY || e.key === null) relireAccord()
+    })
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) relireAccord()
+    })
   }
 </script>
 

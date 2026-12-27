@@ -77,13 +77,26 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <Statistiques />
+    <Statistiques enregistrable={!nonReferencee} />
     <Entete />
     <main id="contenu" tabindex="-1">
       {fil.length > 0 && <Fil {fil} />}
       <slot />
     </main>
     <Pied />
+    <script>
+      if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const elements = document.querySelectorAll('#contenu > .bande, #contenu > .voir, #contenu > header, [data-apparition]')
+        const observer = new IntersectionObserver((entrees) => {
+          for (const { isIntersecting, target } of entrees) {
+            if (!isIntersecting) continue
+            target.classList.add('apparition')
+            observer.unobserve(target)
+          }
+        }, { threshold: 0.06 })
+        elements.forEach((element) => observer.observe(element))
+      }
+    </script>
   </body>
 </html>
 

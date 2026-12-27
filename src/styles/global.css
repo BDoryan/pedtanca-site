@@ -101,5 +101,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .boutons { width: 100%; }
   .boutons .bouton { flex: 1 1 100%; }
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@keyframes apparition {
+  from { opacity: .7; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .apparition { animation: apparition .48s cubic-bezier(.22, 1, .36, 1); }
+}
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

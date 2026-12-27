@@ -1,4 +1,5 @@
 // Contrôle le site généré : npm run build, npm run preview, puis npm test
+import { gunzipSync } from 'node:zlib'
 import { readFile, readdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { AxeBuilder } from '@axe-core/playwright'
@@ -113,33 +114,92 @@ const recherche = async (page, nom) => {
   await page.locator('#mot').fill('téléphone')
   verifier(await page.locator('.themes li:visible').count() === 1, `${nom} : la recherche ne filtre pas`)
 }
-/** Statistiques : rien avant l'accord, une page vue après, plus rien après un refus. Le site construit est servi sous sa vraie adresse. */
+function lireEnvois(requete) {
+  const contenu = requete.postDataBuffer()
+  if (!contenu) return []
+  const gzip = contenu[0] === 0x1f && contenu[1] === 0x8b
+  const charge = JSON.parse((gzip ? gunzipSync(contenu) : contenu).toString())
+  return Array.isArray(charge) ? charge : charge.batch ?? [charge]
+}
+
+/** Les tests de statistiques et de replay ne transmettent aucune donnée à PostHog. */
 async function statistiques() {
-  const contexte = await navigateur.newContext({ viewport: ecrans.telephone, reducedMotion: 'reduce' })
-  const envois = []
+  const contexte = await navigateur.newContext({ viewport: ecrans.telephone, reducedMotion: 'reduce', serviceWorkers: 'block' })
+  const vues = []
+  const replays = []
+  let configurations = 0
   let dehors = 0
   await contexte.route('**/*', async (r) => {
-    const url = new URL(r.request().url())
-    if (url.host.endsWith('posthog.com')) { envois.push(r.request().postDataJSON()); return r.fulfill({ json: {} }) }
+    const requete = r.request()
+    const url = new URL(requete.url())
+    if (url.host.endsWith('.posthog.com')) {
+      if (url.pathname === '/i/v0/e/') vues.push(...lireEnvois(requete))
+      if (url.pathname === '/s/') replays.push(...lireEnvois(requete))
+      if (url.pathname.startsWith('/array/')) {
+        configurations++
+        return r.fulfill({ json: {
+          analytics: { endpoint: '/i/v0/e/' },
+          supportedCompression: ['gzip', 'gzip-js'],
+          sessionRecording: {
+            endpoint: '/s/', recorderVersion: 'v2', scriptConfig: { script: 'posthog-recorder' },
+            consoleLogRecordingEnabled: true,
+            networkPayloadCapture: { recordHeaders: true, recordBody: true }
+          },
+          capturePerformance: { network_timing: true, web_vitals: true }
+        } })
+      }
+      return r.fulfill({ json: { status: 1 } })
+    }
     if (url.host !== 'www.pedtanca.fr') { dehors++; return r.abort() }
     return r.fulfill({ response: await r.fetch({ url: site + url.pathname }) })
+  })
+  await contexte.addInitScript(() => {
+    const agent = navigator.userAgent.replace('HeadlessChrome', 'Chrome')
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })
+    Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => agent })
+    Object.defineProperty(Navigator.prototype, 'userAgentData', { get: () => undefined })
+    localStorage.setItem('pedtanca:analytics', 'granted')
   })
   const page = await contexte.newPage()
   const base = 'https://www.pedtanca.fr'
   const pause = () => page.waitForTimeout(300)
-  await page.goto(base + '/?secret=1'); await pause()
+  await page.goto(base + '/reglement/?prive=parametre-confidentiel#fragment-confidentiel')
+  await pause()
   const bandeau = page.locator('#accord')
-  verifier(await bandeau.isVisible() && envois.length === 0, 'statistiques : un envoi part avant l’accord, ou la question manque')
+  verifier(await bandeau.isVisible() && vues.length === 0 && configurations === 0, 'statistiques : l’ancien accord déclenche un envoi ou évite la nouvelle demande')
   verifier(await page.evaluate(() => !localStorage.getItem('pedtanca:analytics-id') && !document.cookie), 'statistiques : un identifiant existe avant l’accord')
-  await bandeau.getByRole('button', { name: 'Accepter' }).click(); await pause()
-  verifier(envois.length === 1 && envois[0].event === '$pageview' && envois[0].properties.$current_url === base + '/', 'statistiques : la page vue attendue n’est pas partie')
-  verifier(!JSON.stringify(envois).includes('secret'), 'statistiques : les paramètres de l’adresse sont envoyés')
-  await page.goto(base + '/reglement/'); await pause()
-  verifier(envois.length === 2 && !(await bandeau.isVisible()), 'statistiques : la question est reposée, ou la seconde page n’est pas comptée')
+
+  await bandeau.getByRole('button', { name: 'Accepter' }).click()
+  await page.locator('#mot').fill('recherche-confidentielle')
+  await page.locator('footer input[type=email]').fill('adresse-confidentielle@example.test')
+  // Le SDK attend une interaction avant d'envoyer des segments.
+  const limite = Date.now() + 18000
+  for (let i = 0; replays.length === 0 && Date.now() < limite; i++) {
+    await page.mouse.move(70 + (i % 5) * 30, 200)
+    await pause()
+  }
+  verifier(vues.length === 1 && vues[0].event === '$pageview' && vues[0].properties.$current_url === base + '/reglement/', 'statistiques : la page vue attendue n’est pas partie')
+  verifier(configurations > 0 && replays.length > 0, 'replay : aucun enregistrement après l’accord')
+  const captures = JSON.stringify(replays)
+  verifier(replays.every((r) => r.event === '$snapshot' && r.properties.$session_id === vues[0]?.properties.$session_id && r.properties.distinct_id === vues[0]?.distinct_id), 'replay : les événements ne partagent pas l’identité et la session des pages vues')
+  verifier(captures.includes('Aucun résultat pour') || /\*{8}/.test(captures), 'replay : aucun contenu issu de la recherche enregistré')
+  for (const prive of ['parametre-confidentiel', 'fragment-confidentiel', 'recherche-confidentielle', 'adresse-confidentielle', 'rrweb/console', 'rrweb/network']) {
+    verifier(!captures.includes(prive) && !JSON.stringify(vues).includes(prive), `statistiques : donnée privée envoyée (${prive})`)
+  }
+
+  const avantPagesPrivees = configurations
+  const privee = await contexte.newPage()
+  await privee.goto(base + '/connexion/'); await pause()
+  verifier(vues.length === 2 && configurations === avantPagesPrivees && !(await privee.locator('#accord').isVisible()), 'replay : la page de connexion démarre le replay ou oublie le choix')
+  await privee.close()
+
   await page.locator('footer [data-statistiques]').click()
   await bandeau.getByRole('button', { name: 'Refuser' }).click()
+  const dateRefus = await page.evaluate(() => Date.now())
+  await page.mouse.click(180, 90)
   await page.goto(base + '/concors/'); await pause()
-  verifier(envois.length === 2, 'statistiques : un envoi part après le refus')
+  verifier(replays.every((r) => r.properties.$snapshot_data.every((e) => e.timestamp <= dateRefus)), 'replay : une action postérieure au refus figure dans un enregistrement')
+  verifier(vues.length === 2 && configurations === avantPagesPrivees && !(await bandeau.isVisible()), 'statistiques : un envoi part après le refus')
   verifier(await page.evaluate(() => !localStorage.getItem('pedtanca:analytics-id')), 'statistiques : l’identifiant survit au refus')
   verifier(dehors === 0, 'statistiques : la page contacte un autre site')
   await contexte.close()

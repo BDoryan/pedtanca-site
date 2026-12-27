@@ -4,55 +4,144 @@ import Base from '../layouts/Base.astro'
 import Voir from '../components/Voir.astro'
 import concours from '../assets/illustrations/concours.webp'
 import papier from '../assets/illustrations/papier.webp'
+import tableau from '../assets/captures/quatre-parties.png'
+import marque from '../assets/marque/logo-horizontal-graphite.svg?url'
 import { site } from '../data/site'
 import { apropos } from '../data/navigation'
+
 const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about: { '@id': 'https://www.pedtanca.fr/#organisation' } }]
 ---
 <Base titre="Un logiciel de concours de pétanque né dans un club | PedTanca" description="Doryan Bessiere, membre d’un club de pétanque, raconte pourquoi il a créé PedTanca : des logiciels gratuits et libres pour aider les bénévoles des clubs." fil={[apropos]} {donnees}>
-  <header class="tete">
-    <h1>Un logiciel de concours de pétanque né dans un club</h1>
-    <div class="image"><Picture src={concours} formats={['avif', 'webp']} widths={[480, 766]} sizes="(max-width: 860px) 92vw, 620px" alt="Un concours de pétanque sur la place d’un village, devant les platanes et l’église" loading="eager" /></div>
-  </header>
-  <div class="recit">
-    <div class="texte">
+  <header class="tete graphite">
+    <div class="pile">
+      <h1>Un logiciel de concours de pétanque né dans un club</h1>
       <p class="chapo">Je m’appelle Doryan Bessiere, et je suis membre d’un club de pétanque.</p>
-      <p>Un jour de concours, il y a ceux qui jouent, et ceux qui font jouer les autres. À la table de marque, des bénévoles inscrivent les équipes, tirent les parties au sort, notent les scores et refont le classement. Tout repose sur eux, et ils n’ont pas toujours le temps de sortir leurs boules.</p>
-      <p>En regardant comment s’organisaient les concours, je me suis dit qu’un outil simple pouvait leur rendre une partie de leur journée.</p>
-      <h2>Un premier logiciel pour mon club</h2>
-      <p>Je l’ai appelé PetanqueManager. Il faisait le tirage, gardait les scores et donnait le classement. Il était fait pour mon club. Puis les années ont passé, et je ne le maintenais plus.</p>
-      <h2>Tout reprendre, pour tous les clubs</h2>
-      <p>J’ai fini par rouvrir ce projet étudiant, et j’ai tout réécrit. J’ai gardé ce que les habitués connaissaient&nbsp;: les équipes par numéro, les parties par tour, les scores saisis depuis le tableau. Le reste est neuf.</p>
-      <p>Ce logiciel s’appelle aujourd’hui <a href="/concors/">Concors</a>. Il gère les concours en 4 parties, les poules, la mêlée. Il fonctionne sans internet au bord des terrains, et il est gratuit pour tout le monde.</p>
-      <p><a href="/blog/concors-premiere-version/">Lire mon annonce de lancement</a></p>
+      <a class="suite" href="#histoire">Lire l’histoire de PedTanca <span aria-hidden="true">↓</span></a>
     </div>
-  </div>
-  <section class="bande perle duo">
-    <div class="image"><Picture src={papier} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 92vw, 580px" alt="Un organisateur compare son tableau de concours sur papier et son ordinateur" loading="lazy" /></div>
-    <div class="texte">
-      <h2>PedTanca, pour la suite</h2>
-      <p>Un club, ce n’est pas seulement un concours. PedTanca est le nom de la suite de logiciels que je construis autour de cette idée&nbsp;: des outils simples pour celles et ceux qui font vivre la pétanque. Concors en est le premier.</p>
-      <p>Son nom rappelle l’origine du mot pétanque&nbsp;: en provençal, <span lang="oc">pè tanca</span> désigne le pied planté au sol.</p>
+    <div class="image"><Picture src={concours} formats={['avif', 'webp']} widths={[480, 766]} sizes="(max-width: 860px) 92vw, 52vw" alt="Un concours de pétanque sur la place d’un village, devant les platanes et l’église" loading="eager" fetchpriority="high" /></div>
+  </header>
+
+  <section class="bande origines" aria-labelledby="histoire">
+    <div class="recit pile">
+      <h2 id="histoire">Tout a commencé à la table de marque</h2>
+      <div class="texte">
+        <p>Un jour de concours, il y a ceux qui jouent, et ceux qui font jouer les autres. À la table de marque, des bénévoles inscrivent les équipes, tirent les parties au sort, notent les scores et refont le classement. Tout repose sur eux, et ils n’ont pas toujours le temps de sortir leurs boules.</p>
+        <p>En regardant comment s’organisaient les concours, je me suis dit qu’un outil simple pouvait leur rendre une partie de leur journée.</p>
+      </div>
     </div>
+
+    <ol class="etapes">
+      <li data-apparition>
+        <div class="texte">
+          <h3>Un premier logiciel pour mon club</h3>
+          <p>Je l’ai appelé PetanqueManager. Il faisait le tirage, gardait les scores et donnait le classement. Il était fait pour mon club. Puis les années ont passé, et je ne le maintenais plus.</p>
+        </div>
+        <div class="image"><Picture src={papier} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 83vw, 45vw" alt="Un organisateur compare son tableau de concours sur papier et son ordinateur" loading="lazy" /></div>
+      </li>
+      <li data-apparition>
+        <div class="texte">
+          <h3>Tout reprendre, pour tous les clubs</h3>
+          <p>J’ai fini par rouvrir ce projet étudiant, et j’ai tout réécrit. J’ai gardé les repères des habitués, avec les équipes par numéro, les parties par tour et les scores saisis depuis le tableau.</p>
+          <p>Ce logiciel s’appelle aujourd’hui <a href="/concors/">Concors</a>. Il gère les concours en 4 parties, les poules et la mêlée. Il fonctionne sans internet au bord des terrains, et il est gratuit pour tout le monde.</p>
+          <p><a class="suite" href="/blog/concors-premiere-version/">Lire mon annonce de lancement</a></p>
+        </div>
+        <div class="capture"><Picture src={tableau} formats={['avif', 'webp']} widths={[400, 766, 1100]} sizes="(max-width: 860px) 83vw, 45vw" alt="Le tableau de Concors affiche les équipes et les scores d’un concours en quatre parties" loading="lazy" /></div>
+      </li>
+      <li data-apparition>
+        <div class="texte">
+          <h3>PedTanca, pour la suite</h3>
+          <p>Un club, ce n’est pas seulement un concours. PedTanca est le nom de la suite de logiciels que je construis autour de cette idée, avec des outils simples pour celles et ceux qui font vivre la pétanque. Concors en est le premier.</p>
+          <p>Son nom rappelle l’origine du mot pétanque. En provençal, <span lang="oc">pè tanca</span> désigne le pied planté au sol.</p>
+        </div>
+        <div class="signature" aria-hidden="true"><img src={marque} alt="" width="284" height="70" loading="lazy" /></div>
+      </li>
+    </ol>
   </section>
-  <section class="bande principes" aria-labelledby="titre-principes">
+
+  <section class="bande perle principes" aria-labelledby="titre-principes">
     <h2 id="titre-principes">Ce à quoi je tiens</h2>
     <ul>
       <li><h3>Des mots de tous les jours</h3><p>Si un bénévole doit demander ce que veut dire un bouton, c’est le bouton qu’il faut changer.</p></li>
       <li><h3>Gratuit et libre</h3><p>Le code de Concors est public. Un club peut s’en servir sans rien payer, et sans dépendre de moi.</p></li>
       <li><h3>Vos concours vous appartiennent</h3><p>Ils restent sur votre appareil, sauf si vous choisissez d’en garder une copie en ligne. Concors fonctionne sans compte et sans connexion.</p></li>
     </ul>
-    <div class="boutons"><a class="bouton" href="/contact/">M’écrire</a><a class="bouton contour" href={site.auteur.url} target="_blank" rel="noopener">Voir mon site<span class="invisible"> (nouvel onglet)</span></a></div>
+    <div class="boutons">
+      <a class="bouton" href="/contact/">M’écrire</a>
+      <a class="bouton contour" href={site.auteur.url} target="_blank" rel="noopener">Voir mon site<span class="invisible"> (nouvel onglet)</span></a>
+    </div>
   </section>
   <Voir liens={['/concors/', '/guides/organiser-un-concours-de-petanque/', '/blog/petanquemanager-pedtanca-concors/']} />
 </Base>
+
 <style>
-  .tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4vw, 52px) var(--marge) 0; }
-  h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
-  .recit { display: grid; justify-items: center; padding: clamp(44px, 6vw, 88px) var(--marge); }
-  .recit .texte { max-width: 38em; font-size: 19px; }
-  .recit .chapo { color: var(--graphite); font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
-  .principes { display: grid; gap: 40px; }
-  .principes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
-  .principes h3 { margin-bottom: 8px; }
-  @media (max-width: 860px) { .tete, .principes ul { grid-template-columns: minmax(0, 1fr); } }
+  .tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 5vw, 76px);
+    align-items: center;
+    margin: 20px var(--marge) 0;
+    padding: clamp(24px, 4vw, 64px);
+    border-radius: clamp(20px, 3vw, 36px);
+  }
+  .tete h1 { font-size: clamp(2.1rem, 4vw, 4.1rem); }
+  .tete .pile { gap: clamp(18px, 2.6vw, 36px); }
+  .tete .chapo { max-width: 28ch; }
+  .tete .suite { justify-self: start; gap: .55em; }
+  .tete .suite span { color: var(--menthe); }
+  .tete .image img { aspect-ratio: 5 / 4; }
+
+  .origines { display: grid; gap: clamp(44px, 7vw, 96px); }
+  .recit { gap: 18px; width: min(100%, 48rem); margin-inline: auto; }
+  .recit h2 { max-width: 19ch; }
+  .recit p { font-size: clamp(1.05rem, 1.7vw, 1.24rem); }
+  #histoire { scroll-margin-top: 12px; }
+  .etapes {
+    display: grid;
+    gap: clamp(40px, 6vw, 84px);
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-left: clamp(26px, 4vw, 58px);
+    border-left: 2px solid var(--filet);
+    list-style: none;
+  }
+  .etapes li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+  .etapes li::before {
+    content: '';
+    position: absolute;
+    top: .7rem;
+    left: calc(-1 * clamp(26px, 4vw, 58px) - 8px);
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--graphite);
+    box-shadow: 0 0 0 5px var(--menthe-pale);
+  }
+  .etapes li > :is(.image, .capture, .signature) { align-self: center; }
+  .etapes h3 { font-size: clamp(1.5rem, 2.8vw, 2.4rem); }
+  .etapes .image img { aspect-ratio: 3 / 2; }
+  .signature {
+    display: grid;
+    place-items: center;
+    padding: clamp(28px, 5vw, 70px);
+    min-height: 180px;
+    background: var(--menthe-pale);
+    border-radius: var(--rayon);
+  }
+  .signature img { width: min(100%, 284px); height: auto; }
+
+  .principes { display: grid; gap: clamp(24px, 4vw, 44px); }
+  .principes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); }
+  .principes li { background: var(--blanc); padding: clamp(22px, 3vw, 36px); border-radius: var(--rayon); }
+  .principes h3 { margin-bottom: 10px; }
+
+  @media (max-width: 860px) {
+    .tete, .etapes li, .principes ul { grid-template-columns: minmax(0, 1fr); }
+    .tete .image img { aspect-ratio: 3 / 2; }
+  }
 </style>

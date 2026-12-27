@@ -62,8 +62,8 @@ Les liens reçus par mail portent leur code après un `#`. Cette partie n'est tr
 
 ## Statistiques
 
-Le site utilise PostHog comme Concors, avec la même clé et le même accord (`src/lib/statistiques.ts`). Sans accord, rien n'est envoyé.
-Seules les pages vues sont transmises. Rien ne part depuis `localhost`. Pour tout désactiver : `PUBLIC_POSTHOG_KEY= npm run build`.
+Le site utilise le même projet PostHog que Concors, avec son propre accord (`src/lib/statistiques.ts`). L’ancien refus reste valable et les visiteurs qui avaient accepté les pages vues sont invités à choisir de nouveau.
+Après accord, le site envoie les pages vues et charge le replay pour les pages publiques indexables (`src/lib/replay.ts`). Les formulaires sont exclus du replay et les saisies sont masquées. Rien ne part depuis `localhost`. Pour tout désactiver : `PUBLIC_POSTHOG_KEY= npm run build`.
 
 ## Hébergement
 

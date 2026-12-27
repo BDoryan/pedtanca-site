@@ -9,7 +9,7 @@ const { label, exemple, groupes, un, plusieurs } = Astro.props
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
     <input id="mot" type="search" placeholder={exemple} autocomplete="off" />
   </div>
-  <p role="status"></p>
+  <p class="ph-mask" role="status"></p>
 </search>
 <script>
   const bloc = document.querySelector<HTMLElement>('.recherche')!

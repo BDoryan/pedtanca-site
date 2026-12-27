@@ -7,7 +7,7 @@ const pages = (await articles()).map((a) => ({ href: `/blog/${a.id}/`, titre: a.
 <Base titre="Le blog de PedTanca : pétanque, clubs et concours" description="Les nouveautés des logiciels PedTanca, des conseils pour vos concours de pétanque et la vie des clubs. À suivre aussi par flux RSS." fil={[{ nom: 'Blog', href: '/blog/' }]}>
   <header class="tete pile">
     <h1>Le blog</h1>
-    <p class="chapo">Les nouveautés de nos logiciels et des conseils pour la vie du club. <a href="/rss.xml">S’abonner au flux RSS</a></p>
+    <p class="chapo">Les nouveautés de nos logiciels et des conseils pour la vie du club.</p>
   </header>
   <div class="contenu"><Liste {pages} /></div>
 </Base>

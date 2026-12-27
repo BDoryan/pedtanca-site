@@ -1,7 +1,6 @@
 /**
- * Statistiques du site (PostHog, serveurs en Europe). Rien n'est envoyé sans l'accord de la personne.
- * Copie de src/shared/analytics.ts du dépôt de Concors : le site et Concors en ligne partagent la même adresse,
- * donc le même choix, le même identifiant et la même session. Si l'un change (clés, TERMS), changez l'autre.
+ * Statistiques du site (PostHog, serveurs en Europe). Le choix du site couvre aussi le replay.
+ * Concors utilise le même projet PostHog avec un choix distinct.
  *
  * La clé de projet (« phc_… ») est publique : elle permet d'envoyer des événements, pas de les lire.
  * PUBLIC_POSTHOG_KEY la remplace à la construction ; une valeur vide désactive les statistiques.
@@ -9,16 +8,10 @@
 const POSTHOG_KEY = 'phc_mgVRFVtzKKU8pwnMaLSM3Bwioujd9TPCq4QNp6KKXYmM'
 export const POSTHOG_HOST = 'https://eu.i.posthog.com'
 
-export const CONSENT_KEY = 'pedtanca:analytics'
+export const CONSENT_KEY = 'pedtanca:site-analytics'
+const ANCIEN_ACCORD = 'pedtanca:analytics'
 const ID_KEY = 'pedtanca:analytics-id'
 const SESSION_KEY = 'pedtanca:analytics-session'
-/**
- * Version du texte d'accord. Un accord donné sur un texte plus ancien ne vaut plus : la question est posée
- * de nouveau. Un refus reste un refus.
- * 2 : enregistrement de l'écran, tous les textes cachés (2.5) ; 3 : seuls les noms et les saisies cachés (2.6).
- */
-const TERMS_KEY = 'pedtanca:analytics-terms'
-const TERMS = '3'
 /** Une session se termine après 30 minutes sans activité, comme dans PostHog. */
 const SESSION_TIMEOUT = 30 * 60 * 1000
 
@@ -52,17 +45,21 @@ const session = () => sessionStorage
 
 export function getConsent(): Consent | null {
   const value = read(local, CONSENT_KEY)
-  if (value === 'granted') return read(local, TERMS_KEY) === TERMS ? 'granted' : null
-  return value === 'denied' ? value : null
+  if (value === 'granted' || value === 'denied') return value
+  // L'ancien accord portait sur les pages vues. On conserve les refus et on redemande les accords.
+  return read(local, ANCIEN_ACCORD) === 'denied' ? 'denied' : null
+}
+
+export function forgetSession(): void {
+  fallbackSession = null
+  write(session, SESSION_KEY, null)
 }
 
 export function saveConsent(consent: Consent): void {
   write(local, CONSENT_KEY, consent)
-  write(local, TERMS_KEY, consent === 'granted' ? TERMS : null)
-  // Refus : l'identifiant anonyme de l'appareil et la session sont oubliés.
   if (consent === 'denied') {
     write(local, ID_KEY, null)
-    write(session, SESSION_KEY, null)
+    forgetSession()
   }
 }
 
