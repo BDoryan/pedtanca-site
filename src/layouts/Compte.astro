@@ -1,23 +1,20 @@
 ---
-/** Pages d'accès au compte et page de signalement : la scène de l'accueil (boules sur fond sombre) et le formulaire dans une carte blanche. */
+/** Pages d'accès au compte : la scène de l'accueil (boules sur fond sombre) et le formulaire dans une carte blanche. */
 import Base from './Base.astro'
 import Boules from '../components/Boules.astro'
 import { connexion } from '../data/navigation'
 interface Props {
-  titre: string; description: string; h1: string; chapo?: string; href?: string; nom?: string
-  /** Fil d'Ariane, hors pages de compte */
-  fil?: { nom: string; href: string }[]
+  titre: string; description: string; h1: string; chapo?: string; href: string; nom: string
   /** Grande phrase à côté de la carte */
   phrase: string
   points?: string[]
   /** Affiche le choix entre connexion et inscription */
   onglets?: boolean
 }
-const { titre, description, h1, chapo, href = '', nom = titre, phrase, points = [], onglets = false } = Astro.props
-const { fil = href === connexion.href ? [connexion] : [connexion, { nom, href }] } = Astro.props
+const { titre, description, h1, chapo, href, nom, phrase, points = [], onglets = false } = Astro.props
 const choix = [connexion, { nom: 'Créer un compte', href: '/inscription/' }]
 ---
-<Base titre={`${titre} | PedTanca`} {description} {fil} nonReferencee>
+<Base titre={`${titre} | PedTanca`} {description} fil={href === connexion.href ? [connexion] : [connexion, { nom, href }]} nonReferencee>
   <div class="scene">
     <div class="decor graphite">
       <p class="phrase">{phrase}</p>

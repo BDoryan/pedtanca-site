@@ -1,0 +1,58 @@
+---
+/** Pages pour nous écrire (contact, signalement). Volontairement très différentes des pages de connexion. */
+import Base from './Base.astro'
+interface Props { titre: string; description: string; fil: { nom: string; href: string }[]; h1: string; merci: string }
+const { titre, description, fil, h1, merci } = Astro.props
+---
+<Base {titre} {description} {fil} nonReferencee>
+  <div class="ecrire">
+    <div class="tete">
+      <h1 id="titre" tabindex="-1">{h1}</h1>
+      <p class="chapo" id="chapo"><slot name="chapo" /></p>
+    </div>
+    <slot />
+    <p id="donnees"><span class="etoile" aria-hidden="true">*</span> Obligatoire. Votre message est effacé après 12 mois. <a href="/confidentialite/">Vos données</a></p>
+    <div id="merci" hidden>
+      <p>{merci}</p>
+      <button class="bouton" type="button">Envoyer un autre message</button>
+    </div>
+  </div>
+</Base>
+<script>
+  // Après l'envoi, un remerciement prend la place du formulaire.
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!
+  const form = document.querySelector<HTMLFormElement>('.ecrire form')!
+  const titre = $('#titre')
+  const question = titre.textContent!
+  const basculer = (envoye: boolean) => {
+    for (const e of [form, $('#donnees'), $('#chapo')]) e.hidden = envoye
+    $('#merci').hidden = !envoye
+    titre.textContent = envoye ? form.dataset.merci! : question
+  }
+  form.addEventListener('reussi', () => { form.querySelector('.retour')!.textContent = ''; basculer(true); titre.focus() })
+  $('#merci button').addEventListener('click', () => { basculer(false); form.querySelector<HTMLElement>('input:not([type=radio]:not(:checked)), textarea')!.focus() })
+</script>
+<style is:global>
+  .ecrire { display: grid; gap: clamp(22px, 2.6vw, 34px); margin-top: 20px; padding: clamp(30px, 4vw, 56px) var(--marge) clamp(48px, 5vw, 76px); background: var(--menthe-pale); }
+  .ecrire .tete { display: grid; gap: 12px; }
+  .ecrire h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+  .ecrire h1:focus { outline: none; }
+  .ecrire .formulaire { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; gap: 20px clamp(24px, 3.4vw, 52px); }
+  .ecrire .formulaire > * { grid-column: 2; width: 100%; }
+  .ecrire .formulaire > .bouton { min-height: 60px; margin-top: 4px; font-size: 19px; }
+  /* Le message prend toute la hauteur à gauche, les autres champs s'empilent à droite. */
+  .ecrire .formulaire > .gauche { grid-column: 1; grid-row: 1 / span 5; }
+  .ecrire .gauche:not([hidden]), .ecrire .gauche .champ:last-child { display: flex; flex-direction: column; }
+  .ecrire .gauche .champ:last-child, .ecrire .gauche textarea { flex: 1; }
+  .ecrire .gauche textarea { min-height: 230px; }
+  .ecrire .legende, .ecrire [hidden] { display: none; }
+  .ecrire .etoile { color: #b3261e; font-weight: 700; }
+  .ecrire #donnees { font-size: 16px; }
+  .ecrire #merci:not([hidden]) { display: grid; justify-items: start; gap: 24px; }
+  @media (max-width: 860px) {
+    .ecrire .formulaire { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .ecrire .formulaire > *, .ecrire .formulaire > .gauche { grid-column: 1; grid-row: auto; }
+    .ecrire .gauche textarea { min-height: 150px; }
+  }
+  @media (max-width: 560px) { .ecrire { margin-top: 14px; } }
+</style>

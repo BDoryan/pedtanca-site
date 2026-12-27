@@ -1,23 +1,32 @@
 ---
-import Compte from '../layouts/Compte.astro'
+import Ecrire from '../layouts/Ecrire.astro'
 import Formulaire from '../components/Formulaire.astro'
 import { signaler } from '../data/navigation'
 const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XIkSnegugh0rUUv0bsEJkVR2HCy-5HYA/viewform'
 ---
-<Compte titre="Signaler un problème ou proposer une idée" description="Quelque chose ne marche pas dans Concors, ou il vous manque une fonction ? Décrivez-le ici, sans créer de compte." fil={[signaler]} h1={'Un souci, une idée\u00a0?'} phrase="Visons juste, ensemble." points={['Une minute suffit', 'Pas besoin de compte', 'Votre message reste privé']}>
+<Ecrire titre="Signaler un problème ou proposer une idée | PedTanca" description="Quelque chose ne marche pas dans Concors, ou il vous manque une fonction ? Décrivez-le ici, sans créer de compte." fil={[signaler]} h1={'Un problème\u00a0? Une idée\u00a0?'} merci="Votre retour aidera tous les clubs. Si vous avez laissé votre e-mail, nous pourrons vous répondre.">
+  <Fragment slot="chapo">Dites-le-nous en quelques mots, sans créer de compte.</Fragment>
   <Formulaire id="signalement" nom="Signalement" chemin="/messages/signalement" bouton="Envoyer" merci="Merci, c’est bien arrivé." secours={{ texte: 'Utiliser l’ancien formulaire Google (nouvel onglet)', href: googleForm }}>
     <fieldset>
       <legend class="invisible">De quoi s’agit-il&nbsp;?</legend>
-      <label><input type="radio" name="type" value="probleme" checked />Un problème</label>
-      <label><input type="radio" name="type" value="idee" />Une idée</label>
+      <label>
+        <input type="radio" name="type" value="probleme" checked />
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#1b1d21" /><path d="M10 20C24 25 40 25 54 20M8 40C24 35 40 35 56 40" fill="none" stroke="#6b7176" stroke-width="2.500" /><path d="M32 15V36" stroke="#fff" stroke-width="7" stroke-linecap="round" /><circle cx="32" cy="48" r="4.500" fill="#fff" /></svg>
+        <span><b>Ça ne marche pas</b><small>Une erreur, un blocage</small></span>
+      </label>
+      <label>
+        <input type="radio" name="type" value="idee" />
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="35" r="16" fill="#2bddaa" stroke="#1b1d21" stroke-width="3" /><path d="M32 5V12M11 14L16 19M53 14L48 19M3 35H9M55 35H61M26 58H38" stroke="#1b1d21" stroke-width="4" stroke-linecap="round" /></svg>
+        <span><b>J’ai une idée</b><small>Une fonction qui manque</small></span>
+      </label>
     </fieldset>
-    <div class="champ" data-type="probleme">
+    <div class="champ gauche" data-type="probleme">
       <label for="probleme">Que s’est-il passé&nbsp;?</label>
       <small id="probleme-aide">Ce que vous faisiez et attendiez, sans nom de joueur.</small>
       <textarea id="probleme" name="probleme" required maxlength="10000" data-vide="Décrivez ce qui s’est passé." aria-describedby="probleme-aide probleme-erreur"></textarea>
       <p class="erreur" id="probleme-erreur"></p>
     </div>
-    <div class="champ" data-type="idee" hidden>
+    <div class="champ gauche" data-type="idee" hidden>
       <label for="idee">Quelle est votre idée&nbsp;?</label>
       <small id="idee-aide">Dites aussi à quoi elle vous servirait.</small>
       <textarea id="idee" name="idee" required maxlength="10000" data-vide="Décrivez votre idée." aria-describedby="idee-aide idee-erreur"></textarea>
@@ -37,18 +46,10 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
       </div>
     </details>
   </Formulaire>
-  <p class="info" id="donnees">Votre message est effacé après 12 mois. <a href="/confidentialite/">Vos données</a></p>
-  <div id="merci" hidden>
-    <p>Votre retour aidera tous les clubs. Si vous avez laissé votre e-mail, nous pourrons vous répondre.</p>
-    <button class="bouton" type="button">Envoyer un autre message</button>
-  </div>
-</Compte>
+</Ecrire>
 <script>
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
   const form = $<HTMLFormElement>('#signalement')
-  const titre = $('#titre')
-  const merci = $('#merci')
-  const question = titre.textContent!
   const zones = [...form.querySelectorAll<HTMLElement>('[data-type]')]
   const precisions = ['version', 'appareil', 'concours'].map((n) => $<HTMLInputElement>(`#${n}`))
 
@@ -79,28 +80,24 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
   montrer()
   resumer()
 
-  const basculer = (envoye: boolean) => {
-    form.hidden = $('#donnees').hidden = envoye
-    merci.hidden = !envoye
-    titre.textContent = envoye ? form.dataset.merci! : question
-  }
-  form.addEventListener('reussi', () => {
-    form.querySelector('details')!.open = false
-    form.querySelector('.retour')!.textContent = ''
-    montrer(); resumer(); basculer(true); titre.focus()
-  })
-  merci.querySelector('button')!.addEventListener('click', () => { basculer(false); form.querySelector<HTMLInputElement>('[name=type]:checked')!.focus() })
+  form.addEventListener('reussi', () => { form.querySelector('details')!.open = false; montrer(); resumer() })
 </script>
 <style>
-  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; margin: 0; padding: 5px; border: 0; border-radius: 999px; background: var(--perle); }
-  fieldset label { position: relative; display: grid; place-items: center; min-height: 46px; padding: 4px 10px; border-radius: 999px; color: var(--texte); font-size: 17px; line-height: 1.2; cursor: pointer; transition: background-color .18s; }
-  fieldset label:hover { color: var(--graphite); }
-  fieldset label:has(:checked) { background: var(--blanc); color: var(--graphite); box-shadow: 0 1px 4px rgb(27 29 33 / .22); }
-  fieldset label:has(:focus-visible) { outline: 3px solid var(--graphite); outline-offset: 1px; }
-  [type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  [data-type][hidden], :global(#signalement[hidden]), #merci[hidden], #donnees[hidden] { display: none; }
-  textarea { min-height: 132px !important; }
-  details { width: 100%; border-radius: 14px; background: var(--perle-claire); }
+  fieldset { grid-column: 1 / -1 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; border: 0; }
+  fieldset label { position: relative; display: flex; align-items: center; gap: clamp(14px, 1.8vw, 24px); min-height: 104px; padding: 16px clamp(16px, 2vw, 28px); border: 3px solid transparent; border-radius: 20px; background: var(--blanc); cursor: pointer; transition: border-color .18s; }
+  fieldset label:hover { border-color: #a9b1b3; }
+  fieldset label:has(:checked) { border-color: var(--graphite); }
+  fieldset label:has(:focus-visible) { outline: 3px solid var(--graphite); outline-offset: 3px; }
+  fieldset svg { flex: none; }
+  fieldset span { display: grid; gap: 2px; }
+  fieldset b { font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.2; letter-spacing: -.015em; }
+  fieldset small { color: var(--texte); font-size: 16px; font-weight: 400; line-height: 1.35; }
+  [type=radio] { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; margin: 0; accent-color: var(--graphite); }
+
+  [data-type] { grid-row: 2 / span 4 !important; }
+  [data-type] label { font-size: 1.25rem; }
+
+  details { border-radius: 14px; background: rgb(255 255 255 / .62); }
   summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 12px 18px; border-radius: 14px; color: var(--graphite); font-size: 16px; line-height: 1.4; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ''; flex: none; width: 10px; height: 10px; margin: -4px 4px 0 0; border: solid var(--graphite); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .18s; }
@@ -110,8 +107,12 @@ const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XI
   /* Ouvert, les cases montrent déjà tout. */
   details[open] #contexte { display: none; }
   .precisions { display: grid; gap: 16px; padding: 4px 18px 18px; }
-  #merci { display: grid; gap: 24px; }
-  #merci .bouton { width: 100%; min-height: 60px; }
-  @media (max-width: 480px) { :global(.scene > .decor.graphite) { height: 176px; padding-top: 28px; } }
-  @media (forced-colors: active) { fieldset label:has(:checked) { outline: 2px solid; } }
+
+  @media (max-width: 860px) { [data-type] { grid-row: auto !important; } }
+  @media (max-width: 560px) {
+    fieldset { gap: 10px; }
+    fieldset label { flex-direction: column; align-items: flex-start; gap: 10px; min-height: 0; padding: 14px; border-radius: 16px; }
+    fieldset svg { width: 46px; height: 46px; }
+    fieldset small { display: none; }
+  }
 </style>

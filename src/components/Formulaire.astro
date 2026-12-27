@@ -10,6 +10,7 @@ const { id, nom, chemin, bouton, merci = '', secours, compact = false } = Astro.
 <form {id} class:list={['formulaire', { compact }]} aria-label={nom} data-chemin={chemin} data-merci={merci} method="post" novalidate>
   <slot />
   {chemin.startsWith('/messages/') && <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off" /></label></p>}
+  {!compact && <p class="legende" aria-hidden="true"><b>*</b> Obligatoire</p>}
   <button class="bouton" type="submit">{bouton}</button>
   <p class="retour" role="status"></p>
   <p class="secours" hidden>{secours && <a href={secours.href} target="_blank" rel="noopener">{secours.texte}</a>}</p>
@@ -75,6 +76,11 @@ const { id, nom, chemin, bouton, merci = '', secours, compact = false } = Astro.
   .formulaire .champ > label, .formulaire .champ > small { display: block; }
   .formulaire .champ > input, .formulaire .champ > textarea { display: block; }
   .formulaire label, .formulaire legend { color: var(--graphite); font-weight: 700; }
+  /* Astérisque des champs obligatoires. Les lecteurs d'écran l'annoncent déjà grâce à « required ». */
+  .formulaire .champ:has(:required) label::after { content: '\00a0*'; content: '\00a0*' / ''; color: #b3261e; }
+  .formulaire .legende { font-size: 16px; }
+  .formulaire .legende b { color: #b3261e; }
+  .formulaire:not(:has(:required)) .legende { display: none; }
   .formulaire .champ small { color: var(--texte); font-size: 16px; font-weight: 400; }
   .formulaire input:not([type=radio], [type=checkbox]), .formulaire textarea, .formulaire select { width: 100%; min-height: 56px; padding: 14px 18px; border: 2px solid #7d858a; border-radius: 12px; background: var(--blanc); color: var(--graphite); font: inherit; }
   .formulaire textarea { min-height: 170px; resize: vertical; }

@@ -206,7 +206,7 @@ try {
     await cliquer('Envoyer le message')
     await dit('votre message est bien arrivé')
     await aller('/signaler/')
-    await page.getByLabel('Une idée').check()
+    await page.getByLabel('J’ai une idée').check()
     await page.locator('#idee').fill(`Un chronomètre ${essai}`)
     await cliquer('Envoyer')
     await dit('Merci, c’est bien arrivé')
