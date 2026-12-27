@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets'
 import Base from '../layouts/Base.astro'
+import Dessin from '../components/Dessin.astro'
 import Voir from '../components/Voir.astro'
 import concours from '../assets/illustrations/concours.webp'
 import papier from '../assets/illustrations/papier.webp'
@@ -60,14 +61,26 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
 
   <section class="bande perle principes" aria-labelledby="titre-principes">
     <h2 id="titre-principes">Ce à quoi je tiens</h2>
-    <ul>
-      <li><h3>Des mots de tous les jours</h3><p>Si un bénévole doit demander ce que veut dire un bouton, c’est le bouton qu’il faut changer.</p></li>
-      <li><h3>Gratuit et libre</h3><p>Le code de Marca est public. Un club peut s’en servir sans rien payer, et sans dépendre de moi.</p></li>
-      <li><h3>Vos concours vous appartiennent</h3><p>Vos concours sont enregistrés sur votre appareil. Vous pouvez les gérer sans compte ni connexion, puis décider si vous souhaitez en garder une copie en ligne.</p></li>
+    <ul role="list">
+      <li>
+        <div class="principes-icone"><Dessin nom="bulle" /></div>
+        <h3>Des mots de tous les jours</h3>
+        <p>Si un bénévole doit demander ce que veut dire un bouton, c’est le bouton qu’il faut changer.</p>
+      </li>
+      <li>
+        <div class="principes-icone"><Dessin nom="livre" /></div>
+        <h3>Gratuit et libre</h3>
+        <p>Le code de Marca est public. Un club peut s’en servir sans rien payer, et sans dépendre de moi.</p>
+      </li>
+      <li>
+        <div class="principes-icone"><Dessin nom="cadenas" /></div>
+        <h3>Vos concours vous appartiennent</h3>
+        <p>Vos concours sont enregistrés sur votre appareil. Vous pouvez les gérer sans compte ni connexion, puis décider si vous souhaitez en garder une copie en ligne.</p>
+      </li>
     </ul>
-    <div class="boutons">
-      <a class="bouton" href="/contact/">M’écrire</a>
-      <a class="bouton contour" href={site.auteur.url} target="_blank" rel="noopener">Voir mon site<span class="invisible"> (nouvel onglet)</span></a>
+    <div class="boutons principes-actions">
+      <a class="bouton" href="/contact/"><Dessin nom="lettre" /> M’écrire</a>
+      <a class="bouton contour" href={site.auteur.url} target="_blank" rel="noopener">Voir mon site <span aria-hidden="true">↗</span><span class="invisible"> (nouvel onglet)</span></a>
     </div>
   </section>
   <Voir liens={['/marca/', '/guides/organiser-un-concours-de-petanque/', '/blog/petanquemanager-marca/']} />
@@ -135,13 +148,58 @@ const donnees = [{ '@type': 'AboutPage', name: 'L’histoire de PedTanca', about
   }
   .signature img { width: min(100%, 284px); height: auto; }
 
-  .principes { display: grid; gap: clamp(24px, 4vw, 44px); }
-  .principes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); }
-  .principes li { background: var(--blanc); padding: clamp(22px, 3vw, 36px); border-radius: var(--rayon); }
-  .principes h3 { margin-bottom: 10px; }
+  .principes {
+    display: grid;
+    gap: clamp(26px, 4vw, 48px);
+  }
+  .principes h2 {
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    text-wrap: wrap;
+  }
+  .principes h2::before {
+    content: '';
+    display: block;
+    width: 42px;
+    height: 4px;
+    margin-bottom: clamp(16px, 2vw, 24px);
+    border-radius: 4px;
+    background: var(--menthe);
+  }
+  .principes ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(14px, 2vw, 26px);
+  }
+  .principes li {
+    --retrait: clamp(20px, 2.4vw, 30px);
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    overflow: hidden;
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+  }
+  .principes-icone {
+    display: grid;
+    place-items: center;
+    min-height: clamp(140px, 13vw, 180px);
+    margin-bottom: 22px;
+    background: var(--menthe-pale);
+  }
+  .principes-icone :global(svg) { width: clamp(64px, 6vw, 88px); }
+  .principes h3 { margin: 0 var(--retrait) 9px; font-size: clamp(1.2rem, 1.8vw, 1.42rem); text-wrap: wrap; }
+  .principes li p { margin: 0 var(--retrait) var(--retrait); line-height: 1.55; }
+  .principes-actions { padding-top: clamp(20px, 2.6vw, 30px); border-top: 1px solid var(--filet); }
+  .principes-actions .bouton { gap: 10px; }
+  .principes-actions :global(svg) { width: 22px; }
+  .principes-actions .bouton:not(.contour) { background: var(--menthe); border-color: var(--menthe); color: var(--graphite); }
+  .principes-actions .bouton:not(.contour):hover { background: var(--menthe-pale); border-color: var(--menthe-pale); }
 
   @media (max-width: 860px) {
     .tete, .etapes li, .principes ul { grid-template-columns: minmax(0, 1fr); }
     .tete .image img { aspect-ratio: 3 / 2; }
+    .principes ul { row-gap: 16px; }
+    .principes li { grid-row: auto; grid-template-rows: auto auto 1fr; }
   }
 </style>
