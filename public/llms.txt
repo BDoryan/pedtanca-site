@@ -28,5 +28,6 @@ Avec un compte PedTanca et une connexion internet, l’organisateur peut garder 
 
 - [À propos de PedTanca](https://www.pedtanca.fr/a-propos/): Origine du projet et présentation de son créateur.
 - [Code source de Concors](https://github.com/BDoryan/pedtanca-concors): Dépôt officiel du logiciel, publié sous licence GNU GPL 3 ou ultérieure.
+- [Code source du site PedTanca](https://github.com/BDoryan/pedtanca-site): Dépôt du site, publié sous GNU GPL v3.0 uniquement.
 - [Versions de Concors](https://github.com/BDoryan/pedtanca-concors/releases): Notes de version et installateurs.
 - [Blog de PedTanca](https://www.pedtanca.fr/blog/): Annonces de versions et conseils aux clubs.

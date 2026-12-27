@@ -84,4 +84,6 @@ Les comptes, les formulaires et la newsletter ont besoin de `https://api.pedtanc
 
 ## Licence
 
-[MIT](LICENSE). La police DM Sans garde sa propre licence libre, l'[OFL](src/assets/polices/OFL.txt). Concors est distribué à part, sous GPL 3 ou ultérieure.
+Copyright © 2026 Doryan Bessiere. Le code du site est publié sous [GNU General Public License v3.0 uniquement](LICENSE) (`GPL-3.0-only`).
+
+La police DM Sans est distribuée sous [SIL Open Font License](src/assets/polices/OFL.txt). Le logiciel Concors est distribué sous GNU GPL 3 ou ultérieure.
