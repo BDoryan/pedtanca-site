@@ -1,68 +1,117 @@
 ---
-import Base from '../layouts/Base.astro'
+import Compte from '../layouts/Compte.astro'
 import Formulaire from '../components/Formulaire.astro'
 import { signaler } from '../data/navigation'
 const googleForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc7lOq_-fQID9kS62XIkSnegugh0rUUv0bsEJkVR2HCy-5HYA/viewform'
 ---
-<Base titre="Signaler un problème ou proposer une idée | PedTanca" description="Quelque chose ne marche pas dans Concors, ou il vous manque une fonction ? Décrivez-le ici, sans créer de compte." fil={[signaler]} nonReferencee>
-  <div class="page">
-    <div class="pile">
-      <h1>Un problème&nbsp;? Une idée&nbsp;?</h1>
-      <p class="chapo">Quelques phrases suffisent. Décrivez ce que vous faisiez, comme vous l’expliqueriez à un autre bénévole.</p>
-      <p class="note">N’indiquez pas le vrai nom des joueurs. Un numéro d’équipe suffit.</p>
+<Compte titre="Signaler un problème ou proposer une idée" description="Quelque chose ne marche pas dans Concors, ou il vous manque une fonction ? Décrivez-le ici, sans créer de compte." fil={[signaler]} h1={'Un souci, une idée\u00a0?'} phrase="Visons juste, ensemble." points={['Une minute suffit', 'Pas besoin de compte', 'Votre message reste privé']}>
+  <Formulaire id="signalement" nom="Signalement" chemin="/messages/signalement" bouton="Envoyer" merci="Merci, c’est bien arrivé." secours={{ texte: 'Utiliser l’ancien formulaire Google (nouvel onglet)', href: googleForm }}>
+    <fieldset>
+      <legend class="invisible">De quoi s’agit-il&nbsp;?</legend>
+      <label><input type="radio" name="type" value="probleme" checked />Un problème</label>
+      <label><input type="radio" name="type" value="idee" />Une idée</label>
+    </fieldset>
+    <div class="champ" data-type="probleme">
+      <label for="probleme">Que s’est-il passé&nbsp;?</label>
+      <small id="probleme-aide">Ce que vous faisiez et attendiez, sans nom de joueur.</small>
+      <textarea id="probleme" name="probleme" required maxlength="10000" data-vide="Décrivez ce qui s’est passé." aria-describedby="probleme-aide probleme-erreur"></textarea>
+      <p class="erreur" id="probleme-erreur"></p>
     </div>
-    <Formulaire nom="Signalement" chemin="/messages/signalement" bouton="Envoyer" merci="Merci, c’est bien arrivé. Votre retour aidera tous les clubs." secours={{ texte: 'Utiliser l’ancien formulaire Google (nouvel onglet)', href: googleForm }}>
-      <fieldset>
-        <legend>De quoi s’agit-il&nbsp;?</legend>
-        <label><input type="radio" name="type" value="probleme" checked /> Un problème</label>
-        <label><input type="radio" name="type" value="idee" /> Une idée ou une suggestion</label>
-      </fieldset>
-      <div class="groupe" data-type="probleme">
-        <div class="champ"><label for="probleme">Que s’est-il passé&nbsp;?</label><textarea id="probleme" name="probleme" required data-vide="Décrivez ce qui s’est passé." aria-describedby="probleme-erreur"></textarea><p class="erreur" id="probleme-erreur"></p></div>
-        <div class="champ"><label for="attendu">Qu’attendiez-vous&nbsp;? <small>(facultatif)</small></label><input id="attendu" name="attendu" /></div>
-        <div class="champ"><label for="etapes">Comment refaire le problème&nbsp;? <small>(facultatif)</small></label><textarea id="etapes" name="etapes"></textarea></div>
+    <div class="champ" data-type="idee" hidden>
+      <label for="idee">Quelle est votre idée&nbsp;?</label>
+      <small id="idee-aide">Dites aussi à quoi elle vous servirait.</small>
+      <textarea id="idee" name="idee" required maxlength="10000" data-vide="Décrivez votre idée." aria-describedby="idee-aide idee-erreur"></textarea>
+      <p class="erreur" id="idee-erreur"></p>
+    </div>
+    <div class="champ">
+      <label for="courriel">E-mail <small>(facultatif, pour une réponse)</small></label>
+      <input id="courriel" name="email" type="email" autocomplete="email" aria-describedby="courriel-erreur" />
+      <p class="erreur" id="courriel-erreur"></p>
+    </div>
+    <details>
+      <summary><span><b id="contexte-titre">Préciser l’appareil ou le concours</b><span id="contexte">Facultatif</span></span></summary>
+      <div class="precisions">
+        <div class="champ"><label for="version">Version de Concors</label><input id="version" name="version" maxlength="60" aria-describedby="version-aide" /><small id="version-aide">Elle est écrite en bas du menu.</small></div>
+        <div class="champ"><label for="appareil">Appareil</label><input id="appareil" name="appareil" maxlength="200" aria-describedby="appareil-aide" /><small id="appareil-aide">Par exemple&nbsp;: ordinateur Windows, iPad.</small></div>
+        <div class="champ"><label for="concours">Concours</label><input id="concours" name="concours" maxlength="200" aria-describedby="concours-aide" /><small id="concours-aide">Par exemple&nbsp;: doublette, 12 équipes, tour 2.</small></div>
       </div>
-      <div class="groupe" data-type="idee" hidden>
-        <div class="champ"><label for="idee">Votre idée</label><textarea id="idee" name="idee" required data-vide="Décrivez votre idée." aria-describedby="idee-erreur"></textarea><p class="erreur" id="idee-erreur"></p></div>
-        <div class="champ"><label for="utilite">En quoi vous aiderait-elle&nbsp;? <small>(facultatif)</small></label><textarea id="utilite" name="utilite"></textarea></div>
-      </div>
-      <div class="champ"><label for="appareil">Votre appareil <small>(facultatif)</small></label><input id="appareil" name="appareil" aria-describedby="appareil-aide" /><small id="appareil-aide">Par exemple&nbsp;: ordinateur Windows, iPad.</small></div>
-      <div class="champ"><label for="version">Version de Concors <small>(facultatif)</small></label><input id="version" name="version" aria-describedby="version-aide" /><small id="version-aide">Elle est écrite en bas du menu.</small></div>
-      <div class="champ"><label for="concours">Type de concours <small>(facultatif)</small></label><input id="concours" name="concours" maxlength="200" aria-describedby="concours-aide" /><small id="concours-aide">Par exemple&nbsp;: doublette, 12 équipes, tour 2.</small></div>
-      <p class="info" id="prerempli" hidden>Concors a rempli ces cases pour nous aider à comprendre. Vous pouvez les modifier ou les effacer.</p>
-      <div class="champ"><label for="courriel">Votre adresse e-mail <small>(facultatif, pour vous répondre)</small></label><input id="courriel" name="email" type="email" autocomplete="email" aria-describedby="courriel-erreur" /><p class="erreur" id="courriel-erreur"></p></div>
-      <p class="info">Votre message reste privé et il est effacé après 12 mois. <a href="/confidentialite/">En savoir plus</a></p>
-    </Formulaire>
+    </details>
+  </Formulaire>
+  <p class="info" id="donnees">Votre message est effacé après 12 mois. <a href="/confidentialite/">Vos données</a></p>
+  <div id="merci" hidden>
+    <p>Votre retour aidera tous les clubs. Si vous avez laissé votre e-mail, nous pourrons vous répondre.</p>
+    <button class="bouton" type="button">Envoyer un autre message</button>
   </div>
-</Base>
+</Compte>
 <script>
-  const choix = document.querySelectorAll<HTMLInputElement>('input[name=type]')
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
+  const form = $<HTMLFormElement>('#signalement')
+  const titre = $('#titre')
+  const merci = $('#merci')
+  const question = titre.textContent!
+  const zones = [...form.querySelectorAll<HTMLElement>('[data-type]')]
+  const precisions = ['version', 'appareil', 'concours'].map((n) => $<HTMLInputElement>(`#${n}`))
+
   const montrer = () => {
-    const type = [...choix].find((c) => c.checked)!.value
-    document.querySelectorAll<HTMLElement>('.groupe').forEach((g) => { g.hidden = g.dataset.type !== type })
+    const type = form.querySelector<HTMLInputElement>('[name=type]:checked')!.value
+    for (const z of zones) z.hidden = z.dataset.type !== type
   }
-  choix.forEach((c) => c.addEventListener('change', montrer))
-  document.querySelector('form.formulaire')!.addEventListener('reset', () => setTimeout(montrer))
-  addEventListener('pageshow', montrer)
-  // Concors peut ouvrir cette page avec ?version=…&appareil=…&concours=…
+  form.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).name !== 'type') return
+    // Le texte déjà écrit suit le changement de choix.
+    const avant = zones.find((z) => !z.hidden)!.querySelector('textarea')!
+    montrer()
+    const apres = zones.find((z) => !z.hidden)!.querySelector('textarea')!
+    if (avant !== apres && !apres.value) { apres.value = avant.value; avant.value = '' }
+  })
+
+  // Concors ouvre cette page avec ?version=…&appareil=…&concours=…
   const parametres = new URLSearchParams(location.search)
-  for (const nom of ['version', 'appareil', 'concours']) {
-    const valeur = parametres.get(nom)
-    if (!valeur) continue
-    document.querySelector<HTMLInputElement>(`#${nom}`)!.value = valeur.slice(0, 120)
-    document.querySelector<HTMLElement>('#prerempli')!.hidden = false
+  for (const champ of precisions) champ.defaultValue = (parametres.get(champ.name) ?? '').slice(0, champ.maxLength)
+  const recu = precisions.some((c) => c.defaultValue)
+  if (recu) $('#contexte-titre').textContent = 'Joint par Concors, modifiable'
+  const resumer = () => {
+    const [version, ...autres] = precisions.map((c) => c.value.trim())
+    $('#contexte').textContent = [version && `Version ${version}`, ...autres].filter(Boolean).join(' · ') || (recu ? 'Rien ne sera joint' : 'Facultatif')
   }
+  form.addEventListener('input', resumer)
+  addEventListener('pageshow', () => { montrer(); resumer() })
+  montrer()
+  resumer()
+
+  const basculer = (envoye: boolean) => {
+    form.hidden = $('#donnees').hidden = envoye
+    merci.hidden = !envoye
+    titre.textContent = envoye ? form.dataset.merci! : question
+  }
+  form.addEventListener('reussi', () => {
+    form.querySelector('details')!.open = false
+    form.querySelector('.retour')!.textContent = ''
+    montrer(); resumer(); basculer(true); titre.focus()
+  })
+  merci.querySelector('button')!.addEventListener('click', () => { basculer(false); form.querySelector<HTMLInputElement>('[name=type]:checked')!.focus() })
 </script>
 <style>
-  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px clamp(32px, 6vw, 100px); align-items: start; padding: clamp(28px, 4vw, 56px) var(--marge) clamp(64px, 8vw, 112px); }
-  .note { padding: 18px 22px; border-radius: var(--rayon); background: var(--perle); color: var(--graphite); }
-  fieldset { display: grid; gap: 10px; width: 100%; margin: 0; padding: 0; border: 0; }
-  legend { margin-bottom: 10px; padding: 0; }
-  fieldset label { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px 18px; border: 2px solid var(--filet); border-radius: 12px; font-weight: 400; cursor: pointer; }
-  fieldset label:has(:checked) { border-color: var(--graphite); background: var(--perle-claire); font-weight: 700; }
-  [type=radio] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--graphite); }
-  .groupe { display: grid; gap: 24px; width: 100%; }
-  .groupe[hidden] { display: none; }
-  .info { font-size: 16px; }
-  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } }
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; margin: 0; padding: 5px; border: 0; border-radius: 999px; background: var(--perle); }
+  fieldset label { position: relative; display: grid; place-items: center; min-height: 46px; padding: 4px 10px; border-radius: 999px; color: var(--texte); font-size: 17px; line-height: 1.2; cursor: pointer; transition: background-color .18s; }
+  fieldset label:hover { color: var(--graphite); }
+  fieldset label:has(:checked) { background: var(--blanc); color: var(--graphite); box-shadow: 0 1px 4px rgb(27 29 33 / .22); }
+  fieldset label:has(:focus-visible) { outline: 3px solid var(--graphite); outline-offset: 1px; }
+  [type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  [data-type][hidden], :global(#signalement[hidden]), #merci[hidden], #donnees[hidden] { display: none; }
+  textarea { min-height: 132px !important; }
+  details { width: 100%; border-radius: 14px; background: var(--perle-claire); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 12px 18px; border-radius: 14px; color: var(--graphite); font-size: 16px; line-height: 1.4; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 10px; height: 10px; margin: -4px 4px 0 0; border: solid var(--graphite); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .18s; }
+  details[open] summary::after { margin-top: 6px; transform: rotate(225deg); }
+  summary > span, summary b { display: block; min-width: 0; }
+  #contexte { display: -webkit-box; color: var(--texte); overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  /* Ouvert, les cases montrent déjà tout. */
+  details[open] #contexte { display: none; }
+  .precisions { display: grid; gap: 16px; padding: 4px 18px 18px; }
+  #merci { display: grid; gap: 24px; }
+  #merci .bouton { width: 100%; min-height: 60px; }
+  @media (max-width: 480px) { :global(.scene > .decor.graphite) { height: 176px; padding-top: 28px; } }
+  @media (forced-colors: active) { fieldset label:has(:checked) { outline: 2px solid; } }
 </style>

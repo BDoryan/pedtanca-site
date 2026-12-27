@@ -24,6 +24,15 @@ const { id, nom, chemin, bouton, merci = '', secours, compact = false } = Astro.
     const bouton = form.querySelector<HTMLButtonElement>('[type=submit]')!
     const dire = (texte: string, etat: string) => { retour.textContent = texte; retour.dataset.etat = etat }
 
+    // Une erreur corrigée disparaît tout de suite.
+    form.addEventListener('input', (e) => {
+      const champ = e.target as HTMLInputElement
+      if (!champ.ariaInvalid || !champ.validity.valid) return
+      champ.ariaInvalid = null
+      document.getElementById(`${champ.id}-erreur`)!.textContent = ''
+      if (!form.querySelector('[aria-invalid=true]')) dire('', '')
+    })
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault()
       const champs = [...form.querySelectorAll<HTMLInputElement>('input, textarea, select')].filter((c) => !c.closest('[hidden], .piege'))

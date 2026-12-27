@@ -102,7 +102,9 @@ const extension = async (page, nom) => {
   verifier(deplacements === 0, `${nom} : ${deplacements} champ(s) déplacé(s) par une extension`)
 }
 const idee = async (page, nom) => {
-  await page.getByLabel('Une idée ou une suggestion').check()
+  await page.locator('#probleme').fill('Un chronomètre')
+  await page.getByLabel('Une idée').check()
+  verifier(await page.locator('#idee').inputValue() === 'Un chronomètre', `${nom} : le texte écrit ne suit pas le choix`)
   verifier(await page.locator('#idee').isVisible() && !(await page.locator('#probleme').isVisible()), `${nom} : le choix ne change pas les questions`)
 }
 const recherche = async (page, nom) => {
