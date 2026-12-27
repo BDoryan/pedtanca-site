@@ -50,6 +50,7 @@ const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fr(titre)}</title>
     <meta name="description" content={description} />
+    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="_AZUlkQZZEYDtRmz3CZbyjJliIAMyQ07jbQkuR2_mOM" />}
     {nonReferencee ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonique} />}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content="fr_FR" />
