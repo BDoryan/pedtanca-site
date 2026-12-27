@@ -2,7 +2,7 @@
 
 > PedTanca est un projet français de logiciels libres et gratuits pour les clubs de pétanque. Son premier logiciel, Marca, publié auparavant sous le nom de Concors, aide les bénévoles à organiser leurs concours amicaux et leurs rencontres de club, des inscriptions au classement.
 
-Marca s’utilise directement sur <https://concors.pedtanca.fr/> ou s’installe sur Windows, macOS et Linux. Un compte est facultatif pour organiser un concours. Après une première ouverture complète avec internet, la version navigateur peut fonctionner hors ligne sur le même appareil et dans le même navigateur.
+Marca s’utilise directement sur <https://marca.pedtanca.fr/> ou s’installe sur Windows, macOS et Linux. Un compte est facultatif pour organiser un concours. Après une première ouverture complète avec internet, la version navigateur peut fonctionner hors ligne sur le même appareil et dans le même navigateur. Les anciens concours enregistrés dans le navigateur peuvent être transférés en rouvrant <https://concors.pedtanca.fr/> sur l’appareil d’origine.
 
 Le logiciel gère le tête-à-tête, la doublette et la triplette. Il permet de choisir le nombre de tours, de jouer en poules suivies d’une phase finale avec un concours B facultatif ou de tirer les partenaires à la mêlée. En mêlée tournante, les partenaires changent à chaque tour et le classement est individuel.
 
@@ -11,7 +11,7 @@ Avec un compte PedTanca et une connexion internet, l’organisateur peut garder 
 ## Marca
 
 - [Présentation de Marca](https://www.pedtanca.fr/marca/): Formules, déroulement d’un concours et fonctionnalités.
-- [Ouvrir Marca en ligne](https://concors.pedtanca.fr/): Application officielle dans le navigateur.
+- [Ouvrir Marca en ligne](https://marca.pedtanca.fr/): Application officielle dans le navigateur.
 - [Télécharger Marca](https://www.pedtanca.fr/marca/telecharger/): Installation sur Windows, macOS et Linux.
 - [Questions fréquentes](https://www.pedtanca.fr/marca/faq/): Compte, utilisation hors ligne, formats et sauvegardes.
 - [Suivi sur téléphone](https://www.pedtanca.fr/marca/suivi-sur-telephone/): Fonctionnement du suivi par QR code et des notifications.

@@ -12,7 +12,7 @@ Vous pouvez tenir la table de marque depuis une tablette et retrouver les mêmes
 
 ## L’installer en une minute
 
-**Sur un iPad**, ouvrez [Marca en ligne](https://concors.pedtanca.fr/) dans Safari. Touchez Partager, puis « Sur l’écran d’accueil ».
+**Sur un iPad**, ouvrez [Marca en ligne](https://marca.pedtanca.fr/) dans Safari. Touchez Partager, puis « Sur l’écran d’accueil ».
 
 **Sur une tablette Android**, ouvrez-le dans Chrome. Touchez « Installer l’application » dans le menu de Marca si le bouton apparaît, ou dans le menu du navigateur.
 

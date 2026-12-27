@@ -30,6 +30,6 @@ Si vous utilisez déjà la version réécrite sous le nom de PedTanca ou de Conc
 
 ## Retrouver la version en ligne et ses concours
 
-La version en ligne se trouve maintenant à l’adresse [concors.pedtanca.fr](https://concors.pedtanca.fr/). Si vos concours étaient enregistrés uniquement dans le navigateur à l’ancienne adresse, ouvrez d’abord [l’ancien lien](https://www.pedtanca.fr/app/) sur le même appareil et dans le même navigateur pour transférer les données qui y sont stockées. Si vous aviez ajouté un raccourci sur une tablette, recréez-le depuis la nouvelle adresse.
+La version en ligne se trouve maintenant à l’adresse [marca.pedtanca.fr](https://marca.pedtanca.fr/). Pour retrouver les concours enregistrés uniquement dans votre navigateur, ouvrez d’abord l’adresse que vous utilisiez, [concors.pedtanca.fr](https://concors.pedtanca.fr/) ou [www.pedtanca.fr/app/](https://www.pedtanca.fr/app/), sur le même appareil et dans le même navigateur. Le transfert s’effectue avant l’ouverture de Marca. Si vous aviez ajouté un raccourci sur une tablette, recréez-le depuis la nouvelle adresse.
 
 Si vous avez exporté un fichier `.pedtanca.json`, vous pouvez aussi passer par **Restaurer**. Le [tutoriel des sauvegardes](/tutoriels/marca/sauvegarder-un-concours/) explique où trouver le fichier et comment rouvrir le concours.

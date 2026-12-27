@@ -12,7 +12,7 @@ voir: ["/marca/", "/tutoriels/marca/faire-un-concours-d-essai/", "/blog/suivre-l
 
 > Ce texte présente le lancement du logiciel sous son premier nom public, Concors. Vous pouvez aujourd’hui [utiliser le logiciel sous le nom de Marca](/marca/).
 
-Je suis heureux de vous présenter **Concors**, le premier logiciel de la suite PedTanca. Je l’ai conçu pour accompagner les bénévoles qui tiennent la table de marque, depuis l’arrivée des premières équipes jusqu’à la remise des prix. Que vous organisiez les concours de votre club ou que vous ayez simplement envie de voir comment il fonctionne, je vous invite à [essayer Concors en ligne](https://concors.pedtanca.fr/). Vous pouvez créer votre premier concours dans le navigateur, sans compte ni téléchargement.
+Je suis heureux de vous présenter **Concors**, le premier logiciel de la suite PedTanca. Je l’ai conçu pour accompagner les bénévoles qui tiennent la table de marque, depuis l’arrivée des premières équipes jusqu’à la remise des prix. Que vous organisiez les concours de votre club ou que vous ayez simplement envie de voir comment il fonctionne, je vous invite à [essayer Concors en ligne](https://marca.pedtanca.fr/). Vous pouvez créer votre premier concours dans le navigateur, sans compte ni téléchargement.
 
 ## Pourquoi j’ai créé Concors
 
@@ -32,7 +32,7 @@ Vous pouvez imprimer les rencontres ou les afficher sur une télévision. Avec u
 
 ## Essayez avec huit doublettes fictives
 
-Pour vous faire une idée, [ouvrez Concors en ligne](https://concors.pedtanca.fr/) et créez un concours en doublette avec « Nombre de parties au choix ». Le bouton **Simulation** inscrit huit équipes fictives avec lesquelles vous pouvez lancer un premier tour et saisir quatre résultats. Essayez d’en corriger un, puis ouvrez l’écran public au deuxième tour pour voir ce que les joueurs verront. Le [tutoriel du concours d’essai](/tutoriels/marca/faire-un-concours-d-essai/) vous accompagne tout au long de l’exercice.
+Pour vous faire une idée, [ouvrez Concors en ligne](https://marca.pedtanca.fr/) et créez un concours en doublette avec « Nombre de parties au choix ». Le bouton **Simulation** inscrit huit équipes fictives avec lesquelles vous pouvez lancer un premier tour et saisir quatre résultats. Essayez d’en corriger un, puis ouvrez l’écran public au deuxième tour pour voir ce que les joueurs verront. Le [tutoriel du concours d’essai](/tutoriels/marca/faire-un-concours-d-essai/) vous accompagne tout au long de l’exercice.
 
 Concors est un logiciel libre et gratuit que vous pouvez aussi [installer sur votre ordinateur](/marca/telecharger/) pour l’utiliser hors ligne.
 

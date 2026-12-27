@@ -14,7 +14,7 @@ const scores = [7, 11, 4, 9, 12, 6, 2, 10]
 
 async function brancher(contexte, api) {
   contexte.setDefaultTimeout(8000)
-  await contexte.route('https://concors.pedtanca.fr/**', (route) => {
+  await contexte.route('https://marca.pedtanca.fr/**', (route) => {
     let fichier = join(copie, 'out/web', decodeURIComponent(new URL(route.request().url()).pathname))
     if (existsSync(fichier) && statSync(fichier).isDirectory()) fichier = join(fichier, 'index.html')
     return existsSync(fichier) ? route.fulfill({ path: fichier }) : route.fulfill({ status: 404 })
@@ -76,7 +76,7 @@ async function jouer(combien = Infinity) {
 }
 
 try {
-  await page.goto('https://concors.pedtanca.fr/app/')
+  await page.goto('https://marca.pedtanca.fr/app/')
   // Un premier concours, pour que ses joueurs soient proposés au suivant.
   await creer('Concours de l’été')
   for (const [a, b] of [['Nadia Ferrand', 'Marcel Aubert'], ['Nathalie Giraud', 'Paul Vidal']]) {
@@ -125,7 +125,7 @@ try {
 
   const { code } = [...api.follows.values()][0]
   const tel = await mobile.newPage()
-  await tel.goto(`https://concors.pedtanca.fr/suivre/?c=${code}`)
+  await tel.goto(`https://marca.pedtanca.fr/suivre/?c=${code}`)
   await tel.getByRole('button', { name: 'Choisir une équipe' }).click()
   await photo('suivi-choix', tel)
   await tel.getByRole('button', { name: /Équipe n°7/ }).click()

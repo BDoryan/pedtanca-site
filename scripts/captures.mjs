@@ -2,7 +2,7 @@
 // node scripts/captures.mjs [adresse] [scène…]   (par défaut : la version publiée, toutes les scènes)
 import { chromium } from 'playwright-core'
 
-const adresse = process.argv[2] ?? 'https://concors.pedtanca.fr/app/'
+const adresse = process.argv[2] ?? 'https://marca.pedtanca.fr/app/'
 const dossier = new URL('../src/assets/captures/', import.meta.url).pathname
 const navigateur = await chromium.launch({ channel: 'chrome' })
 const voulues = process.argv.slice(3)

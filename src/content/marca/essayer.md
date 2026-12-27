@@ -10,7 +10,7 @@ voir: ["/tutoriels/marca/faire-un-concours-d-essai/", "/blog/premier-concours/",
 
 Avant votre premier concours, prenez une dizaine de minutes pour dérouler un tour avec des équipes fictives. Vous pourrez essayer les mêmes gestes que le jour J et supprimer ensuite ce concours d’entraînement.
 
-[Ouvrir Marca en ligne](https://concors.pedtanca.fr/)
+[Ouvrir Marca en ligne](https://marca.pedtanca.fr/)
 
 ## Ce que vous pouvez répéter
 

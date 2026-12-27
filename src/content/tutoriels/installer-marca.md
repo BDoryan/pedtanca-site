@@ -41,7 +41,7 @@ Si macOS bloque l’ouverture, utilisez la version en ligne ou autorisez l’app
 
 ## Sur une tablette
 
-1. Ouvrez [Marca en ligne](https://concors.pedtanca.fr/) avec une connexion internet.
+1. Ouvrez [Marca en ligne](https://marca.pedtanca.fr/) avec une connexion internet.
 2. Sur iPad, dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Sur Android, dans Chrome, touchez « Installer l’application ».
 3. Coupez le Wi-Fi et ouvrez Marca avec sa nouvelle icône pour vérifier que tout marche.
 

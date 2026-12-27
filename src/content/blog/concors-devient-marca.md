@@ -14,7 +14,7 @@ voir: ["/marca/", "/marca/suivi-sur-telephone/", "/tutoriels/marca/faire-un-conc
 
 ## Retrouvez vos concours après la mise à jour
 
-Vous pouvez rouvrir vos concours sur le même appareil et restaurer vos sauvegardes depuis l’accueil. Les joueurs peuvent également utiliser les QR codes déjà distribués. Si vous avez installé le logiciel sur votre ordinateur, vous pouvez vérifier les mises à jour dans les **Paramètres** ou télécharger [l’installeur de votre système](/marca/telecharger/). La version en ligne reste à l’adresse que vous connaissez, ce qui permet au navigateur de retrouver vos concours sur place.
+Vous pouvez rouvrir vos concours sur le même appareil et restaurer vos sauvegardes depuis l’accueil. Les joueurs peuvent également utiliser les QR codes déjà distribués. Si vous avez installé le logiciel sur votre ordinateur, vous pouvez vérifier les mises à jour dans les **Paramètres** ou télécharger [l’installeur de votre système](/marca/telecharger/). La version en ligne s’ouvre désormais sur [marca.pedtanca.fr](https://marca.pedtanca.fr/). Si vos concours étaient enregistrés dans le navigateur sur [concors.pedtanca.fr](https://concors.pedtanca.fr/), rouvrez d’abord cette ancienne adresse, sur le même appareil et dans le même navigateur. Vos concours sont copiés avant l’ouverture de Marca. Vous pouvez ensuite ajouter Marca à l’écran d’accueil de votre tablette depuis la nouvelle adresse.
 
 ## Retrouvez votre partie sur téléphone
 
@@ -22,6 +22,6 @@ Quand un joueur scanne le QR code pour la première fois, la page lui explique c
 
 ## Essayez Marca en ligne
 
-[Ouvrez Marca dans votre navigateur](https://concors.pedtanca.fr/) et essayez de tenir la table de marque le temps de deux tours. Créez un concours en doublette, utilisez **Simulation** pour inscrire huit équipes fictives, puis saisissez les quatre premiers scores. Vous verrez comment le classement évolue et comment les résultats servent à rapprocher les équipes dans le tirage suivant. Vous pouvez essayer sans compte, puis revenir au [tutoriel pas à pas](/tutoriels/marca/faire-un-concours-d-essai/) quand vous préparez votre prochain concours.
+[Ouvrez Marca dans votre navigateur](https://marca.pedtanca.fr/) et essayez de tenir la table de marque le temps de deux tours. Créez un concours en doublette, utilisez **Simulation** pour inscrire huit équipes fictives, puis saisissez les quatre premiers scores. Vous verrez comment le classement évolue et comment les résultats servent à rapprocher les équipes dans le tirage suivant. Vous pouvez essayer sans compte, puis revenir au [tutoriel pas à pas](/tutoriels/marca/faire-un-concours-d-essai/) quand vous préparez votre prochain concours.
 
 Si vous vous en servez au club, [racontez-moi](/contact/) à quel moment le logiciel vous fait gagner du temps et où vous devez encore reprendre le papier. Ce sont ces retours qui m’aident à choisir les prochaines améliorations.
