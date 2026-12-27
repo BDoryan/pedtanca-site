@@ -1,5 +1,5 @@
 ---
-/** Petits dessins des thèmes du règlement : graphite, avec le but en menthe. */
+/** Petits dessins des thèmes du règlement et des pages sans photo : graphite, avec le but en menthe. */
 const { nom } = Astro.props as { nom: string }
 ---
 <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#1B1D21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -12,4 +12,10 @@ const { nom } = Astro.props as { nom: string }
   {nom === 'temps' && <><circle cx="24" cy="27" r="15" /><path d="M24 18V27L30 31M19 5H29" /></>}
   {nom === 'cartons' && <><rect x="7" y="13" width="19" height="27" rx="3" transform="rotate(-10 16 26)" /><rect x="22" y="9" width="19" height="27" rx="3" fill="#1B1D21" transform="rotate(8 31 22)" /></>}
   {nom === 'boule' && <><circle cx="24" cy="24" r="18" /><path d="M8 17Q24 27 40 17M8 24Q24 34 41 23" /></>}
+  {nom === 'livre' && <><path d="M24 13C19 9 12 8 5 9V37C12 36 19 37 24 41C29 37 36 36 43 37V9C36 8 29 9 24 13ZM24 13V41M11 17L18 18.500M11 24L18 25.500" /><circle cx="34" cy="22" r="4.500" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'calendrier' && <><rect x="6" y="10" width="36" height="32" rx="5" /><path d="M6 20H42M15 5V13M33 5V13M14 28H15M14 35H15M23 28H24M23 35H24" /><circle cx="33" cy="31" r="4.500" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'lettre' && <><rect x="5" y="11" width="35" height="27" rx="4" /><path d="M6 15L22.500 27L39 15" /><circle cx="40" cy="36" r="6" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'bulle' && <><path d="M11 8H37A6 6 0 0 1 43 14V29A6 6 0 0 1 37 35H23L13 43V35H11A6 6 0 0 1 5 29V14A6 6 0 0 1 11 8ZM14 22H15M23.500 22H24.500" /><circle cx="34" cy="22" r="4" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'cadenas' && <><rect x="8" y="21" width="32" height="22" rx="5" /><path d="M15 21V14A9 9 0 0 1 33 14V21" /><circle cx="24" cy="32" r="4.500" fill="#2BDDAA" stroke="none" /></>}
+  {nom === 'aide' && <><path d="M15 16C15 5 34 5 34 16C34 24 24 23 24 31" /><circle cx="24" cy="41" r="4" fill="#2BDDAA" stroke="none" /></>}
 </svg>

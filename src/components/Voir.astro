@@ -1,4 +1,7 @@
 ---
+/** Pages proposées en bas de page : une photo, une capture ou un dessin, puis un titre et une phrase. */
+import { Picture } from 'astro:assets'
+import Dessin from './Dessin.astro'
 import { voirAussi } from '../data/pages'
 const { liens, titre = 'Pour continuer' } = Astro.props as { liens: string[]; titre?: string }
 const pages = await voirAussi(liens)
@@ -6,15 +9,49 @@ const pages = await voirAussi(liens)
 {pages.length > 0 && (
   <section class="voir perle" aria-labelledby="titre-voir">
     <h2 id="titre-voir">{titre}</h2>
-    <ul>{pages.map((p) => <li><a href={p.href}><b>{p.titre}</b><span>{p.description}</span></a></li>)}</ul>
+    <ul>
+      {pages.map((p) => (
+        <li>
+          <div class:list={['visuel', { dessine: !p.image }]}>
+            {p.image
+              ? <Picture src={p.image} formats={['avif', 'webp']} widths={[240, 400, 766]} sizes="(max-width: 700px) 120px, (max-width: 1240px) 30vw, 390px" alt="" loading="lazy" />
+              : <Dessin nom={p.dessin!} />}
+          </div>
+          <div class="mots">
+            <h3><a href={p.href}>{p.titre}</a></h3>
+            <p>{p.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 )}
 <style>
-  .voir { padding: clamp(44px, 5vw, 76px) var(--marge); }
-  h2 { margin-bottom: 26px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
-  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
-  a { display: grid; align-content: start; gap: 8px; height: 100%; padding: 24px 26px; border-radius: var(--rayon); background: var(--blanc); text-decoration: none; }
-  b { font-size: 1.2rem; line-height: 1.3; }
-  span { color: var(--texte); font-size: 17px; line-height: 1.5; }
-  a:hover b { text-decoration: underline; text-decoration-color: var(--menthe); }
+  .voir { padding: clamp(52px, 6vw, 88px) var(--marge); }
+  h2 { margin-bottom: clamp(24px, 2.6vw, 36px); font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+  li { position: relative; display: grid; align-content: start; gap: 20px; }
+  .visuel { display: grid; place-items: center; aspect-ratio: 3 / 2; border-radius: var(--rayon); overflow: hidden; background: var(--blanc); }
+  .dessine { background: var(--menthe-pale); }
+  .visuel :global(picture) { width: 100%; height: 100%; }
+  .visuel :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .visuel :global(img), .visuel > :global(svg) { transition: transform .35s ease-out; }
+  .visuel > :global(svg) { width: 34%; height: auto; }
+  .mots { display: grid; align-content: start; gap: 8px; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--rayon); }
+  h3 a:focus-visible { outline: none; box-shadow: none; }
+  h3 a:focus-visible::after { outline: 3px solid var(--graphite); outline-offset: 5px; }
+  p { font-size: 17px; line-height: 1.5; }
+  li:hover h3 a { text-decoration: underline; text-decoration-color: var(--menthe); }
+  li:hover .visuel :global(img), li:hover .visuel > :global(svg) { transform: scale(1.04); }
+  @media (max-width: 700px) {
+    ul { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    li { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; }
+    .visuel { aspect-ratio: 1; }
+    .visuel > :global(svg) { width: 54%; }
+    .mots { gap: 4px; }
+    h3 { font-size: 1.15rem; }
+    p { font-size: 16px; line-height: 1.45; }
+  }
 </style>
