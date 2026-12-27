@@ -40,4 +40,4 @@ Prévoyez un ordinateur ou une tablette sur place, ainsi qu’un essai pour vér
 
 Pour décider, demandez-vous comment le concours se passerait si la personne qui le gère habituellement était absente.
 
-Si personne ne peut reprendre le tableau, profitez d’un petit concours pour essayer une autre méthode à deux. Vous pouvez ouvrir [Marca](/marca/) gratuitement et garder une feuille vierge à portée de main pendant l’essai.
+Si personne ne peut reprendre le tableau, profitez d’un petit concours pour essayer une autre méthode à deux. Vous pouvez [utiliser Marca gratuitement dans votre navigateur](/blog/logiciel-petanque-gratuit-en-ligne/) et garder une feuille vierge à portée de main pendant l’essai.

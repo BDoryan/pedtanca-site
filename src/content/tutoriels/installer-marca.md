@@ -12,7 +12,7 @@ voir: ["/tutoriels/marca/faire-un-concours-d-essai/", "/marca/telecharger/", "/m
 
 ## Choisir sa version
 
-- **En ligne**, vous pouvez ouvrir Marca directement dans le navigateur, notamment pour l’essayer ou pour l’utiliser sur tablette.
+- **En ligne**, vous pouvez [utiliser Marca sans installation](/blog/logiciel-petanque-gratuit-en-ligne/), notamment pour l’essayer ou pour l’utiliser sur tablette.
 - **Installée sur ordinateur**, l’application s’ouvre même si le réseau est indisponible au moment du concours.
 
 Les deux versions proposent les mêmes fonctions et gardent leurs concours dans leur propre espace. Si vous souhaitez retrouver les mêmes données d’une version à l’autre, connectez le même [compte gratuit](/marca/compte-en-ligne/).
