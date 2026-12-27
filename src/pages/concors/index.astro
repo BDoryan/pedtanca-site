@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets'
 import Base from '../../layouts/Base.astro'
 import Imprevus from '../../components/Imprevus.astro'
 import SchemaFormule from '../../components/SchemaFormule.astro'
+import Partager from '../../components/Partager.astro'
 import Questions from '../../components/Questions.astro'
 import logo from '../../assets/marque/concors-logo-compact-graphite.svg?url'
 import tableau from '../../assets/captures/melee-tournante.png'
@@ -145,6 +146,7 @@ const donnees = [
           <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
           <a class="bouton contour" href="/concors/essayer/">Comment faire un essai</a>
         </div>
+        <Partager titre="Concors, logiciel gratuit de concours de pétanque" libelle="Faites connaître Concors" compact />
       </div>
       <Picture src={essai} formats={['avif', 'webp']} widths={[400, 766]} sizes="(max-width: 860px) 84vw, 460px" alt="" loading="lazy" />
     </div>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import Partager from '../../components/Partager.astro'
 import Voir from '../../components/Voir.astro'
 const parties = [1, 2, 3, 4]
 ---
@@ -35,6 +36,7 @@ const parties = [1, 2, 3, 4]
     <p>Une équipe qui gagne 13 à 5, 13 à 7 et 13 à 10, puis perd 8 à 13, a 3 victoires. Elle a marqué 47 points et en a encaissé 35&nbsp;: sa différence est de +12.</p>
     <h2>Quand le papier ne suffit plus</h2>
     <p>Avec 16 équipes et 4 parties, il y a 32 scores à écrire deux fois, puis 16 différences à calculer. <a href="/concors/concours-en-4-parties/">Concors fait le tirage et le classement tout seul</a>, gratuitement. La feuille reste une bonne solution de secours.</p>
+    <Partager titre="Feuille de concours en 4 parties, à imprimer" libelle="Partagez cette feuille avec votre club" />
   </div>
   <Voir liens={['/guides/organiser-un-concours-de-petanque/', '/guides/excel-ou-logiciel/', '/concors/impression/']} />
 </Base>

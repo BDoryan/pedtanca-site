@@ -4,6 +4,7 @@ import { Picture, getImage } from 'astro:assets'
 import type { ImageMetadata, MarkdownHeading } from 'astro'
 import Base from './Base.astro'
 import Texte from '../components/Texte.astro'
+import Partager from '../components/Partager.astro'
 import Voir from '../components/Voir.astro'
 import { jour } from '../data/pages'
 import { site, fr } from '../data/site'
@@ -28,10 +29,11 @@ const article = {
       <h1>{fr(d.titre)}</h1>
       <p class="chapo">{fr(d.description)}</p>
       {d.date && <p class="date">{d.rubrique}, le <time datetime={d.date.toISOString().slice(0, 10)}>{jour(d.date)}</time>, par {site.auteur.nom}</p>}
+      <Partager titre={d.titre} compact />
     </div>
     <div class="image"><Picture src={d.image} formats={['avif', 'webp']} widths={[400, 766, 1200]} sizes="(max-width: 860px) 92vw, 560px" alt={d.alt} loading="eager" fetchpriority="high" /></div>
   </header>
-  <Texte {html} {titres} />
+  <Texte {html} {titres}><Partager titre={d.titre} libelle={d.date ? 'Partagez cet article avec votre club' : 'Partagez ce guide avec votre club'} /></Texte>
   <slot />
   <Voir liens={d.voir} />
 </Base>

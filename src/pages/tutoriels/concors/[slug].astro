@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content'
 import { Picture } from 'astro:assets'
 import Base from '../../../layouts/Base.astro'
 import Texte from '../../../components/Texte.astro'
+import Partager from '../../../components/Partager.astro'
 import Voir from '../../../components/Voir.astro'
 import { site, fr } from '../../../data/site'
 
@@ -19,6 +20,7 @@ const d = page.data
   </header>
   <Texte html={page.rendered!.html} titres={headings} sommaire="Les étapes">
     {d.image && <div class="capture" slot="image"><Picture src={d.image} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1000px) 92vw, 760px" alt={d.alt} loading="eager" /></div>}
+    <Partager titre={d.titre} libelle="Partagez ce tutoriel avec les bénévoles" />
   </Texte>
   <Voir liens={d.voir} titre="Ensuite" />
 </Base>

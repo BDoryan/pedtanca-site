@@ -1,0 +1,75 @@
+---
+/**
+ * Partage d'une page. Ce sont de simples liens : aucun script de WhatsApp ou de Facebook n'est chargé,
+ * et rien ne leur est envoyé avant un clic. « compact » : une ligne d'icônes ; sinon, un encart en fin de lecture.
+ */
+import ICONES from '../data/icones-partage.json'
+interface Props { titre: string; compact?: boolean; libelle?: string; adresse?: string }
+const { titre, compact = false, libelle = compact ? 'Partager' : 'Partagez cette page avec votre club', adresse = Astro.url.pathname } = Astro.props
+const url = new URL(adresse, Astro.site).href
+const e = encodeURIComponent
+const liens = [
+  { nom: 'WhatsApp', icone: 'whatsapp', href: `https://wa.me/?text=${e(`${titre} ${url}`)}` },
+  { nom: 'Facebook', icone: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}` },
+  { nom: 'E-mail', icone: 'mail', href: `mailto:?subject=${e(titre)}&body=${e(`Bonjour,\n\nCette page peut vous intéresser :\n${titre}\n${url}`)}` }
+] as const
+const icone = (nom: Exclude<keyof typeof ICONES, 'source'>) => ICONES[nom]
+---
+<div class:list={['partage', { compact }]} role="group" aria-label={libelle} data-titre={titre} data-url={url}>
+  <p>{libelle}</p>
+  <div class="choix">
+    {liens.map((l) => (
+      <a href={l.href} {...(l.icone !== 'mail' && { target: '_blank', rel: 'noopener noreferrer' })}>
+        <svg viewBox={icone(l.icone).vue} aria-hidden="true"><path d={icone(l.icone).trace} /></svg>
+        <span><span class="invisible">Partager par </span>{l.nom}{l.icone !== 'mail' && <span class="invisible"> (nouvel onglet)</span>}</span>
+      </a>
+    ))}
+    <button type="button" data-copier hidden><svg viewBox={icone('lien').vue} aria-hidden="true"><path d={icone('lien').trace} /></svg><span>Copier le lien</span></button>
+    <button type="button" data-autres hidden><svg viewBox={icone('autres').vue} aria-hidden="true"><path d={icone('autres').trace} /></svg><span>Autres applications</span></button>
+  </div>
+  <p class="etat" role="status"></p>
+</div>
+<style>
+  .partage { display: grid; gap: 16px; }
+  .partage:not(.compact) { margin-top: clamp(40px, 5vw, 64px); padding: 26px 28px 28px; border-radius: var(--rayon); background: var(--perle); }
+  .partage p { margin: 0; color: inherit; font-weight: 700; }
+  .partage:not(.compact) p { color: var(--graphite); font-size: 1.2rem; }
+  .choix { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .partage .choix > :is(a, button) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 20px; border: 2px solid var(--graphite); border-radius: 999px; background: var(--blanc); color: var(--graphite); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .18s, color .18s; }
+  .partage .choix > :is(a, button):hover { background: var(--graphite); color: var(--blanc); }
+  .choix > [hidden] { display: none !important; }
+  svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+  .partage .etat { min-height: 1.3em; font-size: 16px; font-weight: 500; }
+  .partage .etat:empty { display: none; }
+
+  .compact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 16px; }
+  .compact .choix { gap: 8px; }
+  .partage.compact .choix > :is(a, button) { width: 44px; min-height: 44px; padding: 0; border: 0; background: var(--perle); }
+  .partage.compact .choix > :is(a, button):hover { background: var(--graphite); }
+  .compact .choix > :is(a, button) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :global(.graphite) .partage.compact .choix > :is(a, button):hover { background: var(--menthe); color: var(--graphite); }
+  @media (max-width: 560px) {
+    .partage:not(.compact) { padding: 22px 20px; }
+    .partage:not(.compact) .choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .partage:not(.compact) .choix > :is(a, button) { gap: 8px; padding-inline: 6px; }
+  }
+  @media print { .partage { display: none; } }
+</style>
+<script>
+  for (const bloc of document.querySelectorAll<HTMLElement>('.partage')) {
+    const { titre = '', url = '' } = bloc.dataset
+    const etat = bloc.querySelector<HTMLElement>('.etat')!
+    const copier = bloc.querySelector<HTMLButtonElement>('[data-copier]')!
+    const autres = bloc.querySelector<HTMLButtonElement>('[data-autres]')!
+    let attente = 0
+    // Sans accès au presse-papiers ou au partage du téléphone, le bouton n'est pas montré.
+    copier.hidden = !navigator.clipboard
+    autres.hidden = !navigator.share || !matchMedia('(pointer: coarse)').matches
+    copier.addEventListener('click', async () => {
+      clearTimeout(attente)
+      try { await navigator.clipboard.writeText(url); etat.textContent = 'Lien copié.' } catch { etat.textContent = `Copie impossible. Voici le lien : ${url}` ; return }
+      attente = window.setTimeout(() => { etat.textContent = '' }, 4000)
+    })
+    autres.addEventListener('click', () => { navigator.share({ title: titre, url }).catch(() => {}) })
+  }
+</script>
