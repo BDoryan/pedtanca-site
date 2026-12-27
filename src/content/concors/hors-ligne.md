@@ -21,12 +21,12 @@ Faites l’essai la veille : coupez le Wi-Fi, fermez Concors, puis rouvrez-le. S
 
 Chaque inscription et chaque score sont enregistrés tout de suite sur l’appareil. Si l’ordinateur s’éteint, vous reprenez où vous en étiez.
 
-En contrepartie, un concours commencé sur un appareil n’apparaît pas tout seul sur un autre.
+Vous voulez les retrouver sur un autre appareil ? Un [compte gratuit](/concors/compte-en-ligne/) en garde une copie en ligne. Quand le réseau manque, Concors continue et envoie les changements plus tard.
 
 ## Pensez à la sauvegarde
 
-Dans un navigateur, effacer l’historique et les données des sites peut aussi effacer vos concours. Téléchargez une [sauvegarde](/tutoriels/concors/sauvegarder-un-concours/) à la fin de la journée. Elle permet aussi de continuer sur un autre ordinateur.
+Sans compte, dans un navigateur, effacer l’historique et les données des sites peut aussi effacer vos concours. Téléchargez une [sauvegarde](/tutoriels/concors/sauvegarder-un-concours/) à la fin de la journée. Elle permet aussi de continuer sur un autre ordinateur.
 
 ## Ce qui demande une connexion
 
-Télécharger Concors, le mettre à jour, et nous envoyer un message. Rien de cela n’est urgent un jour de concours.
+Télécharger Concors, le mettre à jour, copier vos concours en ligne et le [suivi sur téléphone](/concors/suivi-sur-telephone/). Si le réseau tombe, le concours continue : seuls les téléphones des joueurs attendent son retour.

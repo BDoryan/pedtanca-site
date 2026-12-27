@@ -23,11 +23,11 @@ Laissez simplement le panneau ouvert. Vous pouvez même fermer Concors : le conc
 ## Terminer le concours
 
 1. Après le dernier score, cliquez sur **Terminer le concours** et confirmez.
-2. Le classement final s’affiche sous le tableau et dans la vue **Équipes**.
+2. Le classement final s’affiche sous le tableau et dans la vue **Participants**.
 
 ## Vous avez tiré un tour de trop
 
-- **Aucun score n’est saisi** : ouvrez la vue **Équipes** et terminez le concours. Le tour non joué est retiré.
+- **Aucun score n’est saisi** : ouvrez la vue **Participants** et terminez le concours. Le tour non joué est retiré.
 - **Un score est déjà saisi** : terminez toutes les parties de ce tour, pour que chaque équipe ait joué autant que les autres.
 
 ## Vous avez terminé trop tôt

@@ -3,8 +3,8 @@ titre: "Inscrire les équipes d’un concours de pétanque"
 titreGoogle: "Inscriptions à un concours de pétanque, sans file | Concors"
 nom: "Inscriptions"
 description: "Tapez les noms, appuyez sur Entrée, donnez son numéro à l’équipe. Concors tient la liste à jour et retrouve n’importe quel joueur."
-image: ../../assets/captures/inscriptions.png
-alt: "Écran d’inscription de Concors : seize équipes dans la liste, et deux champs pour ajouter une doublette"
+image: ../../assets/captures/joueurs-deja-venus.png
+alt: "Écran d’inscription de Concors : en tapant « na », deux joueuses déjà venues sont proposées"
 voir: ["/tutoriels/concors/inscrire-les-equipes/", "/concors/melee/", "/concors/tirage-au-sort/"]
 ---
 
@@ -19,6 +19,12 @@ Ce numéro est le meilleur ami de la table de marque. C’est lui qu’on annonc
 ## Joueurs seuls ou équipes complètes
 
 Si votre concours se joue [à la mêlée](/concors/melee/), chacun s’inscrit seul. Vous tapez un nom, puis le suivant. Concors annonce au fur et à mesure combien d’équipes sortiront du tirage.
+
+## Les habitués, en deux lettres
+
+Tapez « na », et Concors propose Nadia et Nathalie, déjà inscrites à un autre de vos concours. Un clic remplit le nom, sans faute de frappe. Les accents et les majuscules ne comptent pas.
+
+Ces noms viennent des concours enregistrés sur votre appareil. Rien n’est envoyé pour les retrouver.
 
 ## Retrouver quelqu’un tout de suite
 

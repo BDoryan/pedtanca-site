@@ -36,6 +36,8 @@ Séparez les inscriptions et les questions. Une personne accueille à un bout de
 
 Tournez l’écran pour que les joueurs ne le lisent pas par-dessus votre épaule. Ils auront [le leur](/concors/ecran-public/), ou une feuille affichée un peu plus loin. L’attroupement se fera là-bas.
 
+Ajoutez le [QR code du concours](/concors/suivi-sur-telephone/) à la buvette : ceux qui le scannent n’auront plus besoin de se lever.
+
 ## Juste avant le tirage
 
 - Comptez les équipes présentes et comparez avec votre liste.

@@ -5,17 +5,17 @@ description: "Imprimer les rencontres juste après le tirage, puis le classement
 etape: "Après le concours"
 ordre: 13
 image: ../../assets/captures/choix-impression.png
-alt: "Choix du document à imprimer : rencontres, équipes ou joueurs"
+alt: "Choix du document à imprimer : par équipe ou par joueur, les parties en cours ou le classement"
 voir: ["/concors/impression/", "/tutoriels/concors/sauvegarder-un-concours/", "/guides/feuille-de-concours-4-parties/"]
 ---
 
 ## Choisir le document
 
 1. Ouvrez le concours et cliquez sur **Imprimer**, en haut.
-2. Choisissez :
-   - **Rencontres** pour les parties en cours, à afficher près des terrains ;
-   - **Équipes** pour le classement des équipes ;
-   - **Joueurs** pour le classement individuel.
+2. Choisissez **Par équipe** ou **Par joueur**. Par joueur, les noms sont dans l’ordre alphabétique.
+3. Cliquez sur **Parties en cours**, à afficher près des terrains, ou sur **Classement**.
+
+L’affiche du suivi sur téléphone s’imprime ailleurs, avec le bouton [QR code](/tutoriels/concors/suivre-sur-telephone/).
 
 L’aperçu s’ouvre dans une nouvelle fenêtre.
 

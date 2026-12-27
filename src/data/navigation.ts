@@ -38,10 +38,12 @@ export const organiser: Colonne = {
 export const partager: Colonne = {
   titre: 'Afficher et garder',
   liens: [
+    { nom: 'Suivi sur téléphone', href: '/concors/suivi-sur-telephone/', texte: 'Un QR code, et chacun suit sa partie.' },
     { nom: 'Classement', href: '/concors/classement/', texte: 'Par équipe ou par joueur.' },
     { nom: 'Écran public', href: '/concors/ecran-public/', texte: 'Les parties en grand, à la buvette.' },
     { nom: 'Impression et PDF', href: '/concors/impression/', texte: 'Les feuilles prêtes à afficher.' },
-    { nom: 'Hors ligne', href: '/concors/hors-ligne/', texte: 'Sans internet et sans compte.' }
+    { nom: 'Hors ligne', href: '/concors/hors-ligne/', texte: 'Sans internet et sans compte.' },
+    { nom: 'Compte et copie en ligne', href: '/concors/compte-en-ligne/', texte: 'Vos concours sur tous vos appareils.' }
   ]
 }
 export const formules: Colonne = {
@@ -61,6 +63,7 @@ export const equipes: Lien[] = [
 ]
 export const decouvrir: Lien[] = [
   { nom: 'Télécharger Concors', href: '/concors/telecharger/' },
+  { nom: 'Score et durée', href: '/concors/score-et-duree/' },
   { nom: 'Essayer avec des équipes fictives', href: '/concors/essayer/' },
   { nom: 'Concors sur tablette', href: '/concors/tablette/' },
   { nom: 'Pour un concours amical', href: '/concors/concours-amical/' },

@@ -2,7 +2,7 @@
 // node scripts/captures.mjs [adresse] [scène…]   (par défaut : la version publiée, toutes les scènes)
 import { chromium } from 'playwright-core'
 
-const adresse = process.argv[2] ?? 'https://www.pedtanca.fr/app/'
+const adresse = process.argv[2] ?? 'https://concors.pedtanca.fr/app/'
 const dossier = new URL('../src/assets/captures/', import.meta.url).pathname
 const navigateur = await chromium.launch({ channel: 'chrome' })
 const voulues = process.argv.slice(3)
@@ -43,6 +43,7 @@ async function scene(nom, deroule) {
       if (tournante) await page.getByRole('switch', { name: /Changer les équipes/ }).check()
       await bouton('Suivant').click()
       await page.locator('.big-choice', { hasText: formation }).click()
+      await bouton('Suivant').click()
       await bouton('Suivant').click()
       await bouton('Créer le concours').click()
     },
@@ -153,11 +154,11 @@ await Promise.all([
     await bouton(/Terminer le concours/).first().click()
     await dialogue.getByRole('button', { name: /Terminer|Continuer|Confirmer|Oui/ }).first().click()
     await page.waitForTimeout(300)
-    await page.getByText('Équipes', { exact: true }).first().click()
+    await page.getByText('Participants', { exact: true }).first().click()
     await photo('classement', [300, 80, 1140])
     await bouton('Imprimer').first().click()
     await photo('choix-impression', [390, 160, 780])
-    const apercu = await fenetre(() => dialogue.getByRole('button', { name: /Équipes/ }).click())
+    const apercu = await fenetre(() => dialogue.getByRole('button', { name: /Classement/ }).click())
     await photo('impression', undefined, apercu)
   }),
   scene('imprévus', async ({ page, bouton, dialogue, photo, creer, simuler, jouer }) => {
@@ -167,7 +168,7 @@ await Promise.all([
     await photo('nombre-impair', [390, 150, 780])
     await dialogue.getByRole('button', { name: 'Continuer' }).click()
     await jouer(3)
-    await page.getByText('Équipes', { exact: true }).first().click()
+    await page.getByText('Participants', { exact: true }).first().click()
     await page.getByRole('button', { name: /Équipe n°2/ }).first().click()
     await photo('fiche-equipe', [300, 80, 1140])
     await bouton('Équipe en retard').click()

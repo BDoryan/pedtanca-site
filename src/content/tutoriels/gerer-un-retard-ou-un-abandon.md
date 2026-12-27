@@ -12,7 +12,7 @@ voir: ["/concors/retards-abandons-erreurs/", "/guides/nombre-impair-d-equipes/",
 
 ## Une équipe arrive en retard
 
-1. En haut, cliquez sur **Équipes**.
+1. En haut, cliquez sur **Participants**.
 2. Sous la recherche, cliquez sur **Équipe en retard** et tapez les noms.
 3. Si une équipe est exemptée, choisissez **Jouer tout de suite** ou **Au tour suivant**. Sinon, cliquez sur **Ajouter cette équipe** : elle entre au prochain tirage.
 
@@ -22,7 +22,7 @@ Ce bouton n’existe pas avec des poules, car leur composition est fixée.
 
 ## Une équipe abandonne
 
-1. En haut, cliquez sur **Équipes**, puis choisissez l’équipe.
+1. En haut, cliquez sur **Participants**, puis choisissez l’équipe.
 2. Cliquez sur **Abandon de l’équipe** et confirmez.
 
 Si elle avait une partie en cours, son adversaire gagne 13 à 6. Vous pouvez ensuite corriger ce score si les joueurs s’étaient mis d’accord autrement.

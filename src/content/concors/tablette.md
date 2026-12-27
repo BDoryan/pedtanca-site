@@ -12,7 +12,7 @@ Une tablette se pose sur la buvette, se prête à un collègue et tient toute la
 
 ## L’installer en une minute
 
-**Sur un iPad**, ouvrez [Concors en ligne](https://www.pedtanca.fr/app/) dans Safari. Touchez Partager, puis « Sur l’écran d’accueil ».
+**Sur un iPad**, ouvrez [Concors en ligne](https://concors.pedtanca.fr/) dans Safari. Touchez Partager, puis « Sur l’écran d’accueil ».
 
 **Sur une tablette Android**, ouvrez-le dans Chrome. Touchez « Installer l’application » dans le menu de Concors si le bouton apparaît, ou dans le menu du navigateur.
 
@@ -26,8 +26,8 @@ Le tableau a besoin de largeur. Vous pouvez replier le menu de gauche pour gagne
 
 - **Chargez-la la veille** et emportez le chargeur.
 - **Montez la luminosité.** En plein soleil, un coin d’ombre reste indispensable.
-- **Faites une sauvegarde** en fin de journée. Sur une tablette, les données d’un site peu utilisé peuvent être effacées par le système.
+- **Connectez un [compte](/concors/compte-en-ligne/)**, ou faites une sauvegarde en fin de journée. Sur une tablette, les données d’un site peu utilisé peuvent être effacées par le système.
 
 ## Une seule personne à la fois
 
-Le concours vit sur un seul appareil. Deux tablettes ne partagent pas le même tableau : choisissez celle qui servira, et gardez-la jusqu’à la fin.
+Avec un compte, le même concours s’ouvre sur deux tablettes. Mais pendant les parties, saisissez les scores sur une seule : si les deux changent en même temps, Concors vous demandera quelle version garder.

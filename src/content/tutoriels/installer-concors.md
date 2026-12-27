@@ -15,7 +15,7 @@ voir: ["/tutoriels/concors/faire-un-concours-d-essai/", "/concors/telecharger/",
 - **En ligne** : rien à installer. Idéal pour découvrir Concors ou pour une tablette.
 - **Installée** : elle s’ouvre toujours sans internet. Idéale pour l’ordinateur du club.
 
-Les deux font la même chose, mais leurs concours sont séparés. Choisissez-en une et gardez-la.
+Les deux font la même chose. Sans compte, leurs concours sont séparés : choisissez-en une et gardez-la. Avec un [compte gratuit](/concors/compte-en-ligne/), vous retrouvez les mêmes concours dans les deux.
 
 ## Sur Windows
 
@@ -41,10 +41,10 @@ Si macOS bloque l’ouverture, utilisez la version en ligne ou autorisez l’app
 
 ## Sur une tablette
 
-1. Ouvrez [Concors en ligne](https://www.pedtanca.fr/app/) avec une connexion internet.
+1. Ouvrez [Concors en ligne](https://concors.pedtanca.fr/) avec une connexion internet.
 2. Sur iPad, dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Sur Android, dans Chrome, touchez « Installer l’application ».
 3. Coupez le Wi-Fi et ouvrez Concors avec sa nouvelle icône pour vérifier que tout marche.
 
 ## La première ouverture
 
-Cliquez sur **Commencer**. Un bandeau vous demande si vous acceptez de partager des statistiques. Acceptez ou refusez : Concors fonctionne exactement pareil.
+Cliquez sur **Commencer**. Un bandeau vous demande si vous acceptez de partager des statistiques. Acceptez ou refusez : Concors fonctionne exactement pareil. Il vous propose aussi de vous connecter à un compte : vous pouvez le faire plus tard, ou jamais.

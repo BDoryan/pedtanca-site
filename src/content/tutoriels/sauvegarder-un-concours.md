@@ -2,7 +2,7 @@
 titre: "Sauvegarder un concours et le retrouver ailleurs"
 titreGoogle: "Sauvegarder et restaurer un concours dans Concors"
 nom: "Sauvegarder"
-description: "Garder une copie de votre concours, le reprendre sur un autre ordinateur et éviter de le perdre en nettoyant son navigateur."
+description: "Garder une copie de votre concours, avec ou sans compte, le reprendre sur un autre ordinateur et éviter de le perdre en nettoyant son navigateur."
 etape: "Après le concours"
 ordre: 14
 image: ../../assets/captures/sauvegarde.png
@@ -11,6 +11,16 @@ voir: ["/concors/hors-ligne/", "/tutoriels/concors/imprimer/", "/confidentialite
 ---
 
 Concors enregistre tout au fur et à mesure, sur votre appareil. Une sauvegarde est une copie de plus, à garder ailleurs.
+
+## Le plus simple : se connecter à un compte
+
+1. En bas du menu, cliquez sur **Se connecter**. Pas encore de compte ? [Créez-le gratuitement](/inscription/).
+2. Saisissez votre adresse e-mail et votre mot de passe.
+3. Attendez la mention **Enregistré en ligne** à côté de votre concours.
+
+Connectez-vous ensuite avec le même compte sur l’autre appareil : vos concours y arrivent. La copie se fait toute seule à chaque changement. [Comment ça marche](/concors/compte-en-ligne/)
+
+Sans compte, suivez les étapes ci-dessous.
 
 ## Dans un navigateur : faire une sauvegarde
 
@@ -42,6 +52,8 @@ Le dossier porte encore le premier nom du logiciel, c'est normal.
 
 ## Ce qui peut effacer vos concours
 
+Sans compte, faites attention à :
+
 - Vider les données du navigateur, ou utiliser la navigation privée.
 - Sur tablette, laisser Concors fermé très longtemps.
-- La corbeille à côté du concours : cette suppression ne s'annule pas.
+- La corbeille à côté du concours : cette suppression ne s'annule pas, et elle vaut aussi pour la copie en ligne.

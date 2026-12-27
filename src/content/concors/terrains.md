@@ -12,7 +12,7 @@ voir: ["/guides/combien-de-terrains/", "/tutoriels/concors/regler-les-terrains/"
 
 ## Un seul nombre à donner
 
-Indiquez combien de terrains sont disponibles. Au tirage, chaque partie reçoit le sien. Le numéro apparaît sur le tableau, sur l’écran public et sur la feuille imprimée.
+Indiquez combien de terrains sont disponibles. Au tirage, chaque partie reçoit le sien. Le numéro apparaît sur le tableau, sur l’écran public, sur la feuille imprimée et sur le [téléphone des joueurs](/concors/suivi-sur-telephone/).
 
 Vous n’avez pas de terrains numérotés ? Laissez ce réglage vide, Concors s’en passe très bien.
 

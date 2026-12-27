@@ -5,7 +5,7 @@ nom: "Écran public"
 description: "Affichez les parties en cours ou le classement en grand sur une télévision. Les joueurs se renseignent seuls, vous restez à votre table."
 image: ../../assets/captures/ecran-public.png
 alt: "Écran public de Concors : les parties en cours en grands caractères, avec les numéros d’équipe et les noms"
-voir: ["/blog/ecran-a-la-buvette/", "/tutoriels/concors/afficher-sur-un-ecran/", "/concors/impression/"]
+voir: ["/concors/suivi-sur-telephone/", "/tutoriels/concors/afficher-sur-un-ecran/", "/concors/impression/"]
 ---
 
 Au début d’un tour, dix personnes viennent poser la même question. Un écran bien placé y répond à votre place.
@@ -17,6 +17,8 @@ Au début d’un tour, dix personnes viennent poser la même question. Un écran
 
 Entre deux tours, l’écran annonce que le prochain tirage se prépare.
 
+Vous choisissez aussi **par équipe** ou **par joueur**. Par joueur, chacun cherche son nom dans l’ordre alphabétique et trouve sa partie, ses partenaires et ses adversaires. Si vos parties ont une [durée limite](/concors/score-et-duree/), le temps qui reste s’affiche à côté.
+
 ## Votre écran de travail reste privé
 
 L’écran public est une fenêtre à part. Vous la glissez sur la télévision, et vous gardez le tableau de gestion devant vous. Les joueurs ne voient ni vos clics, ni vos hésitations.
@@ -25,7 +27,9 @@ L’écran public est une fenêtre à part. Vous la glissez sur la télévision,
 
 Une télévision ou un vidéoprojecteur, et le câble pour le brancher à l’ordinateur. Il n’y a besoin ni d’internet, ni de Wi-Fi : tout se passe sur votre appareil.
 
-Pour la même raison, les joueurs ne peuvent pas encore suivre le concours sur leur propre téléphone.
+## Et sur leur téléphone
+
+Les joueurs peuvent aussi suivre le concours sans regarder la télévision. Affichez le QR code du [suivi sur téléphone](/concors/suivi-sur-telephone/) : chacun choisit son équipe et voit où il joue. Pour cela, il faut internet.
 
 ## Pas de télévision ?
 

@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets'
 import Base from '../../layouts/Base.astro'
+import SuiviTelephone from '../../components/SuiviTelephone.astro'
 import Imprevus from '../../components/Imprevus.astro'
 import SchemaFormule from '../../components/SchemaFormule.astro'
 import Partager from '../../components/Partager.astro'
@@ -12,6 +13,9 @@ import inscriptions from '../../assets/captures/inscriptions.png'
 import score from '../../assets/captures/score.png'
 import ecran from '../../assets/captures/ecran-public.png'
 import tirage from '../../assets/captures/tirage.png'
+import compte from '../../assets/captures/compte.png'
+import duree from '../../assets/captures/creation-parties.png'
+import habitues from '../../assets/captures/joueurs-deja-venus.png'
 import essai from '../../assets/illustrations/essai.webp'
 import { site, fr } from '../../data/site'
 import { articles, jour } from '../../data/pages'
@@ -20,23 +24,29 @@ import { concors, filDe, formules, organiser, partager, equipes, decouvrir } fro
 const nouveaute = (await articles()).find((a) => a.data.rubrique === 'Nouveautés')
 const titre = 'Concors, logiciel gratuit de concours de pétanque'
 const description =
-  'Organisez votre concours de pétanque avec Concors : inscriptions, tirage, scores et classement. En 4 parties, en poules ou à la mêlée. Gratuit et sans compte.'
+  'Organisez votre concours de pétanque avec Concors : tirage, scores, classement, et suivi sur le téléphone des joueurs. En 4 parties, en poules ou à la mêlée.'
 
 const etapes = [
   { titre: 'Créez le concours', texte: 'Un nom, une formule, une taille d’équipe. Concors pose une question à la fois, puis vous vérifiez tout avant de commencer.', image: creation, alt: 'Choix entre un nombre de parties libre et des poules suivies d’une phase finale' },
   { titre: 'Inscrivez les équipes', texte: 'Tapez les noms, appuyez sur Entrée, passez à la suivante. À la mêlée, chacun s’inscrit seul et Concors forme les équipes.', image: inscriptions, alt: 'Liste de seize doublettes inscrites et formulaire d’inscription' },
   { titre: 'Tirez les parties', texte: 'Concors rapproche les équipes de même niveau et évite de les faire rejouer ensemble. Vous lancez chaque tour quand tout le monde est prêt.', image: tirage, alt: 'Tableau des poules avec les parties du premier tour' },
   { titre: 'Notez les scores', texte: 'Cliquez sur l’équipe gagnante, puis sur les points du perdant. Le classement se met à jour tout seul.', image: score, alt: 'Fenêtre de saisie du score : l’équipe gagnante a 13 points, il reste à choisir ceux de la perdante' },
-  { titre: 'Affichez les rencontres', texte: 'Branchez un écran à la buvette, ou imprimez la feuille. Les joueurs savent contre qui ils jouent sans venir vous le demander.', image: ecran, alt: 'Écran public montrant les parties en cours en grands caractères' }
+  { titre: 'Affichez les rencontres', texte: 'Un écran à la buvette, une feuille imprimée, un QR code pour les téléphones. Les joueurs savent contre qui ils jouent sans venir vous le demander.', image: ecran, alt: 'Écran public montrant les parties en cours en grands caractères' }
+]
+const atouts = [
+  { titre: 'Vos concours vous suivent', texte: 'Avec un compte gratuit, ils sont copiés en ligne. Préparez à la maison, ouvrez au club, et ne craignez plus la panne.', href: '/concors/compte-en-ligne/', image: compte, alt: 'Paramètres de Concors avec un compte connecté et des concours enregistrés en ligne' },
+  { titre: 'En 11 points, ou en une heure', texte: 'Choisissez le score à atteindre et la durée limite. Le temps qui reste s’affiche sur chaque partie.', href: '/concors/score-et-duree/', image: duree, alt: 'Choix du score à atteindre et de la durée limite des parties' },
+  { titre: 'Les habitués en deux lettres', texte: 'Tapez le début d’un nom : Concors propose les joueurs déjà venus à vos autres concours.', href: '/concors/inscriptions/', image: habitues, alt: 'En tapant « na », Concors propose Nadia Ferrand et Nathalie Giraud' }
 ]
 const questions = [
   { q: 'Concors est-il vraiment gratuit ?', r: 'Oui, entièrement. Il n’y a ni abonnement, ni publicité, ni version payante. Concors est un logiciel libre, distribué sous licence GPL-3.0.' },
-  { q: 'Faut-il créer un compte ?', r: 'Non. Vous ouvrez Concors et vous créez votre concours.' },
+  { q: 'Faut-il créer un compte ?', r: 'Non. Vous ouvrez Concors et vous créez votre concours. Le compte est gratuit et facultatif : il garde une copie de vos concours en ligne et permet le suivi sur téléphone.' },
   { q: 'Peut-on s’en servir sans internet ?', r: 'Oui. Installé sur un ordinateur, Concors fonctionne hors ligne. La version en ligne aussi, après une première ouverture complète avec internet sur le même appareil.' },
   { q: 'Combien faut-il d’équipes au minimum ?', r: 'Quatre équipes quand le nombre de parties est libre, six équipes pour des poules, et huit joueurs pour une mêlée.' },
   { q: 'Que se passe-t-il avec un nombre impair d’équipes ?', r: 'Quand le nombre de parties est libre, une équipe est exemptée à chaque tour et gagne 13 à 6. Concors choisit parmi celles qui l’ont été le moins souvent. À la mêlée, il mélange doublettes et triplettes pour que tout le monde joue.' },
-  { q: 'Où sont enregistrés mes concours ?', r: 'Sur votre appareil. Dans un navigateur, pensez à télécharger une sauvegarde : effacer les données du navigateur efface aussi les concours.' },
-  { q: 'Peut-on utiliser Concors sur un téléphone ?', r: 'Il s’ouvre sur un téléphone, mais il est conçu pour un ordinateur ou une tablette tenue à l’horizontale.' },
+  { q: 'Où sont enregistrés mes concours ?', r: 'Sur votre appareil, et aussi en ligne si vous connectez un compte. Sans compte, dans un navigateur, pensez à télécharger une sauvegarde : effacer les données du navigateur efface aussi les concours.' },
+  { q: 'Les joueurs peuvent-ils suivre le concours sur leur téléphone ?', r: 'Oui. Vous affichez un QR code, ils le scannent et choisissent leur équipe. Ils voient leur partie, leur terrain, les scores et le classement, sans compte ni installation.' },
+  { q: 'Peut-on gérer un concours depuis un téléphone ?', r: 'Concors s’ouvre sur un téléphone, mais il est conçu pour un ordinateur ou une tablette tenue à l’horizontale.' },
   { q: 'Concors convient-il à un concours officiel ?', r: 'Concors est pensé pour les concours amicaux et les concours de club. Pour une compétition officielle, demandez à votre comité quel logiciel utiliser.' }
 ]
 const donnees = [
@@ -60,7 +70,7 @@ const donnees = [
         <a class="bouton" href={site.appConcors}>Ouvrir Concors en ligne</a>
         <a class="bouton contour" href="/concors/telecharger/">Télécharger</a>
       </div>
-      <ul class="points"><li>Gratuit</li><li>Sans compte</li><li>Même sans internet</li></ul>
+      <ul class="points"><li>Gratuit</li><li>Compte facultatif</li><li>Même sans internet</li></ul>
     </div>
   </section>
   <div class="vitrine">
@@ -92,6 +102,8 @@ const donnees = [
     </div>
   </section>
 
+  <SuiviTelephone />
+
   <section class="bande" aria-labelledby="titre-etapes">
     <div class="intro"><h2 id="titre-etapes">Votre concours en cinq étapes</h2></div>
     <ol class="etapes">
@@ -114,11 +126,21 @@ const donnees = [
   </section>
 
   <section class="bande" aria-labelledby="titre-fonctions">
-    <div class="intro"><h2 id="titre-fonctions">Tout ce que fait Concors</h2></div>
+    <div class="intro"><h2 id="titre-fonctions">Les détails qui changent la journée</h2></div>
+    <ul class="atouts">
+      {atouts.map((a) => (
+        <li>
+          <div class="capture"><Picture src={a.image} formats={['avif', 'webp']} widths={[400, 720, 1100]} sizes="(max-width: 860px) 92vw, 400px" alt={a.alt} loading="lazy" /></div>
+          <h3><a href={a.href}>{a.titre}</a></h3>
+          <p>{a.texte}</p>
+        </li>
+      ))}
+    </ul>
+    <h3 class="tout">Tout ce que fait Concors</h3>
     <div class="fonctions">
       {[organiser, partager, { titre: 'Bien démarrer', liens: decouvrir }].map((c) => (
         <div>
-          <h3>{c.titre}</h3>
+          <h4>{c.titre}</h4>
           <ul>{c.liens.map((l) => <li><a href={l.href}>{l.nom}</a></li>)}</ul>
         </div>
       ))}
@@ -189,7 +211,15 @@ const donnees = [
   .apres { margin-top: 28px; }
 
   .fonctions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 80px); }
-  .fonctions h3 { margin-bottom: 10px; }
+  .fonctions h4 { margin: 0 0 10px; font-size: 1.2rem; line-height: 1.25; }
+  .tout { margin: clamp(52px, 6vw, 84px) 0 26px; font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+  .atouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+  .atouts li { position: relative; display: grid; align-content: start; gap: 10px; }
+  .atouts .capture { margin-bottom: 12px; }
+  .atouts .capture :global(img) { aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
+  .atouts a { text-decoration: none; }
+  .atouts a::after { content: ''; position: absolute; inset: 0; border-radius: var(--rayon); }
+  .atouts li:hover a { text-decoration: underline; text-decoration-color: var(--menthe); }
   .fonctions a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--filet); text-decoration: none; }
   .fonctions a:hover { text-decoration: underline; text-decoration-color: var(--menthe); }
   .limites { margin-top: 44px; max-width: 50em; }
@@ -210,6 +240,7 @@ const donnees = [
   }
   @media (max-width: 600px) {
     .formules, .fonctions { grid-template-columns: minmax(0, 1fr); }
+    .atouts { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .formules a { gap: 22px; padding: 26px 22px 24px; }
     .formules li:nth-child(n + 3) a > :global(svg) { max-width: 190px; margin-inline: 0; }
     .tailles ul { display: grid; width: 100%; }

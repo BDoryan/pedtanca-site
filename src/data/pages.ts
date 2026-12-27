@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content'
 import type { ImageMetadata } from 'astro'
 import poules from '../assets/captures/poules.png'
+import suivi from '../assets/captures/suivi-qr-code.png'
 import benevoles from '../assets/illustrations/benevoles.webp'
 import boules from '../assets/illustrations/boules.webp'
 import concours from '../assets/illustrations/concours.webp'
@@ -17,6 +18,7 @@ interface Page { titre: string; description: string; image?: ImageMetadata; dess
 /** Pages qui ne viennent pas d'un fichier Markdown, mais vers lesquelles un contenu peut renvoyer. */
 const fixes: Record<string, Page> = {
   '/concors/': { titre: 'Découvrir Concors', description: 'Le logiciel gratuit pour organiser vos concours de pétanque.', image: poules },
+  '/concors/suivi-sur-telephone/': { titre: 'Le concours sur le téléphone des joueurs', description: 'Un QR code à scanner, et chacun suit sa partie, son terrain et le classement.', image: suivi },
   '/concors/telecharger/': { titre: 'Télécharger Concors', description: 'Pour Windows, Mac, Linux et tablette, ou directement en ligne.', image: essai },
   '/concors/faq/': { titre: 'Questions fréquentes sur Concors', description: 'Installation, formules, données et dépannage.', dessin: 'aide' },
   '/reglement/': { titre: 'Le règlement de la pétanque', description: 'Les réponses aux questions qui reviennent sur les terrains.', image: boules },

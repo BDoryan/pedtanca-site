@@ -29,6 +29,8 @@ Le classement suit le parcours. Le vainqueur est premier, le finaliste deuxième
 
 Chaque joueur peut aussi avoir sa ligne, avec les résultats de son équipe. À la [mêlée tournante](/concors/melee-tournante/), c’est même le seul classement possible, puisque les équipes changent à chaque tour.
 
+Avec le [suivi sur téléphone](/concors/suivi-sur-telephone/), chacun regarde sa place sans quitter la buvette.
+
 ## Expliquer une place à un joueur
 
 Cliquez sur une équipe : sa fiche montre toutes ses parties, ses adversaires et ses scores. C’est plus convaincant qu’un « c’est l’ordinateur qui le dit ».

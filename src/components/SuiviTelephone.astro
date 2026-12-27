@@ -1,0 +1,25 @@
+---
+/** Bloc qui présente le suivi sur téléphone, sur l'accueil et la page Concors. */
+import SceneSuivi from './SceneSuivi.astro'
+---
+<section class="bande menthe" aria-labelledby="titre-suivi">
+  <div class="duo">
+    <div class="pile">
+      <h2 id="titre-suivi">Le concours, sur le téléphone des joueurs</h2>
+      <p class="chapo">Affichez un QR code à la buvette. Chacun le scanne, choisit son équipe et sait où il joue, sans venir vous le demander.</p>
+      <ul class="liste">
+        <li>La partie, le terrain, les scores et le classement</li>
+        <li>Une notification quand c’est à son équipe de jouer</li>
+        <li>Ni compte, ni installation pour les joueurs</li>
+      </ul>
+      <a class="bouton" href="/concors/suivi-sur-telephone/">Voir comment ça marche</a>
+    </div>
+    <SceneSuivi />
+  </div>
+</section>
+<style>
+  .menthe { background: var(--menthe-pale); overflow: clip; }
+  .liste { display: grid; gap: 10px; }
+  .liste li { display: flex; align-items: baseline; }
+  .liste li::before { flex: none; }
+</style>

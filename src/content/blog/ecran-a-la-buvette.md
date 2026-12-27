@@ -35,6 +35,10 @@ Le [tutoriel](/tutoriels/concors/afficher-sur-un-ecran/) explique comment ouvrir
 
 Reculez de dix pas. Lisez-vous les numéros d’équipe ? Sinon, agrandissez le texte ou rapprochez l’écran. Faites ce test à l’heure du concours : le soleil de 14 heures n’est pas celui de 10 heures.
 
+## Ajoutez le QR code
+
+Collez l’affiche du [suivi sur téléphone](/concors/suivi-sur-telephone/) à côté de l’écran. Ceux qui sont trop loin, ou déjà sur les terrains, regarderont leur partie sur leur téléphone.
+
 ## Gardez une feuille affichée
 
 Une télévision peut tomber en panne, et certains préfèrent le papier. Les deux se complètent très bien.

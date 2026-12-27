@@ -3,7 +3,7 @@ import Compte from '../layouts/Compte.astro'
 import Formulaire from '../components/Formulaire.astro'
 import MotDePasse from '../components/MotDePasse.astro'
 ---
-<Compte titre="Se connecter" h1="Retrouvez votre compte" phrase="La partie reprend." points={['Un seul compte pour toute la suite', 'Gratuit, et toujours facultatif']} onglets nom="Se connecter" href="/connexion/" description="Connectez-vous à votre compte PedTanca. Le compte est gratuit et facultatif : Concors fonctionne sans compte.">
+<Compte titre="Se connecter" h1="Retrouvez votre compte" phrase="La partie reprend." points={['Vos concours sur tous vos appareils', 'Gratuit, et toujours facultatif']} onglets nom="Se connecter" href="/connexion/" description="Connectez-vous à votre compte PedTanca. Le compte est gratuit et facultatif : Concors fonctionne sans compte.">
   <Formulaire id="connexion" nom="Connexion" chemin="/auth/sign-in/email" bouton="Me connecter">
     <div class="champ"><label for="email">Votre adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required data-vide="Indiquez votre adresse e-mail." aria-describedby="email-erreur" /><p class="erreur" id="email-erreur"></p></div>
     <MotDePasse id="motdepasse" name="password" label="Mot de passe"><a slot="lien" href="/mot-de-passe-oublie/">Mot de passe oublié</a></MotDePasse>

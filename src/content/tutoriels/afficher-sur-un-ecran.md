@@ -6,7 +6,7 @@ etape: "Pendant le concours"
 ordre: 12
 image: ../../assets/captures/ecran-public.png
 alt: "Écran public avec les parties en cours, en grands caractères"
-voir: ["/concors/ecran-public/", "/blog/ecran-a-la-buvette/", "/tutoriels/concors/imprimer/"]
+voir: ["/concors/ecran-public/", "/tutoriels/concors/suivre-sur-telephone/", "/tutoriels/concors/imprimer/"]
 ---
 
 ## Brancher l’écran
@@ -17,7 +17,7 @@ voir: ["/concors/ecran-public/", "/blog/ecran-a-la-buvette/", "/tutoriels/concor
 ## Ouvrir l’écran public
 
 1. Ouvrez un concours démarré et cliquez sur **Écran public**, en haut.
-2. Choisissez **Parties en cours** ou **Classement**.
+2. Choisissez **Par équipe** ou **Par joueur**, puis **Parties en cours** ou **Classement**.
 3. Faites glisser la nouvelle fenêtre jusque sur la télévision.
 4. Appuyez sur **F11** pour le plein écran. Appuyez encore pour en sortir.
 

@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Boules from '../components/Boules.astro'
 import Gratuit from '../components/Gratuit.astro'
+import SuiviTelephone from '../components/SuiviTelephone.astro'
 import QuiSommesNous from '../components/QuiSommesNous.astro'
 import logoConcors from '../assets/marque/concors-logo-graphite.svg?url'
 import poules from '../assets/captures/poules.png'
@@ -38,12 +39,15 @@ import { guideConcours } from '../data/navigation'
           <li>En 4 parties, en poules ou à la mêlée</li>
           <li>En tête-à-tête, doublette ou triplette</li>
           <li>Sur ordinateur et sur tablette</li>
-          <li>Même sans internet, et sans compte</li>
+          <li>Suivi par les joueurs sur leur téléphone</li>
+          <li>Même sans internet</li>
         </ul>
         <a class="bouton" href="/concors/">Découvrir Concors</a>
       </div>
     </div>
   </section>
+
+  <SuiviTelephone />
 
   <QuiSommesNous />
 

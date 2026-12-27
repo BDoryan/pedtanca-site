@@ -1,7 +1,7 @@
 ---
 titre: "Créer un concours"
 nom: "Créer un concours"
-description: "Un nom, un déroulement, la façon de former les équipes et leur taille : les questions que Concors vous pose, et comment y répondre."
+description: "Un nom, un déroulement, les équipes, le score et la durée des parties : les questions que Concors vous pose, et comment y répondre."
 etape: "Avant le concours"
 ordre: 3
 image: ../../assets/captures/creation.png
@@ -29,8 +29,17 @@ Donnez un nom facile à reconnaître, avec la date : « Concours de Pâques 2027
 
 Choisissez tête-à-tête, doublette ou triplette. La mêlée se joue en doublette ou en triplette.
 
-## 5. Tout est bon ?
+## 5. Comment se jouent les parties ?
+
+Sans rien toucher, on joue en 13 points, sans limite de temps.
+
+- **Score à atteindre** : 13, 11, 9 ou 7 points, ou **Autre** pour écrire le vôtre.
+- **Durée limite** : 45 min, 1 h, 1 h 15, 1 h 30, ou **Autre**. Vous pourrez encore la changer pendant le concours.
+
+[Bien choisir le score et la durée](/concors/score-et-duree/)
+
+## 6. Tout est bon ?
 
 Relisez le résumé. **Modifier** vous ramène à la question concernée. Cliquez ensuite sur **Créer le concours** : l’écran d’inscription s’ouvre.
 
-> La formule ne se change plus une fois le concours créé. En cas d’erreur, supprimez-le et recommencez : tant que personne n’est inscrit, cela prend une minute.
+> La formule et le score à atteindre ne se changent plus une fois le concours créé. En cas d’erreur, supprimez-le et recommencez : tant que personne n’est inscrit, cela prend une minute.

@@ -27,4 +27,4 @@ Les compétitions fédérales ont leurs propres obligations : licences, arbitre,
 
 ## Une journée réussie tient à peu de chose
 
-Des équipes inscrites à l’heure, une feuille affichée, un micro qui marche. Le reste est dans notre guide pour [organiser un concours de A à Z](/guides/organiser-un-concours-de-petanque/).
+Des équipes inscrites à l’heure, un [QR code](/concors/suivi-sur-telephone/) à la buvette, un micro qui marche. Le reste est dans notre guide pour [organiser un concours de A à Z](/guides/organiser-un-concours-de-petanque/).

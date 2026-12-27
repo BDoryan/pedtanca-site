@@ -19,7 +19,7 @@ La carte passe en doré du côté du gagnant. C’est enregistré.
 
 ## Quand le joueur a oublié son numéro
 
-1. En haut, cliquez sur **Équipes**.
+1. En haut, cliquez sur **Participants**.
 2. Tapez son nom dans la recherche et choisissez son équipe.
 3. Sa partie en cours s’affiche à droite. Cliquez sur l’équipe gagnante, comme sur le tableau.
 

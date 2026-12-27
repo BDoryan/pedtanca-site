@@ -4,8 +4,8 @@ nom: "Inscrire les équipes"
 description: "Ajouter une équipe au clavier, la retrouver, corriger une composition et vérifier la liste avant de démarrer le concours."
 etape: "Avant le concours"
 ordre: 4
-image: ../../assets/captures/inscriptions.png
-alt: "Écran d’inscription avec la liste des équipes à gauche et le formulaire à droite"
+image: ../../assets/captures/joueurs-deja-venus.png
+alt: "Inscription d’une équipe : deux joueuses déjà venues sont proposées sous le champ"
 voir: ["/tutoriels/concors/regler-les-terrains/", "/tutoriels/concors/tirer-le-tour-suivant/", "/tutoriels/concors/lancer-une-melee/"]
 ---
 
@@ -14,6 +14,10 @@ voir: ["/tutoriels/concors/regler-les-terrains/", "/tutoriels/concors/tirer-le-t
 1. Tapez les noms dans les champs **Joueur n°1**, **Joueur n°2**, etc.
 2. Appuyez sur **Entrée**, ou cliquez sur **Ajouter cette équipe**.
 3. Annoncez aux joueurs le numéro qui s’affiche.
+
+## Un joueur déjà venu
+
+Tapez deux lettres : Concors propose les joueurs de vos autres concours. Cliquez sur le nom, ou choisissez-le avec les flèches du clavier puis **Entrée**.
 
 ## Retrouver une équipe
 

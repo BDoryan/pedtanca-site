@@ -29,7 +29,7 @@ C'est le premier logiciel de la suite. Il fait les inscriptions, le tirage, les 
 Presque rien.
 
 - **Vos concours sont toujours là**, au même endroit.
-- **L'adresse en ligne est la même.**
+- **L'adresse en ligne est plus simple** : [concors.pedtanca.fr](https://concors.pedtanca.fr/). L'ancienne y mène, et vos concours suivent.
 - **La mise à jour se fait comme d'habitude.** Le nom et le logo changent, vos habitudes non.
 
 Vous verrez encore les anciens noms par endroits : le dossier des concours s'appelle `PetanqueManager`, et les sauvegardes se terminent par `.pedtanca.json`. C'est voulu, pour que vos fichiers restent compatibles.

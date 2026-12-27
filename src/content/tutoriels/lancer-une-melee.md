@@ -35,4 +35,4 @@ Dès 8 joueurs, Concors indique ce que formera le tirage. Avec 17 joueurs en dou
 
 ## Pendant une mêlée tournante
 
-Le bouton **Joueur en retard** ajoute quelqu’un au prochain tirage. Pour un départ, ouvrez la vue **Joueurs**, choisissez la personne, puis **Abandon du joueur**. Il doit rester au moins quatre joueurs.
+Le bouton **Joueur en retard** ajoute quelqu’un au prochain tirage. Pour un départ, ouvrez la vue **Participants**, choisissez la personne, puis **Abandon du joueur**. Il doit rester au moins quatre joueurs.

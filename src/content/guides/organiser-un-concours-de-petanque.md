@@ -56,7 +56,7 @@ Annoncez la fermeture dix minutes avant, puis fermez vraiment. Attendre « encor
 
 1. Souhaitez la bienvenue, et rappelez la formule et le nombre de parties.
 2. Tirez le premier tour et annoncez les parties, terrain par terrain.
-3. Affichez les rencontres sur une feuille ou sur un écran.
+3. Affichez les rencontres sur une feuille, sur un écran ou sur le [téléphone des joueurs](/concors/suivi-sur-telephone/).
 4. Notez chaque score dès qu’il arrive, et répétez-le à voix haute.
 5. Lancez le tour suivant quand tous les scores sont là.
 

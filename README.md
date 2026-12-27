@@ -36,6 +36,7 @@ Dans le règlement, chaque titre `##` est une question. Le paragraphe qui suit e
 - `src/data/version.ts` : lit la dernière version de Concors sur GitHub. La page de téléchargement se met à jour à chaque construction du site.
 - `src/styles/global.css` : la charte « Graphite et menthe ».
 - `scripts/captures.mjs` : reprend les captures de la version publiée de Concors, avec des équipes fictives.
+- `scripts/captures-suivi.mjs` : captures du suivi sur téléphone et du compte, à partir d’une copie compilée de Concors et d’une fausse API.
 
 ## Les formulaires
 

@@ -10,9 +10,10 @@ voir: ["/tutoriels/concors/imprimer/", "/guides/feuille-de-concours-4-parties/",
 
 Un écran, c’est pratique. Une feuille scotchée sur un platane, c’est imbattable.
 
-## Trois documents
+## Quatre documents
 
 - **Les rencontres** : les parties du tour, les terrains, l’équipe exemptée, et un index pour retrouver sa partie à partir de son numéro. À la mêlée, l’index est par ordre alphabétique.
+- **L’affiche du QR code**, pour [suivre le concours sur son téléphone](/concors/suivi-sur-telephone/).
 - **Le classement des équipes**, avec les victoires, les défaites et la différence de points.
 - **Le classement des joueurs**, pour les récompenses individuelles.
 
